@@ -45,12 +45,12 @@ class LLMClient:
             from groq import Groq
 
             self.client = Groq(api_key=os.getenv("GROQ_API_KEY"))
-            self.model = model or "llama-3.3-70b-versatile"
+            self.model = model or os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
         elif self.provider == "gemini":
             from google import genai
 
             self.client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
-            self.model = model or "gemini-2.5-flash"
+            self.model = model or os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
         else:
             raise ValueError(f"Unsupported provider: {self.provider}")
 
