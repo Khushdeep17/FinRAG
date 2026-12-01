@@ -1,0 +1,82 @@
+[
+  {
+    "file": "HDFCBANK_Q3FY26_Transcript.pdf",
+    "company": "HDFCBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "doc_type": "earnings_transcript",
+    "url": "https://www.hdfc.bank.in/malayalam/content/dam/hdfcbankpws/in/en/pdf/about-us/financial-results/2025-2026/quarter-3/HDFCB_Q3FY26_Transcript_Final.pdf"
+  },
+  {
+    "file": "HDFCBANK_Q3FY26_Presentation.pdf",
+    "company": "HDFCBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "doc_type": "investor_presentation",
+    "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/about-us/financial-results/2025-2026/quarter-3/Q3FY26-earnings-presentation.pdf"
+  },
+  {
+    "file": "HDFCBANK_Q3FY26_Financial_Results.pdf",
+    "company": "HDFCBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "doc_type": "financial_results",
+    "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/about-us/financial-results/2025-2026/quarter-3/financial-results-for-the-quarter-and-nine-months-ended-December-31-2025.pdf"
+  },
+  {
+    "file": "HDFCBANK_Q3FY25_Presentation.pdf",
+    "company": "HDFCBANK",
+    "fiscal_year": "FY25",
+    "quarter": "Q3",
+    "doc_type": "investor_presentation",
+    "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/financial-results/2024-2025/quarter-3/Q3FY25-Earnings-Presentation.pdf"
+  },
+  {
+    "file": "ICICIBANK_Q3FY26_Transcript.pdf",
+    "company": "ICICIBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "doc_type": "earnings_transcript",
+    "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/docs/about-us/2026/transcript-earnings-call-jan2026.pdf"
+  },
+  {
+    "file": "ICICIBANK_Q3FY26_Presentation.pdf",
+    "company": "ICICIBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "doc_type": "investor_presentation",
+    "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/docs/about-us/2026/2026_01_Q3-2026_investor-presentation.pdf"
+  },
+  {
+    "file": "ICICIBANK_Q3FY26_Financial_Results.pdf",
+    "company": "ICICIBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "doc_type": "financial_results",
+    "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/docs/about-us/2026/icici-bank-financial-results-q3-2026.pdf"
+  },
+  {
+    "file": "ICICIBANK_Q4FY26_Transcript.pdf",
+    "company": "ICICIBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q4",
+    "doc_type": "earnings_transcript",
+    "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/docs/about-us/2026/transcript-for-earnings-call-held-on-april-18-2026.pdf"
+  },
+  {
+    "file": "RELIANCE_Q3FY26_Media_Release.pdf",
+    "company": "RELIANCE",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "doc_type": "financial_results",
+    "url": "https://www.ril.com/sites/default/files/2026-01/Media_Release_RIL_Q3_FY2025-26_Financial_and_Operational_Performance.pdf"
+  },
+  {
+    "file": "RELIANCE_Q3FY26_Presentation.pdf",
+    "company": "RELIANCE",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "doc_type": "investor_presentation",
+    "url": "https://www.ril.com/sites/default/files/2026-01/Presentation_for_RIL_Analyst_Meeting_v1.pdf"
+  }
+]

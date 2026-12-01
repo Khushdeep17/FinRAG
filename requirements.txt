@@ -1,0 +1,24 @@
+# Parsing & Ingestion
+docling>=2.0.0
+pypdf>=4.0.0
+
+# Embeddings, Sparse Search & Reranking
+sentence-transformers>=3.0.0
+rank-bm25>=0.2.2
+torch>=2.2.0
+
+# Vector Database
+qdrant-client>=1.10.0
+
+# LLM APIs
+groq>=0.9.0
+google-genai>=0.3.0
+
+# Evaluation
+ragas>=0.2.0
+datasets>=2.20.0
+
+# Utilities
+pydantic>=2.7.0
+python-dotenv>=1.0.0
+tqdm>=4.66.0

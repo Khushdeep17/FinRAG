@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+
+# Data & Vector Store (keep raw PDFs and local Qdrant storage out of git)
+data/raw/*
+data/processed/*
+qdrant_storage/
+
+# Jupyter / Colab
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
