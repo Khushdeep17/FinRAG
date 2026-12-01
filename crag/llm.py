@@ -19,13 +19,14 @@ def _extract_json_block(text: str) -> Dict[str, Any]:
 
 class LLMClient:
     """
-    Unified free-tier cloud LLM client supporting Groq (Llama-3.3-70B) and Gemini.
+    Unified free-tier cloud LLM client supporting Groq (GPT OSS 120B / 20B) and Gemini.
     """
 
     def __init__(
         self,
         provider: Optional[str] = None,
         model: Optional[str] = None,
+        fast: bool = False,
         temperature: float = 0.0,
     ):
         self.temperature = temperature
@@ -45,7 +46,12 @@ class LLMClient:
             from groq import Groq
 
             self.client = Groq(api_key=os.getenv("GROQ_API_KEY"))
-            self.model = model or os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+            default_model = (
+                os.getenv("GROQ_FAST_MODEL", "openai/gpt-oss-20b")
+                if fast
+                else os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+            )
+            self.model = model or default_model
         elif self.provider == "gemini":
             from google import genai
 

@@ -29,12 +29,14 @@ class FinCRAGPipeline:
         self,
         retriever: FinRAGRetriever,
         llm: LLMClient | None = None,
+        fast_llm: LLMClient | None = None,
         max_rewrites: int = 1,
         top_k_candidates: int = 25,
         top_n_per_subquery: int = 4,
     ):
         self.retriever = retriever
-        self.llm = llm or LLMClient()
+        self.llm = llm or LLMClient(fast=False)
+        self.fast_llm = fast_llm or LLMClient(fast=True)
         self.max_rewrites = max_rewrites
         self.top_k_candidates = top_k_candidates
         self.top_n_per_subquery = top_n_per_subquery
@@ -53,18 +55,18 @@ class FinCRAGPipeline:
                 quarter=sub_query.quarter,
                 doc_type=sub_query.doc_type,
             )
-            relevant, _ = grade_chunks(current_query, hits, self.llm)
+            relevant, _ = grade_chunks(current_query, hits, self.fast_llm)
             if relevant:
                 return relevant, retries
 
             if attempt < self.max_rewrites:
-                current_query = rewrite_query(current_query, self.llm)
+                current_query = rewrite_query(current_query, self.fast_llm)
                 retries += 1
 
         return [], retries
 
     def run(self, query: str) -> CRAGResponse:
-        routed = route_and_decompose(query, self.llm)
+        routed = route_and_decompose(query, self.fast_llm)
 
         verified_chunks: List[dict] = []
         seen_ids = set()

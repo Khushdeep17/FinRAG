@@ -11,10 +11,14 @@ env/
 # Environment variables
 .env
 
-# Data & Vector Store (keep raw PDFs and local Qdrant storage out of git)
+# Data, Artifacts & Vector Store (keep raw PDFs, processed data, zips & Qdrant out of git)
 data/raw/*
 data/processed/*
 qdrant_storage/
+*.zip
+
+# Temporary eval outputs
+evals/*results*.json
 
 # Jupyter / Colab
 .ipynb_checkpoints/
