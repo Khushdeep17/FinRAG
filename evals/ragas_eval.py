@@ -1,5 +1,6 @@
 import json
 import re
+import time
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -29,11 +30,16 @@ def evaluate_crag_guardrails(
     refused_correctly = 0
     total_retries = 0
 
-    for item in dataset:
+    for idx, item in enumerate(dataset, start=1):
         resp = pipeline.run(item["question"])
         tier = item.get("tier", "direct")
         has_citation = bool(_CITATION_RE.search(resp.answer))
         total_retries += resp.retries_used
+        print(
+            f"[{idx}/{len(dataset)}] {tier} | refused={resp.refused} | cited={has_citation} | retries={resp.retries_used}",
+            flush=True,
+        )
+        time.sleep(0.5)
 
         if tier == "unanswerable":
             unanswerable_total += 1
