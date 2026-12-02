@@ -1,5 +1,10 @@
+import os
 from pathlib import Path
 from typing import Dict, List, Optional
+
+from dotenv import load_dotenv
+
+load_dotenv()
 
 from ingestion.metadata import ChildChunk, ParentChunk
 from retrieval.embedder import BGEEmbedder, BM25SparseVectorizer
@@ -12,20 +17,31 @@ class FinRAGRetriever:
 
     def __init__(
         self,
-        qdrant_path: str = "./qdrant_storage",
-        collection_name: str = "finrag_filings",
+        qdrant_path: str | None = None,
+        collection_name: str | None = None,
         artifacts_dir: str = "./data/processed",
         embedding_model: str | None = None,
         reranker_model: str | None = None,
         use_dense: bool = True,
         use_reranker: bool = True,
     ):
+        qdrant_path = qdrant_path or os.getenv("QDRANT_PATH", "./qdrant_storage")
+        collection_name = collection_name or os.getenv("QDRANT_COLLECTION", "finrag_filings")
         self.artifacts_dir = Path(artifacts_dir)
         self.sparse_path = self.artifacts_dir / "bm25_sparse.json"
         self.parent_store_path = self.artifacts_dir / "parent_store.json"
 
         self.embedder = BGEEmbedder(model_name=embedding_model) if use_dense else None
-        self.store = QdrantHybridStore(collection_name=collection_name, path=qdrant_path)
+        dense_dim = (
+            self.embedder.model.get_sentence_embedding_dimension()
+            if self.embedder is not None
+            else 1024
+        )
+        self.store = QdrantHybridStore(
+            collection_name=collection_name,
+            path=qdrant_path,
+            dense_dim=dense_dim,
+        )
         self.sparse = (
             BM25SparseVectorizer.load(self.sparse_path)
             if self.sparse_path.exists()
@@ -100,4 +116,30 @@ class FinRAGRetriever:
                 top_n=top_n,
             )
 
-        return candidates[:top_n]
+        if not self.parent_store:
+            return candidates[:top_n]
+
+        seen_parents = set()
+        expanded: List[dict] = []
+        for item in candidates:
+            pid = item.get("parent_id")
+            if pid and pid in self.parent_store and pid not in seen_parents:
+                seen_parents.add(pid)
+                parent_record = self.parent_store[pid]
+                expanded.append(
+                    {
+                        "parent_id": pid,
+                        "chunk_id": item.get("chunk_id"),
+                        "text": parent_record["text"],
+                        "child_text": item["text"],
+                        "rrf_score": item.get("rrf_score", 0.0),
+                        "metadata": parent_record["metadata"],
+                    }
+                )
+            elif not pid or pid not in self.parent_store:
+                expanded.append(item)
+
+            if len(expanded) >= top_n:
+                break
+
+        return expanded

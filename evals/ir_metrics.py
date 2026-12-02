@@ -84,11 +84,15 @@ def run_retrieval_ablation(
     dataset_path: Path,
     qdrant_path: str = "./qdrant_storage",
     artifacts_dir: str = "./data/processed",
+    top_k_candidates: int = 25,
+    include_reranker: bool = True,
+    reranker_model: str | None = None,
 ) -> Dict[str, dict]:
     """
     Benchmark Dense vs Sparse vs Hybrid vs Hybrid + Cross-Encoder Reranker
     on the golden dataset.
     """
+    import time
     from retrieval.pipeline import FinRAGRetriever
 
     with open(dataset_path, "r", encoding="utf-8") as f:
@@ -97,7 +101,8 @@ def run_retrieval_ablation(
     retriever = FinRAGRetriever(
         qdrant_path=qdrant_path,
         artifacts_dir=artifacts_dir,
-        use_reranker=True,
+        reranker_model=reranker_model,
+        use_reranker=include_reranker,
     )
     reranker_backup = retriever.reranker
 
@@ -105,11 +110,13 @@ def run_retrieval_ablation(
         ("dense", "dense", False),
         ("sparse", "sparse", False),
         ("hybrid_rrf", "hybrid", False),
-        ("hybrid_rerank", "hybrid", True),
     ]
+    if include_reranker:
+        configs.append(("hybrid_rerank", "hybrid", True))
 
     ablation_results: Dict[str, dict] = {}
     for label, mode, use_rerank in configs:
+        t0 = time.time()
         retriever.reranker = reranker_backup if use_rerank else None
         records: List[Tuple[List[str], Set[str], str]] = []
 
@@ -120,7 +127,7 @@ def run_retrieval_ablation(
 
             hits = retriever.retrieve(
                 query=item["question"],
-                top_k_candidates=25,
+                top_k_candidates=top_k_candidates,
                 top_n=10,
                 company=item.get("company"),
                 fiscal_year=item.get("fiscal_year"),
@@ -130,7 +137,11 @@ def run_retrieval_ablation(
             ret_keys = [_source_key(h) for h in hits]
             records.append((ret_keys, rel_keys, item.get("tier", "direct")))
 
-        ablation_results[label] = compute_ir_summary(records)
+        summary = compute_ir_summary(records)
+        summary["elapsed_sec"] = round(time.time() - t0, 2)
+        ablation_results[label] = summary
+        print(f"[{label}] done in {summary['elapsed_sec']}s -> Recall@5={summary.get('overall', {}).get('recall@5')}", flush=True)
 
     retriever.reranker = reranker_backup
+    retriever.store.client.close()
     return ablation_results

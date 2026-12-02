@@ -24,10 +24,11 @@ Rules:
 5. Keep the answer concise, structured, and executive-ready (use Markdown tables when comparing periods or companies)."""
 
 
-def format_context(chunks: List[dict]) -> Tuple[str, List[str]]:
-    """Format verified chunks into numbered context blocks and collect citation labels."""
+def format_context(chunks: List[dict], max_total_chars: int = 14000) -> Tuple[str, List[str]]:
+    """Format verified chunks into numbered context blocks within safe token budget."""
     blocks: List[str] = []
     citations: List[str] = []
+    total_chars = 0
 
     for idx, chunk in enumerate(chunks, start=1):
         meta = chunk.get("metadata", chunk)
@@ -36,11 +37,17 @@ def format_context(chunks: List[dict]) -> Tuple[str, List[str]]:
         company = meta.get("company", "")
         period = " ".join(filter(None, [meta.get("fiscal_year"), meta.get("quarter")]))
         cite = f"[{source_file} | Pg {page_num}]"
-        if cite not in citations:
-            citations.append(cite)
 
         header = f"--- Source {idx}: {company} ({period}) {cite} ---"
-        blocks.append(f"{header}\n{chunk.get('text', '')}")
+        body = chunk.get("text", "")[:3200]
+        block = f"{header}\n{body}"
+        if blocks and total_chars + len(block) > max_total_chars:
+            break
+
+        if cite not in citations:
+            citations.append(cite)
+        blocks.append(block)
+        total_chars += len(block)
 
     return "\n\n".join(blocks), citations
 

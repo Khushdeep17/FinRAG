@@ -64,12 +64,26 @@ FinRAG/
 ├── retrieval/          # Qdrant indexing, hybrid search & BGE cross-encoder reranking
 ├── crag/               # Query decomposition, relevance grading, rewrite & generation
 ├── tools/              # Safe AST Python calculator for financial ratios & YoY math
+├── api/                # FastAPI REST backend (/health, /query)
 ├── evals/              # Golden dataset builder, IR ablation & RAGAS benchmarks
 ├── notebooks/          # Kaggle T4 x2 notebook for GPU Docling parsing & indexing
+├── app.py              # Split-screen Streamlit UI with live CRAG trace & citations
 ├── main.py             # CLI entrypoint (ingest, ingest-manifest, query, eval)
 ├── .env.example
 ├── .gitignore
 └── requirements.txt
+```
+
+---
+
+## Quickstart (Local App & API)
+
+```powershell
+# 1. Interactive Split-Screen UI
+streamlit run app.py
+
+# 2. FastAPI Backend (optional REST API)
+uvicorn api.server:app --reload
 ```
 
 ---

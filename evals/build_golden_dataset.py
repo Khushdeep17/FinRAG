@@ -24,9 +24,10 @@ Return valid JSON:
 {"question": "...", "ground_truth": "..."}"""
 
 _MULTIHOP_PROMPT = """You are creating a multi-hop evaluation benchmark for a Financial RAG system.
-Given TWO pages from corporate financial filings, generate 1 COMPARISON or ARITHMETIC question that requires combining facts or numbers from BOTH pages.
+Given TWO pages from corporate financial filings, generate 1 genuine COMPARISON or ARITHMETIC question about a shared financial metric or business trend (such as NIM, deposits, advances, NPA, revenue, PAT, or guidance) that requires combining BOTH pages.
 Rules:
 - Mention both companies or both periods clearly in the question.
+- Never invent trivial questions about dates, page numbers, or ranks; focus strictly on financial/business metrics.
 - Provide the concise ground-truth answer using ONLY facts/numbers present in the two pages.
 Return valid JSON:
 {"question": "...", "ground_truth": "..."}"""
@@ -83,14 +84,55 @@ _UNANSWERABLE_QUESTIONS = [
 ]
 
 
+def _is_disclaimer_page(text: str) -> bool:
+    lower = text.lower()
+    return ("forward-looking statements" in lower or "safe harbor" in lower) and len(text.split()) < 250
+
+
 def _pick_rich_pages(pages: List[dict], predicate, k: int, seed: int = 42) -> List[dict]:
     rng = random.Random(seed)
     candidates = [
         p for p in pages
-        if predicate(p) and len(p.get("text", "")) >= 400
+        if predicate(p) and len(p.get("text", "")) >= 400 and not _is_disclaimer_page(p.get("text", ""))
     ]
     rng.shuffle(candidates)
     return candidates[:k]
+
+
+def _pick_matched_pairs(pages_a: List[dict], pages_b: List[dict], k: int) -> List[tuple]:
+    """Pair pages that share common financial keywords so multi-hop comparisons are genuine."""
+    topics = ("margin", "deposit", "advances", "npa", "profit", "income", "casa", "capital", "credit", "ratio")
+    pairs = []
+    used_b = set()
+    for pa in pages_a:
+        ta = pa["text"].lower()
+        best = None
+        best_overlap = 0
+        for idx_b, pb in enumerate(pages_b):
+            if idx_b in used_b:
+                continue
+            tb = pb["text"].lower()
+            overlap = sum(1 for t in topics if t in ta and t in tb)
+            if overlap > best_overlap:
+                best_overlap = overlap
+                best = (idx_b, pb)
+        if best and best_overlap >= 1:
+            used_b.add(best[0])
+            pairs.append((pa, best[1]))
+        if len(pairs) >= k:
+            break
+    return pairs
+
+
+def _generate_qa(llm: LLMClient, fallback_llm: LLMClient, sys_p: str, usr_p: str) -> dict | None:
+    for client in (llm, fallback_llm):
+        try:
+            qa = client.generate_json(sys_p, usr_p)
+            if isinstance(qa, dict) and qa.get("question") and qa.get("ground_truth"):
+                return qa
+        except Exception:
+            continue
+    return None
 
 
 def build_golden_dataset(
@@ -105,7 +147,8 @@ def build_golden_dataset(
     - 8 unanswerable (CRAG refusal & hallucination check)
     """
     pages = json.loads(parsed_pages_path.read_text(encoding="utf-8"))
-    llm = LLMClient(provider="groq")
+    llm = LLMClient(provider="groq", fast=True)
+    fallback_llm = LLMClient(provider="groq", fast=False)
     dataset: List[dict] = []
     q_idx = 1
 
@@ -117,19 +160,24 @@ def build_golden_dataset(
                 p["metadata"]["company"] == c
                 and p["metadata"]["doc_type"] in ("financial_results", "investor_presentation")
             ),
-            k=4,
+            k=6,
             seed=100 + len(dataset),
         )
+        added = 0
         for p in picked:
+            if added >= 4:
+                break
             m = p["metadata"]
             prompt = (
                 f"Company: {m['company']} | Period: {m['fiscal_year']} {m.get('quarter') or ''} "
                 f"| File: {m['source_file']} | Page: {m['page_num']}\n\n"
                 f"Page Content:\n{p['text'][:2000]}"
             )
-            qa = llm.generate_json(_DIRECT_PROMPT, prompt)
+            qa = _generate_qa(llm, fallback_llm, _DIRECT_PROMPT, prompt)
+            if not qa:
+                continue
             print(f"[q_{q_idx:02d}] direct ({m['company']})", flush=True)
-            time.sleep(2.0)
+            time.sleep(1.5)
             dataset.append(
                 {
                     "id": f"q_{q_idx:02d}",
@@ -143,29 +191,35 @@ def build_golden_dataset(
                 }
             )
             q_idx += 1
+            added += 1
 
     # 2. Indirect (transcripts / narrative commentary = 10)
     indirect_pages = _pick_rich_pages(
         pages,
         lambda p: p["metadata"]["doc_type"] == "earnings_transcript",
-        k=7,
+        k=10,
         seed=202,
     ) + _pick_rich_pages(
         pages,
         lambda p: p["metadata"]["company"] == "RELIANCE",
-        k=3,
+        k=5,
         seed=203,
     )
-    for p in indirect_pages[:10]:
+    added = 0
+    for p in indirect_pages:
+        if added >= 10:
+            break
         m = p["metadata"]
         prompt = (
             f"Company: {m['company']} | Period: {m['fiscal_year']} {m.get('quarter') or ''} "
             f"| File: {m['source_file']} | Page: {m['page_num']}\n\n"
             f"Page Content:\n{p['text'][:2000]}"
         )
-        qa = llm.generate_json(_INDIRECT_PROMPT, prompt)
+        qa = _generate_qa(llm, fallback_llm, _INDIRECT_PROMPT, prompt)
+        if not qa:
+            continue
         print(f"[q_{q_idx:02d}] indirect ({m['company']})", flush=True)
-        time.sleep(2.0)
+        time.sleep(1.5)
         dataset.append(
             {
                 "id": f"q_{q_idx:02d}",
@@ -179,39 +233,43 @@ def build_golden_dataset(
             }
         )
         q_idx += 1
+        added += 1
 
-    # 3. Multi-hop pairs (10 total: 5 HDFC vs ICICI Q3FY26, 3 HDFC YoY Q3FY25 vs Q3FY26, 2 ICICI Q3 vs Q4)
+    # 3. Multi-hop pairs (10 total: topically matched across banks / periods)
     hdfc_q3_26 = _pick_rich_pages(
         pages,
-        lambda p: p["metadata"]["company"] == "HDFCBANK" and p["metadata"]["fiscal_year"] == "FY26" and p["metadata"]["is_table"],
-        k=5,
+        lambda p: p["metadata"]["company"] == "HDFCBANK" and p["metadata"]["fiscal_year"] == "FY26",
+        k=30,
         seed=301,
     )
     icici_q3_26 = _pick_rich_pages(
         pages,
-        lambda p: p["metadata"]["company"] == "ICICIBANK" and p["metadata"]["fiscal_year"] == "FY26" and p["metadata"]["quarter"] == "Q3" and p["metadata"]["is_table"],
-        k=5,
+        lambda p: p["metadata"]["company"] == "ICICIBANK" and p["metadata"]["fiscal_year"] == "FY26" and p["metadata"]["quarter"] == "Q3",
+        k=30,
         seed=302,
     )
     hdfc_q3_25 = _pick_rich_pages(
         pages,
         lambda p: p["metadata"]["company"] == "HDFCBANK" and p["metadata"]["fiscal_year"] == "FY25",
-        k=3,
+        k=20,
         seed=303,
     )
     icici_q4_26 = _pick_rich_pages(
         pages,
         lambda p: p["metadata"]["company"] == "ICICIBANK" and p["metadata"]["quarter"] == "Q4",
-        k=2,
+        k=20,
         seed=304,
     )
 
     pairs = (
-        list(zip(hdfc_q3_26, icici_q3_26))
-        + list(zip(hdfc_q3_26[:3], hdfc_q3_25))
-        + list(zip(icici_q3_26[:2], icici_q4_26))
+        _pick_matched_pairs(hdfc_q3_26, icici_q3_26, 6)
+        + _pick_matched_pairs(hdfc_q3_26, hdfc_q3_25, 4)
+        + _pick_matched_pairs(icici_q3_26, icici_q4_26, 3)
     )
-    for p1, p2 in pairs[:10]:
+    added = 0
+    for p1, p2 in pairs:
+        if added >= 10:
+            break
         m1, m2 = p1["metadata"], p2["metadata"]
         prompt = (
             f"Page 1 ({m1['company']} | {m1['fiscal_year']} {m1.get('quarter') or ''} | {m1['source_file']} Pg {m1['page_num']}):\n"
@@ -219,9 +277,11 @@ def build_golden_dataset(
             f"Page 2 ({m2['company']} | {m2['fiscal_year']} {m2.get('quarter') or ''} | {m2['source_file']} Pg {m2['page_num']}):\n"
             f"{p2['text'][:1500]}"
         )
-        qa = llm.generate_json(_MULTIHOP_PROMPT, prompt)
+        qa = _generate_qa(llm, fallback_llm, _MULTIHOP_PROMPT, prompt)
+        if not qa:
+            continue
         print(f"[q_{q_idx:02d}] multi_hop", flush=True)
-        time.sleep(2.0)
+        time.sleep(1.5)
         dataset.append(
             {
                 "id": f"q_{q_idx:02d}",
@@ -238,6 +298,7 @@ def build_golden_dataset(
             }
         )
         q_idx += 1
+        added += 1
 
     # 4. Unanswerable (8)
     for item in _UNANSWERABLE_QUESTIONS:

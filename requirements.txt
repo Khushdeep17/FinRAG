@@ -6,6 +6,7 @@ pypdf>=4.0.0
 sentence-transformers>=3.0.0
 rank-bm25>=0.2.2
 torch>=2.2.0
+hf_transfer>=0.1.6
 
 # Vector Database
 qdrant-client>=1.10.0
@@ -13,6 +14,11 @@ qdrant-client>=1.10.0
 # LLM APIs
 groq>=0.9.0
 google-genai>=0.3.0
+
+# Backend API & Interactive UI
+fastapi>=0.111.0
+uvicorn>=0.30.0
+streamlit>=1.35.0
 
 # Evaluation
 ragas>=0.2.0

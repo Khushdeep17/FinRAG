@@ -76,6 +76,50 @@ def evaluate_crag_guardrails(
     return metrics
 
 
+def run_llm_judge(records: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """
+    Lightweight Groq-native LLM-as-Judge evaluation (1-5 scale) for Faithfulness,
+    Completeness, and Factual Accuracy — works without OpenAI API keys.
+    """
+    from crag.llm import LLMClient
+
+    judge = LLMClient(provider="groq", fast=True)
+    answerable = [r for r in records if r.get("tier") != "unanswerable"]
+    if not answerable:
+        return {}
+
+    judge_prompt = """You are an impartial financial RAG evaluator.
+Score the generated answer against the ground truth and retrieved contexts on a 1 to 5 integer scale:
+- faithfulness (1-5): Does the answer rely ONLY on retrieved context without hallucinating facts/numbers?
+- completeness (1-5): Did it answer all parts of the question?
+- accuracy (1-5): Does it match the ground truth figures/facts?
+Return valid JSON:
+{"faithfulness": 5, "completeness": 5, "accuracy": 5}"""
+
+    scores = {"faithfulness": [], "completeness": [], "accuracy": []}
+    for idx, r in enumerate(answerable, start=1):
+        ctx_preview = "\n---\n".join(c[:1000] for c in r.get("contexts", [])[:3])
+        usr = (
+            f"Question: {r['question']}\n"
+            f"Ground Truth: {r['ground_truth']}\n"
+            f"Generated Answer: {r['answer']}\n\n"
+            f"Retrieved Contexts:\n{ctx_preview}"
+        )
+        try:
+            res = judge.generate_json(judge_prompt, usr)
+            for k in scores:
+                if k in res:
+                    scores[k].append(float(res[k]))
+        except Exception:
+            continue
+        time.sleep(0.5)
+
+    return {
+        f"avg_{k}": round(sum(v) / len(v), 2) if v else None
+        for k, v in scores.items()
+    } | {"judged_count": len(scores["faithfulness"])}
+
+
 def run_ragas_benchmark(records: List[Dict[str, Any]]) -> Dict[str, Any]:
     """
     Evaluate answerable CRAG outputs using RAGAS metrics:

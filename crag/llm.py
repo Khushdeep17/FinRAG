@@ -14,6 +14,10 @@ def _extract_json_block(text: str) -> Dict[str, Any]:
     fence_match = re.search(r"```(?:json)?\s*([\s\S]*?)```", cleaned)
     if fence_match:
         cleaned = fence_match.group(1).strip()
+    if not cleaned.startswith("{"):
+        brace_match = re.search(r"\{[\s\S]*\}", cleaned)
+        if brace_match:
+            cleaned = brace_match.group(0)
     return json.loads(cleaned)
 
 
@@ -62,14 +66,17 @@ class LLMClient:
 
     def generate_text(self, system_prompt: str, user_prompt: str) -> str:
         if self.provider == "groq":
-            resp = self.client.chat.completions.create(
-                model=self.model,
-                temperature=self.temperature,
-                messages=[
+            kwargs: Dict[str, Any] = {
+                "model": self.model,
+                "temperature": self.temperature,
+                "messages": [
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_prompt},
                 ],
-            )
+            }
+            if self.model.startswith("openai/gpt-oss"):
+                kwargs["reasoning_effort"] = "low"
+            resp = self.client.chat.completions.create(**kwargs)
             return resp.choices[0].message.content or ""
 
         from google.genai import types
@@ -86,17 +93,27 @@ class LLMClient:
 
     def generate_json(self, system_prompt: str, user_prompt: str) -> Dict[str, Any]:
         if self.provider == "groq":
-            resp = self.client.chat.completions.create(
-                model=self.model,
-                temperature=self.temperature,
-                response_format={"type": "json_object"},
-                messages=[
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": user_prompt},
-                ],
-            )
-            raw = resp.choices[0].message.content or "{}"
-            return _extract_json_block(raw)
+            try:
+                kwargs: Dict[str, Any] = {
+                    "model": self.model,
+                    "temperature": self.temperature,
+                    "response_format": {"type": "json_object"},
+                    "messages": [
+                        {"role": "system", "content": system_prompt},
+                        {"role": "user", "content": user_prompt},
+                    ],
+                }
+                if self.model.startswith("openai/gpt-oss"):
+                    kwargs["reasoning_effort"] = "low"
+                resp = self.client.chat.completions.create(**kwargs)
+                raw = resp.choices[0].message.content or "{}"
+                return _extract_json_block(raw)
+            except Exception:
+                raw = self.generate_text(
+                    system_prompt + "\nRespond with ONLY valid JSON, no extra prose.",
+                    user_prompt,
+                )
+                return _extract_json_block(raw)
 
         from google.genai import types
 

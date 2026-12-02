@@ -15,6 +15,7 @@ env/
 data/raw/*
 data/processed/*
 qdrant_storage/
+qdrant_indexes/
 *.zip
 
 # Temporary eval outputs

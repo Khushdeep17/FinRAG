@@ -32,7 +32,7 @@ class FinCRAGPipeline:
         fast_llm: LLMClient | None = None,
         max_rewrites: int = 1,
         top_k_candidates: int = 25,
-        top_n_per_subquery: int = 4,
+        top_n_per_subquery: int = 3,
     ):
         self.retriever = retriever
         self.llm = llm or LLMClient(fast=False)
