@@ -55,6 +55,9 @@ class FinCRAGPipeline:
                 quarter=sub_query.quarter,
                 doc_type=sub_query.doc_type,
             )
+            if not hits:
+                return [], retries
+
             relevant, _ = grade_chunks(current_query, hits, self.fast_llm)
             if relevant:
                 return relevant, retries
@@ -88,6 +91,7 @@ class FinCRAGPipeline:
             verified_chunks=verified_chunks,
             llm=self.llm,
             requires_calculation=routed.requires_calculation,
+            math_llm=self.fast_llm,
         )
 
         return CRAGResponse(

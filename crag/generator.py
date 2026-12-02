@@ -18,7 +18,7 @@ _GENERATOR_SYSTEM_PROMPT = """You are FinRAG, a strict, fact-grounded financial 
 Rules:
 1. Answer ONLY using the verified filing chunks and deterministic Python calculator outputs provided below.
 2. NEVER invent, estimate, or extrapolate numbers not present in the context.
-3. Attach inline citations for every claim or number in the exact format [source_file | Pg X].
+3. Attach inline citations for every claim or number using ASCII square brackets in the exact format [source_file | Pg X] (never use 【】).
 4. If the verified context lacks enough information to answer the question reliably, respond clearly with:
    "Insufficient data in the indexed financial filings to answer this reliably."
 5. Keep the answer concise, structured, and executive-ready (use Markdown tables when comparing periods or companies)."""
@@ -50,6 +50,7 @@ def generate_grounded_answer(
     verified_chunks: List[dict],
     llm: LLMClient,
     requires_calculation: bool = False,
+    math_llm: LLMClient | None = None,
 ) -> Dict[str, Any]:
     """
     Generate a strictly grounded answer with inline citations and optional
@@ -65,10 +66,11 @@ def generate_grounded_answer(
 
     context_str, citations = format_context(verified_chunks)
     calculations: List[Dict[str, Any]] = []
+    extractor_llm = math_llm or llm
 
     if requires_calculation:
         try:
-            plan = llm.generate_json(
+            plan = extractor_llm.generate_json(
                 _MATH_PLAN_SYSTEM_PROMPT,
                 f"Question: {query}\n\nVerified Context:\n{context_str}",
             )

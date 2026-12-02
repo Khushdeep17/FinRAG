@@ -1,3 +1,4 @@
+import os
 from typing import Dict, List
 
 import torch
@@ -6,11 +7,12 @@ from sentence_transformers import CrossEncoder
 
 class CrossEncoderReranker:
     """
-    Reranks hybrid search candidates (top-25) using BAAI/bge-reranker-v2-m3
+    Reranks hybrid search candidates (top-25) using a Cross-Encoder (default BAAI/bge-reranker-v2-m3)
     and resolves child chunks back to deduplicated parent contexts.
     """
 
-    def __init__(self, model_name: str = "BAAI/bge-reranker-v2-m3", device: str | None = None):
+    def __init__(self, model_name: str | None = None, device: str | None = None):
+        model_name = model_name or os.getenv("RERANKER_MODEL", "BAAI/bge-reranker-v2-m3")
         if device is None:
             device = "cuda" if torch.cuda.is_available() else "cpu"
         self.model = CrossEncoder(model_name, device=device)

@@ -15,13 +15,16 @@ class FinRAGRetriever:
         qdrant_path: str = "./qdrant_storage",
         collection_name: str = "finrag_filings",
         artifacts_dir: str = "./data/processed",
+        embedding_model: str | None = None,
+        reranker_model: str | None = None,
+        use_dense: bool = True,
         use_reranker: bool = True,
     ):
         self.artifacts_dir = Path(artifacts_dir)
         self.sparse_path = self.artifacts_dir / "bm25_sparse.json"
         self.parent_store_path = self.artifacts_dir / "parent_store.json"
 
-        self.embedder = BGEEmbedder()
+        self.embedder = BGEEmbedder(model_name=embedding_model) if use_dense else None
         self.store = QdrantHybridStore(collection_name=collection_name, path=qdrant_path)
         self.sparse = (
             BM25SparseVectorizer.load(self.sparse_path)
@@ -33,10 +36,12 @@ class FinRAGRetriever:
             if self.parent_store_path.exists()
             else {}
         )
-        self.reranker = CrossEncoderReranker() if use_reranker else None
+        self.reranker = CrossEncoderReranker(model_name=reranker_model) if use_reranker else None
 
     def index(self, parents: List[ParentChunk], children: List[ChildChunk], recreate: bool = False) -> None:
-        """Fit BM25 sparse vectorizer, embed children with bge-m3, and upsert into Qdrant."""
+        """Fit BM25 sparse vectorizer, embed children with dense model, and upsert into Qdrant."""
+        if self.embedder is None:
+            raise ValueError("Cannot index without dense embedder (set use_dense=True).")
         texts = [c.text for c in children]
         if recreate or not self.sparse.vocab:
             self.sparse.fit(texts)
@@ -69,7 +74,11 @@ class FinRAGRetriever:
         mode: str = "hybrid",
     ) -> List[dict]:
         """Execute metadata-filtered retrieval (dense/sparse/hybrid) with optional cross-encoder reranking."""
-        q_dense = self.embedder.encode_query(query)
+        if self.embedder is None:
+            mode = "sparse"
+            q_dense = []
+        else:
+            q_dense = self.embedder.encode_query(query)
         q_sparse = self.sparse.transform_query(query)
 
         candidates = self.store.hybrid_search(

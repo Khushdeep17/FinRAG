@@ -1,5 +1,6 @@
 import json
 import math
+import os
 import re
 from collections import Counter
 from pathlib import Path
@@ -23,9 +24,10 @@ def tokenize(text: str) -> List[str]:
 
 
 class BGEEmbedder:
-    """Dense embedder using BAAI/bge-m3 (1024-dim, L2-normalized)."""
+    """Dense embedder using BAAI/bge-m3 or BAAI/bge-large-en-v1.5 (1024-dim, L2-normalized)."""
 
-    def __init__(self, model_name: str = "BAAI/bge-m3", device: str | None = None):
+    def __init__(self, model_name: str | None = None, device: str | None = None):
+        model_name = model_name or os.getenv("EMBEDDING_MODEL", "BAAI/bge-m3")
         if device is None:
             device = "cuda" if torch.cuda.is_available() else "cpu"
         self.model = SentenceTransformer(model_name, device=device)

@@ -31,7 +31,7 @@ Rules:
 - If the user compares multiple companies, quarters, or years, output a separate sub-query per entity/period.
 - Normalize company names to uppercase tickers/short names when obvious (e.g., HDFCBANK, ICICIBANK, RELIANCE, TCS, INFY) or null if unspecified.
 - Normalize fiscal_year as FY25, FY26, etc., and quarter as Q1, Q2, Q3, Q4 (or null if unspecified).
-- Set doc_type to "annual_report", "earnings_transcript", "investor_presentation", "financial_results", or null.
+- Set doc_type ONLY if the user explicitly mentions a document type (e.g., "transcript", "presentation", "annual report"); otherwise ALWAYS set doc_type to null so all filing types are searched.
 - Set requires_calculation to true if the question asks for growth rates, margins, ratios, sums, or differences.
 Return valid JSON matching:
 {
