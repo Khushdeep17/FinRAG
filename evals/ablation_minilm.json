@@ -1,0 +1,158 @@
+{
+  "dense": {
+    "overall": {
+      "count": 32,
+      "mrr": 0.6552,
+      "ndcg@10": 0.6397,
+      "recall@5": 0.6406,
+      "precision@5": 0.1438,
+      "recall@10": 0.7188,
+      "precision@10": 0.0813
+    },
+    "tier:direct": {
+      "count": 12,
+      "mrr": 0.6556,
+      "ndcg@10": 0.6978,
+      "recall@5": 0.75,
+      "precision@5": 0.15,
+      "recall@10": 0.8333,
+      "precision@10": 0.0833
+    },
+    "tier:indirect": {
+      "count": 10,
+      "mrr": 0.91,
+      "ndcg@10": 0.9289,
+      "recall@5": 0.9,
+      "precision@5": 0.18,
+      "recall@10": 1.0,
+      "precision@10": 0.1
+    },
+    "tier:multi_hop": {
+      "count": 10,
+      "mrr": 0.4,
+      "ndcg@10": 0.2807,
+      "recall@5": 0.25,
+      "precision@5": 0.1,
+      "recall@10": 0.3,
+      "precision@10": 0.06
+    },
+    "elapsed_sec": 9.17
+  },
+  "sparse": {
+    "overall": {
+      "count": 32,
+      "mrr": 0.6746,
+      "ndcg@10": 0.6824,
+      "recall@5": 0.7188,
+      "precision@5": 0.1625,
+      "recall@10": 0.7812,
+      "precision@10": 0.0906
+    },
+    "tier:direct": {
+      "count": 12,
+      "mrr": 0.8009,
+      "ndcg@10": 0.8495,
+      "recall@5": 0.9167,
+      "precision@5": 0.1833,
+      "recall@10": 1.0,
+      "precision@10": 0.1
+    },
+    "tier:indirect": {
+      "count": 10,
+      "mrr": 0.85,
+      "ndcg@10": 0.8631,
+      "recall@5": 0.9,
+      "precision@5": 0.18,
+      "recall@10": 0.9,
+      "precision@10": 0.09
+    },
+    "tier:multi_hop": {
+      "count": 10,
+      "mrr": 0.3476,
+      "ndcg@10": 0.3011,
+      "recall@5": 0.3,
+      "precision@5": 0.12,
+      "recall@10": 0.4,
+      "precision@10": 0.08
+    },
+    "elapsed_sec": 9.83
+  },
+  "hybrid_rrf": {
+    "overall": {
+      "count": 32,
+      "mrr": 0.7344,
+      "ndcg@10": 0.6981,
+      "recall@5": 0.7188,
+      "precision@5": 0.1625,
+      "recall@10": 0.7188,
+      "precision@10": 0.0813
+    },
+    "tier:direct": {
+      "count": 12,
+      "mrr": 0.8333,
+      "ndcg@10": 0.8552,
+      "recall@5": 0.9167,
+      "precision@5": 0.1833,
+      "recall@10": 0.9167,
+      "precision@10": 0.0917
+    },
+    "tier:indirect": {
+      "count": 10,
+      "mrr": 0.9,
+      "ndcg@10": 0.9,
+      "recall@5": 0.9,
+      "precision@5": 0.18,
+      "recall@10": 0.9,
+      "precision@10": 0.09
+    },
+    "tier:multi_hop": {
+      "count": 10,
+      "mrr": 0.45,
+      "ndcg@10": 0.3077,
+      "recall@5": 0.3,
+      "precision@5": 0.12,
+      "recall@10": 0.3,
+      "precision@10": 0.06
+    },
+    "elapsed_sec": 10.92
+  },
+  "hybrid_rerank": {
+    "overall": {
+      "count": 32,
+      "mrr": 0.5805,
+      "ndcg@10": 0.6052,
+      "recall@5": 0.6719,
+      "precision@5": 0.15,
+      "recall@10": 0.7969,
+      "precision@10": 0.0906
+    },
+    "tier:direct": {
+      "count": 12,
+      "mrr": 0.5722,
+      "ndcg@10": 0.6743,
+      "recall@5": 0.8333,
+      "precision@5": 0.1667,
+      "recall@10": 1.0,
+      "precision@10": 0.1
+    },
+    "tier:indirect": {
+      "count": 10,
+      "mrr": 0.8,
+      "ndcg@10": 0.8487,
+      "recall@5": 0.9,
+      "precision@5": 0.18,
+      "recall@10": 1.0,
+      "precision@10": 0.1
+    },
+    "tier:multi_hop": {
+      "count": 10,
+      "mrr": 0.3708,
+      "ndcg@10": 0.2788,
+      "recall@5": 0.25,
+      "precision@5": 0.1,
+      "recall@10": 0.35,
+      "precision@10": 0.07
+    },
+    "elapsed_sec": 74.82
+  }
+}

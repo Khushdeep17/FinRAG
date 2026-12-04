@@ -26,7 +26,7 @@ class QdrantHybridStore:
         if url:
             self.client = QdrantClient(url=url)
         else:
-            self.client = QdrantClient(path=path)
+            self.client = QdrantClient(path=path, force_disable_check_same_thread=True)
 
     def ensure_collection(self, recreate: bool = False) -> None:
         exists = self.client.collection_exists(self.collection_name)

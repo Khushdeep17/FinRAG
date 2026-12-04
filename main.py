@@ -5,6 +5,7 @@ from pathlib import Path
 from crag.pipeline import FinCRAGPipeline
 from evals.ir_metrics import run_retrieval_ablation
 from evals.ragas_eval import evaluate_crag_guardrails
+from ingestion.chart_extractor import enrich_pages_with_charts
 from ingestion.chunker import build_parent_child_chunks
 from ingestion.parser import parse_pdf_to_markdown_pages, save_parsed_pages
 from retrieval.pipeline import FinRAGRetriever
@@ -54,16 +55,39 @@ def cmd_ingest_manifest(args: argparse.Namespace) -> None:
     print(f"Manifest ingested: {len(all_pages)} pages -> {len(parents)} parents, {len(children)} children.")
 
 
+def cmd_enrich_charts(args: argparse.Namespace) -> None:
+    parsed_path = Path(args.parsed_path)
+    pages = json.loads(parsed_path.read_text(encoding="utf-8"))
+    count = enrich_pages_with_charts(
+        pages,
+        raw_dir=Path(args.raw_dir),
+        max_pages=args.max_pages,
+        delay_sec=args.delay,
+        checkpoint_path=parsed_path,
+        provider=args.provider,
+    )
+    print(f"Enriched {count} chart pages in {parsed_path}")
+
+
 def cmd_query(args: argparse.Namespace) -> None:
     retriever = FinRAGRetriever(use_reranker=True)
     pipeline = FinCRAGPipeline(retriever=retriever)
-    resp = pipeline.run(args.question)
+    resp = pipeline.run(args.question, use_cache=not args.no_cache)
     print("\n=== Answer ===")
     print(resp.answer)
     if resp.calculations:
         print("\n=== Python Calculations ===")
         print(json.dumps(resp.calculations, indent=2))
-    print(f"\n[Sub-queries: {len(resp.sub_queries)} | Retries: {resp.retries_used} | Refused: {resp.refused}]")
+    tel = resp.telemetry
+    tok = tel.get("tokens", {})
+    print(
+        f"\n[Sub-queries: {len(resp.sub_queries)} | Retries: {resp.retries_used} | "
+        f"Refused: {resp.refused} | CacheHit: {resp.cache_hit} | "
+        f"Total: {tel.get('total_ms', 0):.0f}ms | Tokens: {tok.get('total_tokens', 0)}]"
+    )
+    if tel.get("stages_ms"):
+        stages_str = " | ".join(f"{k}={v:.0f}ms" for k, v in tel["stages_ms"].items())
+        print(f"[Stages: {stages_str}]")
 
 
 def cmd_eval(args: argparse.Namespace) -> None:
@@ -103,8 +127,17 @@ def main() -> None:
     p_man.add_argument("--recreate", action="store_true")
     p_man.set_defaults(func=cmd_ingest_manifest)
 
+    p_ch = sub.add_parser("enrich-charts", help="Extract numbers from chart/image slides via Vision LLM")
+    p_ch.add_argument("--parsed-path", default="data/processed/parsed_pages.json")
+    p_ch.add_argument("--raw-dir", default="data/raw")
+    p_ch.add_argument("--max-pages", type=int, default=None)
+    p_ch.add_argument("--delay", type=float, default=None, help="Seconds between calls (auto-paced if omitted)")
+    p_ch.add_argument("--provider", choices=["groq", "gemini"], default=None, help="Vision provider override")
+    p_ch.set_defaults(func=cmd_enrich_charts)
+
     p_q = sub.add_parser("query", help="Ask a financial question via FinCRAG")
     p_q.add_argument("question")
+    p_q.add_argument("--no-cache", action="store_true", help="Bypass disk query cache")
     p_q.set_defaults(func=cmd_query)
 
     p_ev = sub.add_parser("eval", help="Run retrieval ablation & CRAG evaluation")

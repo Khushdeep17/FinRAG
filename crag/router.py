@@ -30,7 +30,8 @@ Decompose the user's question into 1 or more focused sub-queries with metadata f
 Rules:
 - If the user compares multiple companies, quarters, or years, output a separate sub-query per entity/period.
 - Normalize company names to uppercase tickers/short names when obvious (e.g., HDFCBANK, ICICIBANK, RELIANCE, TCS, INFY) or null if unspecified.
-- Normalize fiscal_year as FY25, FY26, etc., and quarter as Q1, Q2, Q3, Q4 (or null if unspecified).
+- Normalize Indian fiscal periods: Apr-Mar year (e.g., Oct-Dec 2025 = Q3 FY26, Oct-Dec 2024 = Q3 FY25, Jan-Mar 2026 = Q4 FY26). Set fiscal_year (e.g., FY25, FY26) and quarter (Q1..Q4), or null if unspecified.
+- Keep search_query focused on the financial metric/topic and standard synonyms/abbreviations (e.g., "Capital Adequacy Ratio CAR CRAR", "Net Interest Margin NIM", "Gross NPA GNPA") without filler words like "Compare".
 - Set doc_type ONLY if the user explicitly mentions a document type (e.g., "transcript", "presentation", "annual report"); otherwise ALWAYS set doc_type to null so all filing types are searched.
 - Set requires_calculation to true if the question asks for growth rates, margins, ratios, sums, or differences.
 Return valid JSON matching:

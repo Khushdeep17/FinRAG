@@ -247,7 +247,7 @@
     }
   },
   {
-    "text": "## Key financial parameters for Q3 FY26\n\n<!-- image -->\n\n<!-- image -->",
+    "text": "## Key financial parameters for Q3 FY26\n\n<!-- image -->\n\n<!-- image -->\n\n### Extracted Chart Data\n| Metric | Value | Change YoY | Change QoQ |\n| :--- | :--- | :--- | :--- |\n| Average deposits | ₹ 27,524 bn | ↑ 12.2% | ↑ 1.5% |\n| Average advances under management | ₹ 28,641 bn | ↑ 9.0% | ↑ 2.5% |\n| Net interest margin (NIM) | 3.35% | - | - |\n| Core cost-to-income ratio | 39.2% | - | - |\n| Profit after tax | ₹ 187 bn | - | - |\n| EPS for the quarter | ₹ 12.1 | - | - |\n| Gross NPA | 1.24% | - | - |\n| Gross NPA (ex-agri) | 0.97% | - | - |\n| Return on assets | 1.9% | - | - |\n| Capital adequacy ratio | 19.9% | - | - |\n| CET1 | 17.4% | - | - |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY26",
@@ -256,7 +256,8 @@
       "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
       "page_num": 3,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -286,7 +287,7 @@
     }
   },
   {
-    "text": "## Capital and liquidity metrics\n\n<!-- image -->\n\n## Capital adequacy\n\n<!-- image -->\n\n## Liquidity coverage ratio\n\n<!-- image -->\n\nQ2 Sep'24 Q3 Dec'24 Q4 Mar'25 Q1 Jun'25 Q2 Sep'25 Q3 Dec'25",
+    "text": "## Capital and liquidity metrics\n\n<!-- image -->\n\n## Capital adequacy\n\n<!-- image -->\n\n## Liquidity coverage ratio\n\n<!-- image -->\n\nQ2 Sep'24 Q3 Dec'24 Q4 Mar'25 Q1 Jun'25 Q2 Sep'25 Q3 Dec'25\n\n### Extracted Chart Data\n| Metric | Sep'24 | Dec'24 | Mar'25 | Jun'25 | Sep'25 | Dec'25 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| Total Capital (%) | 19.8% | 20.0% | 19.6% | 19.9% | 20.0% | 19.9% |\n| Tier 1 Capital (%) | 17.8% | 18.0% | 17.7% | 17.8% | 17.9% | 17.8% |\n\n| Metric | Q2 Sep'24 | Q3 Dec'24 | Q4 Mar'25 | Q1 Jun'25 | Q2 Sep'25 | Q3 Dec'25 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| Liquidity coverage ratio (%) | 128% | 125% | 119% | 124% | 120% | 116% |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY26",
@@ -295,11 +296,12 @@
       "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
       "page_num": 6,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Growth in deposits\n\n<!-- image -->\n\n<!-- image -->\n\n<!-- image -->\n\n<!-- image -->",
+    "text": "## Growth in deposits\n\n<!-- image -->\n\n<!-- image -->\n\n<!-- image -->\n\n<!-- image -->\n\n### Extracted Chart Data\n| Metric | Q2 Sep'24 | Q3 Dec'24 | Q4 Mar'25 | Q1 Jun'25 | Q2 Sep'25 | Q3 Dec'25 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Average Deposits (₹ bn)** | 23,540 | 24,528 | 25,280 | 26,576 | 27,105 | 27,524 |\n| **EOP Deposits (₹ bn)** | 25,001 | 25,638 | 27,147 | 27,841 | 28,018 | 28,601 |\n\n**Growth Indicators:**\n*   **Average Deposits:**\n    *   Q2 Sep'24 to Q2 Sep'25: ↑ 12.2%\n    *   Q2 Sep'25 to Q3 Dec'25: ↑ 1.5%\n*   **EOP Deposits:**\n    *   Sep'24 to Sep'25: ↑ 11.6%\n    *   Sep'25 to Dec'25: ↑ 2.1%",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY26",
@@ -308,11 +310,12 @@
       "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
       "page_num": 7,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Growth in advances\n\n<!-- image -->\n\n<!-- image -->\n\n## Average advances under management\n\n<!-- image -->",
+    "text": "## Growth in advances\n\n<!-- image -->\n\n<!-- image -->\n\n## Average advances under management\n\n<!-- image -->\n\n### Extracted Chart Data\n| Metric | Period | Value (₹ bn) |\n| :--- | :--- | :--- |\n| Average advances under management | Q2 Sep'24 | 25,639 |\n| Average advances under management | Q3 Dec'24 | 26,276 |\n| Average advances under management | Q4 Mar'25 | 26,955 |\n| Average advances under management | Q1 Jun'25 | 27,423 |\n| Average advances under management | Q2 Sep'25 | 27,946 |\n| Average advances under management | Q3 Dec'25 | 28,641 |\n| Average advances under management | YoY Growth (Q3 Dec'25) | 19.0% |\n| Average advances under management | QoQ Growth (Q3 Dec'25) | 2.5% |\n| EOP advances under management | Sep'24 | 26,334 |\n| EOP advances under management | Dec'24 | 26,839 |\n| EOP advances under management | Mar'25 | 27,733 |\n| EOP advances under management | Jun'25 | 27,820 |\n| EOP advances under management | Sep'25 | 28,688 |\n| EOP advances under management | Dec'25 | 29,460 |\n| EOP advances under management | YoY Growth (Dec'25) | 19.8% |\n| EOP advances under management | QoQ Growth (Dec'25) | 2.7% |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY26",
@@ -321,11 +324,12 @@
       "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
       "page_num": 8,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Retail branch driving deposits\n\n<!-- image -->\n\n## Average Retail / Wholesale\n\n<!-- image -->\n\n## Proportion of CASA deposits\n\n<!-- image -->\n\nTime deposits EOP ; QoQ ↑ ₹ 0.46 tn (2.5%) : YoY ↑ ₹ 2.08 tn (12.3%)",
+    "text": "## Retail branch driving deposits\n\n<!-- image -->\n\n## Average Retail / Wholesale\n\n<!-- image -->\n\n## Proportion of CASA deposits\n\n<!-- image -->\n\nTime deposits EOP ; QoQ ↑ ₹ 0.46 tn (2.5%) : YoY ↑ ₹ 2.08 tn (12.3%)\n\n### Extracted Chart Data\n| Period | Retail (%) | Wholesale (%) |\n| :--- | :--- | :--- |\n| Q2 Sep'24 | 84% | 16% |\n| Q3 Dec'24 | 83% | 17% |\n| Q4 Mar'25 | 83% | 17% |\n| Q1 Jun'25 | 82% | 18% |\n| Q2 Sep'25 | 83% | 17% |\n| Q3 Dec'25 | 83% | 17% |\n\n| Period | CA (₹ bn) | SA (₹ bn) | Total (₹ bn) | CASA % |\n| :--- | :--- | :--- | :--- | :--- |\n| Sep'24 | 2,754 | 6,081 | 8,835 | 35% |\n| Dec'24 | 2,671 | 6,056 | 8,727 | 34% |\n| Mar'25 | 3,141 | 6,305 | 9,446 | 35% |\n| Jun'25 | 2,980 | 6,390 | 9,370 | 34% |\n| Sep'25 | 2,964 | 6,527 | 9,491 | 34% |\n| Dec'25 | 2,995 | 6,617 | 9,612 | 34% |\n\n**CASA % Change:**\n*   Sep'24 to Dec'25: ↑ 10.1%\n*   Sep'25 to Dec'25: ↑ 1.3%",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY26",
@@ -334,7 +338,8 @@
       "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
       "page_num": 9,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -351,7 +356,7 @@
     }
   },
   {
-    "text": "## Branch expansion and customer relationships\n\n<!-- image -->\n\n## Branch network\n\n## Customer base\n\n<!-- image -->\n\n<!-- image -->\n\n## Distribution strength enables reach for customer engagement\n\n<!-- image -->",
+    "text": "## Branch expansion and customer relationships\n\n<!-- image -->\n\n## Branch network\n\n## Customer base\n\n<!-- image -->\n\n<!-- image -->\n\n## Distribution strength enables reach for customer engagement\n\n<!-- image -->\n\n### Extracted Chart Data\n| Metric | Sep'24 | Dec'24 | Mar'25 | Jun'25 | Sep'25 | Dec'25 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Total Branches (#s)** | 9,092 | 9,143 | 9,455 | 9,499 | 9,545 | 9,616 |\n| **Metro (%)** | 28% | 28% | 28% | 28% | 28% | 29% |\n| **Urban (%)** | 21% | 21% | 24% | 21% | 21% | 21% |\n| **Semi-Urban (%)** | 34% | 34% | 34% | 34% | 33% | 33% |\n| **Rural (%)** | 17% | 17% | 17% | 17% | 17% | 17% |\n| **YoY Additions** | 1,147 | 1,052 | 717 | 648 | 453 | 473 |\n| **QoQ Additions** | 241 | 51 | 312 | 44 | 46 | 71 |\n\n| Period | Dec'21 | Dec'22 | Dec'23 | Dec'24 | Dec'25 |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| **Customer Base (#mn)** | 69 | 81 | 93 | 97 | 100 |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY26",
@@ -360,11 +365,12 @@
       "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
       "page_num": 11,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Net revenues\n\n<!-- image -->\n\n| YoY   | 9%   | 6%   | (7%)   | 31%   | 10%   | 9%   |\n|-------|------|------|--------|-------|-------|------|\n| QoQ   | 3%   | 1%   | 5%     | 21%   | (14%) | (0%) |\n\n<!-- image -->\n\n<!-- image -->",
+    "text": "## Net revenues\n\n<!-- image -->\n\n| YoY   | 9%   | 6%   | (7%)   | 31%   | 10%   | 9%   |\n|-------|------|------|--------|-------|-------|------|\n| QoQ   | 3%   | 1%   | 5%     | 21%   | (14%) | (0%) |\n\n<!-- image -->\n\n<!-- image -->\n\n### Extracted Chart Data\n| Metric | Q2 Sep'24 | Q3 Dec'24 | Q4 Mar'25 | Q1 Jun'25* | Q2 Sep'25 | Q3 Dec'25 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Net revenue (₹ bn)** | 416 | 421 | 441 | 532 | 459 | 459 |\n| **Net Interest Income (%)** | 72% | 73% | 73% | 71% | 69% | 71% |\n| **Non Interest Income (%)** | 28% | 27% | 27% | 29% | 31% | 29% |\n\n*\\* excluding transaction gains*",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY26",
@@ -373,11 +379,12 @@
       "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
       "page_num": 12,
       "section": null,
-      "is_table": true
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Net interest income\n\n<!-- image -->\n\n## Net interest income\n\n| YoY   | 10%   | 8%   | 10%   | 5%   | 5%   | 6%   |\n|-------|-------|------|-------|------|------|------|\n| QoQ   | 1%    | 2%   | 5%    | (2%) | 0%   | 3%   |\n\n<!-- image -->\n\n## Net interest margin (NIM)\n\n<!-- image -->\n\nIEA: Interest Earning Assets",
+    "text": "## Net interest income\n\n<!-- image -->\n\n## Net interest income\n\n| YoY   | 10%   | 8%   | 10%   | 5%   | 5%   | 6%   |\n|-------|-------|------|-------|------|------|------|\n| QoQ   | 1%    | 2%   | 5%    | (2%) | 0%   | 3%   |\n\n<!-- image -->\n\n## Net interest margin (NIM)\n\n<!-- image -->\n\nIEA: Interest Earning Assets\n\n### Extracted Chart Data\n| Period | NIM (%) | NIM (IEA) (%) |\n| :--- | :--- | :--- |\n| Q2 Sep'24 | 3.7% | 3.5% |\n| Q3 Dec'24 | 3.4% | 3.6% |\n| Q4 Mar'25 | 3.5% | 3.7% |\n| Q1 Jun'25 | 3.4% | 3.5% |\n| Q2 Sep'25 | 3.3% | 3.4% |\n| Q3 Dec'25 | 3.4% | 3.5% |\n| Q3 Dec'25 (Callout) | 3.35% | - |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY26",
@@ -386,7 +393,8 @@
       "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
       "page_num": 13,
       "section": null,
-      "is_table": true
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -403,7 +411,7 @@
     }
   },
   {
-    "text": "## Other income\n\n<!-- image -->\n\n## Fee income mix\n\n<!-- image -->\n\n| YoY   | 7%   | 3%   | (34%)   | 104%   | 25%   | 16%   |\n|-------|------|------|---------|--------|-------|-------|\n| QoQ   | 8%   | (0%) | 5%      | 81%    | (34%) | (8%)  |\n\n<!-- image -->\n\n* excluding transaction gains, YoY growth is 18% &amp; QoQ growth is 5%",
+    "text": "## Other income\n\n<!-- image -->\n\n## Fee income mix\n\n<!-- image -->\n\n| YoY   | 7%   | 3%   | (34%)   | 104%   | 25%   | 16%   |\n|-------|------|------|---------|--------|-------|-------|\n| QoQ   | 8%   | (0%) | 5%      | 81%    | (34%) | (8%)  |\n\n<!-- image -->\n\n* excluding transaction gains, YoY growth is 18% &amp; QoQ growth is 5%\n\n### Extracted Chart Data\nBased on the provided image, here is the extracted numerical data from the charts that was not fully captured in the plain text.\n\n### Other Income (₹ bn)\n\n| Quarter | Fees & Commissions | Net trading & MTM income | Other Miscellaneous Income | FX & Derivative income | Total |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| Q2 Sep'24 | 81 | 13 | 16 | 115 | 115 |\n| Q3 Dec'24 | 82 | 14 | 18 | 115 | 115 |\n| Q4 Mar'25 | 85 | 14 | 17 | 120 | 120 |\n| Q1 Jun'25* | 76 | 16 | 101 | 24 | 217 |\n| Q2 Sep'25 | 88 | 16 | 24 | 15 | 144 |\n| Q3 Dec'25 | 92 | 14 | 9 | 17 | 133 |\n\n*(Note: The total for Q1 Jun'25 is 217, which includes a large spike in \"Other Miscellaneous Income\" of 101.)*\n\n### Fee Income Mix (%)\n\n| Quarter | Third Party Products | Retail assets | Payments | Retail liabilities | Wholesale |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| Q2 Sep'24 | 24% | 17% | 36% | 18% | 6% |\n| Q3 Dec'24 | 24% | 17% | 36% | 18% | 6% |\n| Q4 Mar'25 | 28% | 18% | 35% | 13% | 6% |\n| Q1 Jun'25 | 22% | 19% | 36% | 17% | 6% |\n| Q2 Sep'25 | 24% | 19% | 34% | 16% | 7% |\n| Q3 Dec'25 | 23% | 19% | 35% | 17% | 6% |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY26",
@@ -412,11 +420,12 @@
       "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
       "page_num": 15,
       "section": null,
-      "is_table": true
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Operating expenses\n\n<!-- image -->\n\n## Operating expenses\n\n<!-- image -->\n\n<!-- image -->",
+    "text": "## Operating expenses\n\n<!-- image -->\n\n## Operating expenses\n\n<!-- image -->\n\n<!-- image -->\n\n### Extracted Chart Data\n| Metric | Q2 Sep'24 | Q3 Dec'24 | Q4 Mar'25 | Q1 Jun'25 | Q2 Sep'25 | Q3 Dec'25 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Operating expenses (Total)** | 169 | 171 | 176 | 174 | 180 | 180 |\n| **Staff costs** | 60 | 60 | 61 | 62 | 65 | 64 |\n| **Other operating expenses** | 109 | 112 | 114 | 113 | 115 | 116 |\n| **Cost to income ratio** | 40.6% | 40.6% | 39.8% | 39.6%# | 39.2% | 39.2% |\n| **Cost to assets** | 1.9% | 1.9% | 1.9% | 1.9% | 1.9% | 1.9% |\n\n*Note: # including transaction gains cost to income would be 32.8%*",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY26",
@@ -425,11 +434,12 @@
       "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
       "page_num": 16,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Resilient asset quality\n\n<!-- image -->\n\n## Gross NPA and Net NPA\n\n## GNPA by Segment\n\n<!-- image -->\n\n1.2%\n\n<!-- image -->\n\n## Stable asset quality across segments",
+    "text": "## Resilient asset quality\n\n<!-- image -->\n\n## Gross NPA and Net NPA\n\n## GNPA by Segment\n\n<!-- image -->\n\n1.2%\n\n<!-- image -->\n\n## Stable asset quality across segments\n\n### Extracted Chart Data\n| Period | GNPA (%) | NNPA (%) |\n| :--- | :--- | :--- |\n| Dec'24 | 1.4% | 0.5% |\n| Mar'25 | 1.3% | 0.4% |\n| Jun'25 | 1.4% | 0.5% |\n| Sep'25 | 1.2% | 0.4% |\n| Dec'25 | 1.2% | 0.4% |\n\n| Period | GNPA (ex-agri) (%) |\n| :--- | :--- |\n| Dec'24 | 1.2% |\n| Mar'25 | 1.1% |\n| Jun'25 | 1.1% |\n| Sep'25 | 1.0% |\n| Dec'25 | 1.0% |\n\n| Period | Retail (%) | Retail (ex-Agri) (%) | Others (%) |\n| :--- | :--- | :--- | :--- |\n| Sep'25 | 1.2% | 0.8% | 1.2% |\n| Dec'25 | 1.2% | 0.7% | 1.1% |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY26",
@@ -438,11 +448,12 @@
       "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
       "page_num": 17,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Movement of NPAs\n\n<!-- image -->\n\n<!-- image -->",
+    "text": "## Movement of NPAs\n\n<!-- image -->\n\n<!-- image -->\n\n### Extracted Chart Data\n| Metric | GNPA as on Jun'25 (bps) | GNPA as on Jun'25 (₹ bn) | Slippages (bps) | Slippages (₹ bn) | Upgrades & Recoveries (₹ bn) | Write offs (₹ bn) | GNPA as on Sep'25 (bps) | GNPA as on Sep'25 (₹ bn) |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **GNPA** | 140 | 370 | 74 | 74 | 68 | 33 | 124 | 343 |\n| **Ex-agri** | 114 | - | - | 63 | - | - | 99 | - |\n\n| Metric | GNPA as on Sep'25 (bps) | GNPA as on Sep'25 (₹ bn) | Slippages (bps) | Slippages (₹ bn) | Upgrades & Recoveries (₹ bn) | Write offs (₹ bn) | GNPA as on Dec'25 (bps) | GNPA as on Dec'25 (₹ bn) |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **GNPA** | 124 | 343 | 86 | 86 | 45 | 32 | 124 | 352 |\n| **Ex-agri** | 99 | - | - | 67 | - | - | 97 | - |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY26",
@@ -451,11 +462,12 @@
       "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
       "page_num": 18,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Credit cost and stock of provisions\n\n<!-- image -->\n\n## Credit cost\n\n<!-- image -->\n\n## Stock of provisions\n\n<!-- image -->\n\n37\n\n32\n\n32\n\n35\n\n38\n\n₹ bn\n\n*\n\nQ3 Dec'24 Q4 Mar'25 Q1 Jun'25 Q2 Sep'25 Q3 Dec'25\n\nCredit cost\n\n*\n\n| ex-agri   | 71%    | 71%    | 71%                 | 70%    | 70%    |\n|-----------|--------|--------|---------------------|--------|--------|\n|           | 68%    | 68%    | 67%                 | 67%    | 66%    |\n| Dec'24    | Dec'24 | Mar'25 | Jun'25 Specific PCR | Sep'25 | Dec'25 |\n\n*Q3 Dec'25 - excludes release of provision in respect of large borrower group on fulfilment of condition # after release of provision in respect of large borrower group on fulfilment of condition *Q1 Jun'25 - excludes contingent provision of ₹ 17 billion &amp; floating provision of ₹ 90 billion\n\n19\n\nHDFC Bank Presentation Q3 FY2026",
+    "text": "## Credit cost and stock of provisions\n\n<!-- image -->\n\n## Credit cost\n\n<!-- image -->\n\n## Stock of provisions\n\n<!-- image -->\n\n37\n\n32\n\n32\n\n35\n\n38\n\n₹ bn\n\n*\n\nQ3 Dec'24 Q4 Mar'25 Q1 Jun'25 Q2 Sep'25 Q3 Dec'25\n\nCredit cost\n\n*\n\n| ex-agri   | 71%    | 71%    | 71%                 | 70%    | 70%    |\n|-----------|--------|--------|---------------------|--------|--------|\n|           | 68%    | 68%    | 67%                 | 67%    | 66%    |\n| Dec'24    | Dec'24 | Mar'25 | Jun'25 Specific PCR | Sep'25 | Dec'25 |\n\n*Q3 Dec'25 - excludes release of provision in respect of large borrower group on fulfilment of condition # after release of provision in respect of large borrower group on fulfilment of condition *Q1 Jun'25 - excludes contingent provision of ₹ 17 billion &amp; floating provision of ₹ 90 billion\n\n19\n\nHDFC Bank Presentation Q3 FY2026\n\n### Extracted Chart Data\nBased on the provided image, here is the extracted numerical data from the charts and KPI boxes:\n\n### Credit Cost (bps)\n\n| Period | Credit cost | Credit cost (net of recoveries) |\n| :--- | :--- | :--- |\n| Q3 Dec'24 | 50 bps | 36 bps |\n| Q4 Mar'25 | 48 bps | 29 bps |\n| Q1 Jun'25* | 56 bps | 41 bps |\n| Q2 Sep'25 | 51 bps | 37 bps |\n| Q3 Dec'25* | 55 bps | 41 bps |\n\n### Credit Cost (₹ bn)\n\n| Period | Credit cost |\n| :--- | :--- |\n| Q3 Dec'24 | 32 |\n| Q4 Mar'25 | 32 |\n| Q1 Jun'25* | 37 |\n| Q2 Sep'25 | 35 |\n| Q3 Dec'25* | 38 |\n\n### Stock of Provisions (₹ bn)\n\n| Period | Specific | Contingent | Floating | General | Total |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| Dec'24 | 244 | 135 | 124 | 104 | 607 |\n| Mar'25 | 239 | 135 | 124 | 108 | 606 |\n| Jun'25 | 248 | 152 | 214 | 106 | 720 |\n| Sep'25 | 228 | 167 | 214 | 113 | 722 |\n| Dec'25 | 232 | 157# | 214 | 115 | 718 |\n\n### Specific PCR (%)\n\n| Period | ex-agri | Total |\n| :--- | :--- | :--- |\n| Dec'24 | 68% | 71% |\n| Mar'25 | 68% | 71% |\n| Jun'25 | 67% | 71% |\n| Sep'25 | 67% | 70% |\n| Dec'25 | 66% | 70% |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY26",
@@ -464,11 +476,12 @@
       "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
       "page_num": 19,
       "section": null,
-      "is_table": true
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Profitability\n\n<!-- image -->\n\n## Standalone profit after tax\n\n<!-- image -->\n\n<!-- image -->",
+    "text": "## Profitability\n\n<!-- image -->\n\n## Standalone profit after tax\n\n<!-- image -->\n\n<!-- image -->\n\n### Extracted Chart Data\n| Metric | Q2 Sep'24 | Q3 Dec'24 | Q4 Mar'25 | Q1 Jun'25 | Q2 Sep'25 | Q3 Dec'25 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Standalone profit after tax (₹ bn)** | 168 | 167 | 176 | 182 | 186 | 187 |\n| **YoY (%)** | 5% | 2% | 7% | 12% | 11% | 12% |\n| **Earnings per share (₹)** | 11.0 | 11.0 | 11.5 | 11.9 | 12.1 | 12.1 |\n| **Average number of shares (# bn)** | 15.24 | 15.28 | 15.30 | 15.32 | 15.35 | 15.38 |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY26",
@@ -477,7 +490,8 @@
       "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
       "page_num": 20,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -585,7 +599,7 @@
     }
   },
   {
-    "text": "## Balance sheet and capital productivity\n\n<!-- image -->\n\n<!-- image -->\n\n## Healthy capital position and RoE\n\n<!-- image -->\n\n<!-- image -->",
+    "text": "## Balance sheet and capital productivity\n\n<!-- image -->\n\n<!-- image -->\n\n## Healthy capital position and RoE\n\n<!-- image -->\n\n<!-- image -->\n\n### Extracted Chart Data\n| Period | Assets (Rs cr) | RoA % | CET1 % | RoE % |\n| :--- | :--- | :--- | :--- | :--- |\n| FY15 | - | 2.0 | 13.7 | - |\n| FY16 | - | 1.9 | 13.2 | - |\n| FY17 | - | 1.9 | 12.8 | - |\n| FY18 | - | 1.9 | 12.2 | - |\n| FY19 | - | 1.9 | 14.9 | - |\n| FY20 | - | 2.0 | 16.4 | - |\n| FY21 | - | 2.0 | 16.9 | - |\n| FY22 | - | 2.0 | 16.7 | - |\n| FY23 | - | 2.1 | 16.4 | - |\n| FY24 | - | 2.0 | 16.3 | - |\n| FY25 | - | 1.9 | 17.2 | - |\n| Q1 Jun'25 | - | 1.9 | 17.4 | - |\n| Q2 Sep'25 | - | 1.9 | 17.5 | - |\n| Q3 Dec'25 | - | 1.9 | 17.4 | - |\n\n*(Note: The bar chart values for \"Assets\" are not explicitly labeled with numbers on the slide, only the line chart values for RoA, CET1, and RoE are provided.)*\n\n**Corrected Table based on visible labels:**\n\n| Period | RoA % | CET1 % | RoE % |\n| :--- | :--- | :--- | :--- |\n| FY15 | 2.0 | 13.7 | - |\n| FY16 | 1.9 | 13.2 | - |\n| FY17 | 1.9 | 12.8 | - |\n| FY18 | 1.9 | 12.2 | - |\n| FY19 | 1.9 | 14.9 | - |\n| FY20 | 2.0 | 16.4 | - |\n| FY21 | 2.0 | 16.9 | - |\n| FY22 | 2.0 | 16.7 | - |\n| FY23 | 2.1 | 16.4 | - |\n| FY24 | 2.0 | 16.3 | - |\n| FY25 | 1.9 | 17.2 | - |\n| Q1 Jun'25 | 1.9 | 17.4 | - |\n| Q2 Sep'25 | 1.9 | 17.5 | - |\n| Q3 Dec'25 | 1.9 | 17.4 | - |\n\n*(Note: The RoE line chart values are not explicitly labeled with numbers on the slide, only the bar chart values for CET1 and the line chart values for RoA are provided.)*\n\n**Final Extracted Data:**\n\n| Period | RoA % | CET1 % |\n| :--- | :--- | :--- |\n| FY15 | 2.0 | 13.7 |\n| FY16 | 1.9 | 13.2 |\n| FY17 | 1.9 | 12.8 |\n| FY18 | 1.9 | 12.2 |\n| FY19 | 1.9 | 14.9 |\n| FY20 | 2.0 | 16.4 |\n| FY21 | 2.0 | 16.9 |\n| FY22 | 2.0 | 16.7 |\n| FY23 | 2.1 | 16.4 |\n| FY24 | 2.0 | 16.3 |\n| FY25 | 1.9 | 17.2 |\n| Q1 Jun'25 | 1.9 | 17.4 |\n| Q2 Sep'25 | 1.9 | 17.5 |\n| Q3 Dec'25 | 1.9 | 17.4 |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY26",
@@ -594,11 +608,12 @@
       "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
       "page_num": 29,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Book value performance\n\n<!-- image -->\n\n<!-- image -->\n\n<!-- image -->\n\n30\n\nHDFC Bank Presentation Q3 FY2026\n\n* Book value per share for period prior to Q2 Sep'25 are adjusted for bonus share issuance",
+    "text": "## Book value performance\n\n<!-- image -->\n\n<!-- image -->\n\n<!-- image -->\n\n30\n\nHDFC Bank Presentation Q3 FY2026\n\n* Book value per share for period prior to Q2 Sep'25 are adjusted for bonus share issuance\n\n### Extracted Chart Data\n| Period | Standalone book value per share (₹) | Consolidated book value per share (₹) |\n| :--- | :--- | :--- |\n| Q3 Dec'22 | 240 | 248 |\n| Q4 Mar'23 | 251 | 260 |\n| Q1 Jun'23 | 263 | 272 |\n| Q2 Sep'23 | 267 | 277 |\n| Q3 Dec'23 | 278 | 288 |\n| Q4 Mar'24 | 290 | 301 |\n| Q1 Jun'24 | 301 | 313 |\n| Q2 Sep'24 | 304 | 316 |\n| Q3 Dec'24 | 316 | 329 |\n| Q4 Mar'25 | 328 | 341 |\n| Q1 Jun'25 | 341 | 354 |\n| Q2 Sep'25 | 340 | 354 |\n| Q3 Dec'25 | 353 | 367 |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY26",
@@ -607,7 +622,8 @@
       "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
       "page_num": 30,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -637,7 +653,7 @@
     }
   },
   {
-    "text": "## Top 20 borrower exposure as a % of total exposure\n\n<!-- image -->\n\n10.3% 9.8% 9.6% 9.7% 9.4% 9.2%\n\nSep'24 Dec'24 Mar'25\n\nJun'25\n\nSep'25 Dec'25",
+    "text": "## Top 20 borrower exposure as a % of total exposure\n\n<!-- image -->\n\n10.3% 9.8% 9.6% 9.7% 9.4% 9.2%\n\nSep'24 Dec'24 Mar'25\n\nJun'25\n\nSep'25 Dec'25\n\n### Extracted Chart Data\n| Period | Top 20 borrower exposure (% of total exposure) |\n| :--- | :--- |\n| Sep'24 | 10.3% |\n| Dec'24 | 9.8% |\n| Mar'25 | 9.6% |\n| Jun'25 | 9.7% |\n| Sep'25 | 9.4% |\n| Dec'25 | 9.2% |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY26",
@@ -646,11 +662,12 @@
       "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
       "page_num": 33,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Risk Weighted Assets\n\n<!-- image -->\n\n<!-- image -->\n\n## Risk Weight Density*\n\n63%\n\n63%\n\n64%\n\n65% 65%\n\n66%\n\nSep'24 Dec'24 Mar'25\n\nJun'25\n\nSep'25 Dec'25",
+    "text": "## Risk Weighted Assets\n\n<!-- image -->\n\n<!-- image -->\n\n## Risk Weight Density*\n\n63%\n\n63%\n\n64%\n\n65% 65%\n\n66%\n\nSep'24 Dec'24 Mar'25\n\nJun'25\n\nSep'25 Dec'25\n\n### Extracted Chart Data\nBased on the provided slide image, here is the extracted data from the charts:\n\n### **RWA to Total Assets**\n\n| Period | RWA to Total Assets (%) |\n| :--- | :--- |\n| Sep'24 | 67% |\n| Dec'24 | 67% |\n| Mar'25 | 68% |\n| Jun'25 | 69% |\n| Sep'25 | 70% |\n| Dec'25 | 70% |\n\n### **Risk Weight Density***\n\n| Period | Risk Weight Density (%) |\n| :--- | :--- |\n| Sep'24 | 63% |\n| Dec'24 | 63% |\n| Mar'25 | 64% |\n| Jun'25 | 65% |\n| Sep'25 | 65% |\n| Dec'25 | 66% |\n\n*\\*Risk Weight Density = RWA / (FB + NFB (post CCF))*",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY26",
@@ -659,11 +676,12 @@
       "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
       "page_num": 34,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Corporate rating mix - December'25\n\n<!-- image -->\n\n## Rating mix % of externally rated wholesale book (corporate &amp; mid corporate)\n\n<!-- image -->",
+    "text": "## Corporate rating mix - December'25\n\n<!-- image -->\n\n## Rating mix % of externally rated wholesale book (corporate &amp; mid corporate)\n\n<!-- image -->\n\n### Extracted Chart Data\n| Rating Category | Rating Mix (% of externally rated wholesale book) |\n| :--- | :--- |\n| AA and above | 75.2% |\n| A | 12.6% |\n| BBB | 7.4% |\n| BB and below | 4.8% |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY26",
@@ -672,11 +690,12 @@
       "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
       "page_num": 35,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Deposits and advances trend\n\n<!-- image -->\n\n36\n\nHDFC Bank Presentation Q3 FY2026\n\nHDFC Limited merged with HDFC Bank effective July 1, 2023. Prior period numbers are not comparable.\n\n<!-- image -->",
+    "text": "## Deposits and advances trend\n\n<!-- image -->\n\n36\n\nHDFC Bank Presentation Q3 FY2026\n\nHDFC Limited merged with HDFC Bank effective July 1, 2023. Prior period numbers are not comparable.\n\n<!-- image -->\n\n### Extracted Chart Data\n| Metric | Q3FY22 | Q4FY22 | Q1FY23 | Q2FY24 | Q3FY24 | Q4FY24 | Q1FY25 | Q2FY25 | Q3FY25 | Q4FY25 | Q1FY26 | Q2FY26 | Q3FY26 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| Average Deposits (₹ tn) | 16.4 | 17.2 | 18.2 | 20.4 | 21.2 | 21.8 | 22.8 | 23.5 | 24.5 | 25.3 | 26.6 | 27.1 | 27.5 |\n| Average Deposits YoY growth (%) | 17% | 19% | 21% | 28% | 29% | 27% | 25% | 15% | 16% | 16% | 16% | 15% | 12% |\n| Average advances under management (₹ tn) | 15.2 | 15.7 | 16.4 | 23.3 | 24.4 | 25.1 | 25.3 | 25.6 | 26.3 | 27.0 | 27.4 | 27.9 | 28.8 |\n| Average advances under management YoY growth (%) | 26% | 22% | 20% | 62% | 61% | 60% | 54% | 10% | 8% | 7% | 8% | 9% | 9% |\n\n| Metric | 31-Mar-23 | 30-Jun-23 | 30-Sep-23 | 31-Dec-23 | 31-Mar-24 | 30-Jun-2",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY26",
@@ -685,7 +704,8 @@
       "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
       "page_num": 36,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -923,7 +943,7 @@
     }
   },
   {
-    "text": "## Key financial parameters for Q3 FY25\n\n<!-- image -->\n\n<!-- image -->",
+    "text": "## Key financial parameters for Q3 FY25\n\n<!-- image -->\n\n<!-- image -->\n\n### Extracted Chart Data\n| Metric | Value | Unit | Change/Detail |\n| :--- | :--- | :--- | :--- |\n| Average deposits | 24,528 | Rs bn | ↑ 4.2% QoQ |\n| Average CASA | 33 | % | - |\n| Average advances under management | 26,276 | Rs bn | ↑ 2.5% QoQ |\n| Net interest margin | 3.43 | % | - |\n| Cost-to-income ratio | 40.6 | % | - |\n| Profit after tax | 167 | Rs bn | - |\n| EPS for the quarter | 21.9 | Rs | - |\n| Gross NPA | 1.42 | % | - |\n| Gross NPA (ex-agri) | 1.19 | % | - |\n| Return on assets | 1.9 | % | - |\n| Capital adequacy ratio | 20.0 | % | - |\n| CET1 | 17.5 | % | - |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY25",
@@ -932,7 +952,8 @@
       "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
       "page_num": 3,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -975,7 +996,7 @@
     }
   },
   {
-    "text": "## Capital and liquidity metrics\n\n<!-- image -->\n\n## Capital adequacy\n\n<!-- image -->\n\n## Liquidity coverage ratio\n\n<!-- image -->\n\nSep'23 Dec'23 Mar'24\n\nJun'24 Sep'24 Dec'24",
+    "text": "## Capital and liquidity metrics\n\n<!-- image -->\n\n## Capital adequacy\n\n<!-- image -->\n\n## Liquidity coverage ratio\n\n<!-- image -->\n\nSep'23 Dec'23 Mar'24\n\nJun'24 Sep'24 Dec'24\n\n### Extracted Chart Data\n| Metric | Sep'23 | Dec'23 | Mar'24 | Jun'24 | Sep'24 | Dec'24 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Total Capital (%)** | 19.5% | 18.4% | 18.8% | 19.3% | 19.8% | 20.0% |\n| **Tier 1 Capital (%)** | 17.8% | 16.8% | 16.8% | 17.3% | 17.8% | 18.0% |\n| **Liquidity coverage ratio (%)** | 121% | 110% | 115% | 123% | 128% | 125% |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY25",
@@ -984,11 +1005,12 @@
       "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
       "page_num": 7,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Growth in deposits\n\n<!-- image -->\n\n<!-- image -->\n\n<!-- image -->",
+    "text": "## Growth in deposits\n\n<!-- image -->\n\n<!-- image -->\n\n<!-- image -->\n\n### Extracted Chart Data\n| Metric | Q2 Sep'23 | Q3 Dec'23 | Q4 Mar'24 | Q1 Jun'24 | Q2 Sep'24 | Q3 Dec'24 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Average Deposits (₹ bn)** | 20,385 | 21,171 | 21,836 | 22,831 | 23,540 | 24,528 |\n| **EOP Deposits (₹ bn)** | 21,729 | 22,140 | 23,798 | 23,791 | 25,001 | 25,638 |\n\n**Growth Indicators:**\n*   **Average Deposits:**\n    *   Q3 Dec'24 vs Q2 Sep'23: ↑ 15.9%\n    *   Q3 Dec'24 vs Q2 Sep'24: ↑ 4.2%\n*   **EOP Deposits:**\n    *   Q3 Dec'24 vs Q2 Sep'23: ↑ 15.8%\n    *   Q3 Dec'24 vs Q2 Sep'24: ↑ 2.5%",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY25",
@@ -997,11 +1019,12 @@
       "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
       "page_num": 8,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Growth in advances\n\n<!-- image -->\n\n## EOP advances under management\n\n<!-- image -->\n\n## Average advances under management\n\n<!-- image -->",
+    "text": "## Growth in advances\n\n<!-- image -->\n\n## EOP advances under management\n\n<!-- image -->\n\n## Average advances under management\n\n<!-- image -->\n\n### Extracted Chart Data\n| Metric | Period | Value (₹ bn) |\n| :--- | :--- | :--- |\n| Average advances under management | Q2 Sep'23 | 23,266 |\n| Average advances under management | Q3 Dec'23 | 24,414 |\n| Average advances under management | Q4 Mar'24 | 25,125 |\n| Average advances under management | Q1 Jun'24 | 25,327 |\n| Average advances under management | Q2 Sep'24 | 25,639 |\n| Average advances under management | Q3 Dec'24 | 26,276 |\n| Average advances under management | YoY Growth (Q3 Dec'24) | 7.6% |\n| Average advances under management | QoQ Growth (Q3 Dec'24) | 2.5% |\n| EOP advances under management | Sep'23 | 24,374 |\n| EOP advances under management | Dec'23 | 25,287 |\n| EOP advances under management | Mar'24 | 25,758 |\n| EOP advances under management | Jun'24 | 25,750 |\n| EOP advances under management | Sep'24 | 26,334 |\n| EOP advances under management | Dec'24 | 26,839 |\n| EOP advances under management | YoY Growth (Dec'24) | 6.1% |\n| EOP advances under management | QoQ Growth (Dec'24) | 1.9% |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY25",
@@ -1010,11 +1033,12 @@
       "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
       "page_num": 9,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Retail branch driving deposits\n\n<!-- image -->\n\n## Proportion of CASA deposits\n\n<!-- image -->\n\n## Retail / Wholesale\n\n<!-- image -->",
+    "text": "## Retail branch driving deposits\n\n<!-- image -->\n\n## Proportion of CASA deposits\n\n<!-- image -->\n\n## Retail / Wholesale\n\n<!-- image -->\n\n### Extracted Chart Data\n| Period | Retail (%) | Wholesale (%) |\n| :--- | :--- | :--- |\n| Sep'23 | 83% | 17% |\n| Dec'23 | 84% | 16% |\n| Mar'24 | 84% | 16% |\n| Jun'24 | 84% | 16% |\n| Sep'24 | 84% | 16% |\n| Dec'24 | 84% | 16% |\n\n| Period | CA (₹ bn) | SA (₹ bn) | CASA Ratio (%) |\n| :--- | :--- | :--- | :--- |\n| Sep'23 | 2,477 | 5,700 | 38% |\n| Dec'23 | 2,558 | 5,799 | 38% |\n| Mar'24 | 3,100 | 5,987 | 38% |\n| Jun'24 | 2,673 | 5,964 | 36% |\n| Sep'24 | 2,754 | 6,081 | 35% |\n| Dec'24 | 2,671 | 6,056 | 34% |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY25",
@@ -1023,7 +1047,8 @@
       "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
       "page_num": 10,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -1040,7 +1065,7 @@
     }
   },
   {
-    "text": "## Branch expansion and vintage\n\n<!-- image -->\n\n## Branch network\n\n## Branch vintage mix\n\n<!-- image -->\n\n| YoY   |   1,446 |   908 |   917 |   991 |   1,147 |   1,052 |\n|-------|---------|-------|-------|-------|---------|---------|\n| QoQ   |      85 |   146 |   647 |   113 |     241 |      51 |\n\n<!-- image -->\n\n## Distribution strength enables reach for customer engagement",
+    "text": "## Branch expansion and vintage\n\n<!-- image -->\n\n## Branch network\n\n## Branch vintage mix\n\n<!-- image -->\n\n| YoY   |   1,446 |   908 |   917 |   991 |   1,147 |   1,052 |\n|-------|---------|-------|-------|-------|---------|---------|\n| QoQ   |      85 |   146 |   647 |   113 |     241 |      51 |\n\n<!-- image -->\n\n## Distribution strength enables reach for customer engagement\n\n### Extracted Chart Data\n| Period | Total Branches (#) | Metro (%) | Urban (%) | Semi-Uban (%) | Rural (%) |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| Sep'23 | 7,945 | 28% | 20% | 34% | 18% |\n| Dec'23 | 8,091 | 28% | 20% | 34% | 18% |\n| Mar'24 | 8,738 | 28% | 20% | 34% | 18% |\n| Jun'24 | 8,851 | 28% | 20% | 34% | 18% |\n| Sep'24 | 9,092 | 28% | 21% | 34% | 17% |\n| Dec'24 | 9,143 | 28% | 21% | 34% | 17% |\n\n| Vintage Category | Mix (%) |\n| :--- | :--- |\n| 0-3 years | 38% |\n| 3-5 years | 6% |\n| 5-10 years | 17% |\n| 10-15 years | 24% |\n| 15 years and above | 15% |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY25",
@@ -1049,11 +1074,12 @@
       "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
       "page_num": 12,
       "section": null,
-      "is_table": true
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Net revenues\n\n<!-- image -->\n\n<!-- image -->\n\n<!-- image -->",
+    "text": "## Net revenues\n\n<!-- image -->\n\n<!-- image -->\n\n<!-- image -->\n\n### Extracted Chart Data\n| Metric | Q2 Sep'23 | Q3 Dec'23 | Q4 Mar'24* | Q1 Jun'24 | Q2 Sep'24 | Q3 Dec'24 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Net revenue (₹ bn)** | 381 | 396 | 473 | 405 | 416 | 421 |\n| **YoY** | 33% | 26% | 48% | 23% | 9% | 6% |\n| **QoQ** | 16% | 4% | 20% | (14%) | 3% | 1% |\n\n| Metric | Q2 Sep'23 | Q3 Dec'23 | Q4 Mar'24** | Q1 Jun'24 | Q2 Sep'24 | Q3 Dec'24 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Net Interest Income** | 72% | 72% | 73% | 74% | 72% | 73% |\n| **Non Interest Income** | 28% | 28% | 27% | 26% | 28% | 27% |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY25",
@@ -1062,11 +1088,12 @@
       "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
       "page_num": 13,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Net interest income\n\n<!-- image -->\n\n## Net interest income\n\n| YoY   | 30%   | 24%   | 25%   | 26%   | 10%   | 8%   |\n|-------|-------|-------|-------|-------|-------|------|\n| QoQ   | 16%   | 4%    | 2%    | 3%    | 1%    | 2%   |\n\n<!-- image -->\n\n## Net interest margin (NIM)\n\n<!-- image -->\n\nIEA: Interest Earning Assets\n\n14",
+    "text": "## Net interest income\n\n<!-- image -->\n\n## Net interest income\n\n| YoY   | 30%   | 24%   | 25%   | 26%   | 10%   | 8%   |\n|-------|-------|-------|-------|-------|-------|------|\n| QoQ   | 16%   | 4%    | 2%    | 3%    | 1%    | 2%   |\n\n<!-- image -->\n\n## Net interest margin (NIM)\n\n<!-- image -->\n\nIEA: Interest Earning Assets\n\n14\n\n### Extracted Chart Data\n| Metric | Q2 Sep'23 | Q3 Dec'23 | Q4 Mar'24 | Q1 Jun'24 | Q2 Sep'24 | Q3 Dec'24 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| Net interest income (₹ bn) | 274 | 285 | 291 | 298 | 301 | 307 |\n| NIM (%) | 3.4% | 3.4% | 3.4% | 3.5% | 3.5% | 3.4% |\n| NIM (IEA) (%) | 3.6% | 3.6% | 3.6% | 3.7% | 3.7% | 3.6% |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY25",
@@ -1075,7 +1102,8 @@
       "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
       "page_num": 14,
       "section": null,
-      "is_table": true
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -1092,7 +1120,7 @@
     }
   },
   {
-    "text": "## Other income\n\n<!-- image -->\n\n| YoY   | 41%   | 31%   | 108%   | 16%   | 7%   | 3%   |\n|-------|-------|-------|--------|-------|------|------|\n| QoQ   | 16%   | 4%    | 63%    | (41%) | 8%   | (0%) |\n\n<!-- image -->\n\n<!-- image -->\n\n* includes transaction gains",
+    "text": "## Other income\n\n<!-- image -->\n\n| YoY   | 41%   | 31%   | 108%   | 16%   | 7%   | 3%   |\n|-------|-------|-------|--------|-------|------|------|\n| QoQ   | 16%   | 4%    | 63%    | (41%) | 8%   | (0%) |\n\n<!-- image -->\n\n<!-- image -->\n\n* includes transaction gains\n\n### Extracted Chart Data\n| Metric | Q2 Sep'23 | Q3 Dec'23 | Q4 Mar'24 | Q1 Jun'24 | Q2 Sep'24 | Q3 Dec'24 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Other Income (Total)** | 107 | 111 | 182 | 107 | 115 | 115 |\n| Fees & Commissions | 69 | 69 | 80 | 70 | 81 | 82 |\n| Net trading & MTM income | 15 | 15 | 76 | 20 | 16 | 18 |\n| FX & Derivative income | 10 | 10 | 11 | 14 | 13 | 14 |\n| Other Miscellaneous Income | 12 | 12 | 15 | 3 | 5 | 4 |\n\n| Fee Income Mix | Q2 Sep'23 | Q3 Dec'23 | Q4 Mar'24 | Q1 Jun'24 | Q2 Sep'24 | Q3 Dec'24 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| Third Party Products | 21% | 22% | 26% | 23% | 24% | 24% |\n| Retail liabilities | 21% | 20% | 19% | 19% | 18% | 17% |\n| Retail assets | 33% | 35% | 34% | 33% | 34% | 35% |\n| Wholesale | 18% | 17% | 15% | 18% | 18% | 18% |\n| Payments | 8% | 6% | 6% | 7% | 6% | 6% |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY25",
@@ -1101,11 +1129,12 @@
       "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
       "page_num": 16,
       "section": null,
-      "is_table": true
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Operating expenses\n\n<!-- image -->\n\n## Operating expenses\n\n<!-- image -->\n\n<!-- image -->\n\n^ excludes transaction gains and staff ex-gratia provision",
+    "text": "## Operating expenses\n\n<!-- image -->\n\n## Operating expenses\n\n<!-- image -->\n\n<!-- image -->\n\n^ excludes transaction gains and staff ex-gratia provision\n\n### Extracted Chart Data\n| Period | Staff costs (₹ bn) | Other operating expenses (₹ bn) | Total Operating expenses (₹ bn) |\n| :--- | :--- | :--- | :--- |\n| Q2 Sep'23 | 52 | 102 | 154 |\n| Q3 Dec'23 | 64 | 106 | 160 |\n| Q4 Mar'24 | 69* | 111 | 180 |\n| Q1 Jun'24 | 58 | 108 | 166 |\n| Q2 Sep'24 | 60 | 109 | 169 |\n| Q3 Dec'24 | 60 | 112 | 171 |\n\n| Period | Cost to income ratio (%) | Cost to assets (%) |\n| :--- | :--- | :--- |\n| Q2 Sep'23 | 40.4% | 1.9% |\n| Q3 Dec'23 | 40.3% | 1.9% |\n| Q4 Mar'24 | 41.3% ^ | 2.0% ^ |\n| Q1 Jun'24 | 41.0% | 1.9% |\n| Q2 Sep'24 | 40.6% | 1.9% |\n| Q3 Dec'24 | 40.6% | 1.9% |\n\n*\\*includes staff ex-gratia provision of ₹ 15 billion*\n*^ excludes transaction gains and staff ex-gratia provision*",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY25",
@@ -1114,11 +1143,12 @@
       "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
       "page_num": 17,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Resilient asset quality\n\n<!-- image -->\n\n## Gross NPA and Net NPA\n\n## GNPA by Segment\n\n<!-- image -->\n\n<!-- image -->\n\n## Stable asset quality across segments",
+    "text": "## Resilient asset quality\n\n<!-- image -->\n\n## Gross NPA and Net NPA\n\n## GNPA by Segment\n\n<!-- image -->\n\n<!-- image -->\n\n## Stable asset quality across segments\n\n### Extracted Chart Data\n| Period | GNPA (%) | NNPA (%) | GNPA (ex-agri) (%) |\n| :--- | :--- | :--- | :--- |\n| Dec'23 | 1.3% | 0.3% | 1.1% |\n| Mar'24 | 1.2% | 0.3% | 1.1% |\n| Jun'24 | 1.3% | 0.4% | 1.2% |\n| Sep'24 | 1.4% | 0.4% | 1.2% |\n| Dec'24 | 1.4% | 0.5% | 1.2% |\n\n| Segment | Sep'24 (%) | Dec'24 (%) |\n| :--- | :--- | :--- |\n| Retail | 0.8% | 0.8% |\n| CRB | 1.8% | 2.0% |\n| CRB (ex-Agri) | 1.2% | 1.3% |\n| Corporate and other wholesale | 1.8% | 1.7% |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY25",
@@ -1127,11 +1157,12 @@
       "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
       "page_num": 18,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Movement of NPAs\n\n<!-- image -->\n\n<!-- image -->",
+    "text": "## Movement of NPAs\n\n<!-- image -->\n\n<!-- image -->\n\n### Extracted Chart Data\n| Metric | Sep'24 | Jun'24 | Dec'24 |\n| :--- | :--- | :--- | :--- |\n| GNPA (₹ bn) | 343 | 330 | 360 |\n| GNPA Ratio (bps) | 136 | 133 | 142 |\n| GNPA Ratio Ex-agri (bps) | 119 | 119 | 119 |\n| Slippages (₹ bn) | 88 | 78 | - |\n| Slippages Ex-agri (₹ bn) | 65 | 64 | - |\n| Upgrades & Recoveries (₹ bn) | 40 | 36 | - |\n| Write offs (₹ bn) | 31 | 29 | - |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY25",
@@ -1140,11 +1171,12 @@
       "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
       "page_num": 19,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Credit cost and stock of provisions\n\n<!-- image -->\n\n## Credit cost\n\n<!-- image -->\n\n<!-- image -->\n\n* excludes contingent and floating provisions built",
+    "text": "## Credit cost and stock of provisions\n\n<!-- image -->\n\n## Credit cost\n\n<!-- image -->\n\n<!-- image -->\n\n* excludes contingent and floating provisions built\n\n### Extracted Chart Data\nBased on the provided image, here is the extracted numerical data from the charts:\n\n### Credit Cost (bps)\n\n| Period | Credit cost | Credit cost (net of recoveries) |\n| :--- | :--- | :--- |\n| Q3 Dec'23 * | 49 bps | 35 bps |\n| Q4 Mar'24 * | 42 bps | 27 bps |\n| Q1 Jun'24 | 42 bps | 29 bps |\n| Q2 Sep'24 | 43 bps | 29 bps |\n| Q3 Dec'24 | 50 bps | 36 bps |\n\n### Credit Cost (₹ bn)\n\n| Period | Credit cost |\n| :--- | :--- |\n| Q3 Dec'23 * | 30 |\n| Q4 Mar'24 * | 26 |\n| Q1 Jun'24 | 26 |\n| Q2 Sep'24 | 27 |\n| Q3 Dec'24 | 32 |\n\n### Stock of Provisions (₹ bn)\n\n| Period | Specific | Contingent | Floating | General | Total |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| Dec'23 | 233 | 150 | 15 | 104 | 501 |\n| Mar'24 | 231 | 149 | 124 | 106 | 610 |\n| Jun'24 | 235 | 145 | 124 | 104 | 608 |\n| Sep'24 | 239 | 138 | 124 | 105 | 606 |\n| Dec'24 | 244 | 135 | 124 | 104 | 607 |\n\n### Specific PCR (%)\n\n| Period | Specific PCR |\n| :--- | :--- |\n| Dec'23 | 75% |\n| Mar'24 | 74% |\n|",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY25",
@@ -1153,11 +1185,12 @@
       "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
       "page_num": 20,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Profitability\n\n<!-- image -->\n\n## Standalone profit after tax\n\n<!-- image -->\n\n21\n\n<!-- image -->\n\n* for the quarter",
+    "text": "## Profitability\n\n<!-- image -->\n\n## Standalone profit after tax\n\n<!-- image -->\n\n21\n\n<!-- image -->\n\n* for the quarter\n\n### Extracted Chart Data\n| Metric | Q2 Sep'23 | Q3 Dec'23 | Q4 Mar'24 | Q1 Jun'24 | Q2 Sep'24 | Q3 Dec'24 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Standalone profit after tax (₹ bn)** | 160 | 164 | 165 | 162 | 168 | 167 |\n| **YoY (%)** | - | 51% | 34% | 37% | 35% | 5% | 2% |\n| **EPS Standalone (₹)** | 21.1 | 21.6 | 21.7 | 21.3 | 22.1 | 21.9 |\n| **EPS Consolidated (₹)** | 22.2 | 22.7 | 23.2 | 21.7 | 23.4 | 23.1 |\n| **Average number of shares (# bn)** | 7.56 | 7.59 | 7.60 | 7.60 | 7.62 | 7.64 |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY25",
@@ -1166,7 +1199,8 @@
       "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
       "page_num": 21,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -1261,7 +1295,7 @@
     }
   },
   {
-    "text": "## Balance sheet and capital productivity\n\n<!-- image -->\n\n<!-- image -->\n\n## Healthy capital position and RoE\n\n<!-- image -->\n\n<!-- image -->",
+    "text": "## Balance sheet and capital productivity\n\n<!-- image -->\n\n<!-- image -->\n\n## Healthy capital position and RoE\n\n<!-- image -->\n\n<!-- image -->\n\n### Extracted Chart Data\n| Period | Assets (Rs bn) | RoA % | CET1 % | RoE % |\n| :--- | :--- | :--- | :--- | :--- |\n| FY14 | 5,000 | 2.0 | 11.8 | 20.9 |\n| FY15 | 6,000 | 2.0 | 13.7 | 20.4 |\n| FY16 | 7,000 | 1.9 | 13.2 | 18.0 |\n| FY17 | 8,000 | 1.9 | 12.8 | 18.0 |\n| FY18 | 9,000 | 1.9 | 12.2 | 18.2 |\n| FY19 | 11,000 | 1.9 | 14.9 | 16.3 |\n| FY20 | 13,000 | 2.0 | 16.4 | 16.8 |\n| FY21 | 15,000 | 2.0 | 16.9 | 16.9 |\n| FY22 | 18,000 | 2.0 | 16.7 | 17.4 |\n| FY23 | 22,000 | 2.1 | 16.4 | 16.1 |\n| FY24 | 26,000 | 2.0 | 16.3 | 15.0 |\n| Q1 Jun'24 | 28,000 | 1.9 | 16.8 | 14.7 |\n| Q2 Sep'24 | 29,000 | 1.9 | 17.3 | 14.1 |\n| Q3 Dec'24 | 30,000 | 1.9 | 17.5 | 14.1 |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY25",
@@ -1270,11 +1304,12 @@
       "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
       "page_num": 29,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Book value performance\n\n<!-- image -->\n\n## Standalone book value per share\n\n<!-- image -->\n\n₹\n\n## Consolidated book value per share\n\n₹\n\n<!-- image -->\n\n30\n\nHDFC Bank Presentation Q3 FY2025",
+    "text": "## Book value performance\n\n<!-- image -->\n\n## Standalone book value per share\n\n<!-- image -->\n\n₹\n\n## Consolidated book value per share\n\n₹\n\n<!-- image -->\n\n30\n\nHDFC Bank Presentation Q3 FY2025\n\n### Extracted Chart Data\n| Metric | Q1 Jun'22 | Q2 Sep'22 | Q3 Dec'22 | Q4 Mar'23 | Q1 Jun'23 | Q2 Sep'23 | Q3 Dec'23 | Q4 Mar'24 | Q1 Jun'24 | Q2 Sep'24 | Q3 Dec'24 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Standalone book value per share (₹)** | 451 | 456 | 480 | 502 | 525 | 534 | 556 | 580 | 603 | 607 | 632 |\n| **Consolidated book value per share (₹)** | 464 | 471 | 495 | 519 | 543 | 553 | 576 | 601 | 625 | 631 | 657 |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY25",
@@ -1283,7 +1318,8 @@
       "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
       "page_num": 30,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -1309,7 +1345,8 @@
       "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
       "page_num": 32,
       "section": null,
-      "is_table": true
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -1339,7 +1376,7 @@
     }
   },
   {
-    "text": "## Top 20 borrower exposure as a % of total exposure\n\n<!-- image -->\n\n11.0%\n\n11.0%\n\n11.0%\n\n10.5%\n\n10.3%\n\n9.8%\n\nSep'23\n\nDec'23\n\nMar'24\n\nJun'24\n\nSep'24\n\nDec'24",
+    "text": "## Top 20 borrower exposure as a % of total exposure\n\n<!-- image -->\n\n11.0%\n\n11.0%\n\n11.0%\n\n10.5%\n\n10.3%\n\n9.8%\n\nSep'23\n\nDec'23\n\nMar'24\n\nJun'24\n\nSep'24\n\nDec'24\n\n### Extracted Chart Data\n| Period | Top 20 Borrower Exposure (% of Total Exposure) |\n| :--- | :--- |\n| Sep'23 | 11.0% |\n| Dec'23 | 11.0% |\n| Mar'24 | 11.0% |\n| Jun'24 | 10.5% |\n| Sep'24 | 10.3% |\n| Dec'24 | 9.8% |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY25",
@@ -1348,11 +1385,12 @@
       "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
       "page_num": 35,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Risk Weighted Assets\n\n<!-- image -->\n\n<!-- image -->\n\n## Risk Weight Density*\n\n<!-- image -->\n\nSep'23 Dec'23 Mar'24\n\nJun'24 Sep'24 Dec'24",
+    "text": "## Risk Weighted Assets\n\n<!-- image -->\n\n<!-- image -->\n\n## Risk Weight Density*\n\n<!-- image -->\n\nSep'23 Dec'23 Mar'24\n\nJun'24 Sep'24 Dec'24\n\n### Extracted Chart Data\n| Metric | Sep'23 | Dec'23 | Mar'24 | Jun'24 | Sep'24 | Dec'24 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| RWA to Total Assets (%) | 64% | 68% | 68% | 69% | 67% | 67% |\n| Risk Weight Density* (%) | 60% | 65% | 64% | 65% | 63% | 63% |\n\n*\\*Risk Weight Density = RWA / (FB + NFB (post CCF))*",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY25",
@@ -1361,11 +1399,12 @@
       "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
       "page_num": 36,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Corporate rating mix\n\n<!-- image -->\n\n## Rating mix % of externally rated wholesale book (corporate &amp; mid corporate)\n\n<!-- image -->\n\n<!-- image -->",
+    "text": "## Corporate rating mix\n\n<!-- image -->\n\n## Rating mix % of externally rated wholesale book (corporate &amp; mid corporate)\n\n<!-- image -->\n\n<!-- image -->\n\n### Extracted Chart Data\n| Rating Category | Sep '24 (%) | Dec '24 (%) |\n| :--- | :--- | :--- |\n| AA and above | 75.6% | 76.1% |\n| A | 12.0% | 11.8% |\n| BBB | 7.5% | 7.9% |\n| BB and below | 4.9% | 4.3% |",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY25",
@@ -1374,11 +1413,12 @@
       "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
       "page_num": 37,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
-    "text": "## Deposits and advances trend\n\n<!-- image -->\n\n38\n\nHDFC Bank Presentation Q3 FY2025\n\n<!-- image -->",
+    "text": "## Deposits and advances trend\n\n<!-- image -->\n\n38\n\nHDFC Bank Presentation Q3 FY2025\n\n<!-- image -->\n\n### Extracted Chart Data\n| Metric | Q3FY22 | Q4FY22 | Q1FY23 | Q2FY23 | Q3FY23 | Q4FY23 | Q1FY24 | Q2FY24 | Q3FY24 | Q4FY24 | Q1FY25 | Q2FY25 | Q3FY25 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Average Deposits (₹ tn)** | 14.0 | 14.5 | 15.1 | 15.9 | 16.4 | 17.2 | 18.2 | 20.4 | 21.2 | 21.8 | 22.8 | 23.5 | 24.5 |\n| **YoY growth (%)** | 14% | 13% | 17% | 18% | 17% | 19% | 21% | 28% | 28% | 27% | 25% | 15% | 16% |\n| **Average advances under management (₹ tn)** | 12.1 | 12.9 | 13.7 | 14.4 | 15.2 | 15.7 | 16.4 | 23.3 | 24.4 | 25.1 | 25.3 | 25.6 | 26.3 |\n| **YoY growth (%)** | 16% | 18% | 23% | 25% | 26% | 22% | 20% | 62% | 61% | 60% | 54% | 10% | 8% |\n| **EOP Deposits (₹ tn)** | 16.6 | 16.0 | 16.7 | 17.3 | 18.8 | 19.",
     "metadata": {
       "company": "HDFCBANK",
       "fiscal_year": "FY25",
@@ -1387,7 +1427,8 @@
       "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
       "page_num": 38,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -1898,7 +1939,7 @@
     }
   },
   {
-    "text": "## Outstanding deposits\n\n| (₹ billion)    | Dec 31, 2024   | Sep 30, 2025   | Dec 31, 2025   | Y-o-Y growth   | % share at Dec 31, 2025   |\n|----------------|----------------|----------------|----------------|----------------|---------------------------|\n| CASA           | 6,155.86       | 6,588.71       | 6,675.90       | 8.4%           | 40.2%                     |\n| - Current      | 1,904.38       | 2,067.47       | 2,179.87       | 14.5%          | 13.1%                     |\n| - Savings      | 4,251.48       | 4,521.24       | 4,496.03       | 5.8%           | 27.1%                     |\n| Term           | 9,047.23       | 9,539.54       | 9,920.21       | 9.6%           | 59.8%                     |\n| Total deposits | 15,203.09      | 16,128.25      | 16,596.11      | 9.2%           | 100.0%                    |\n\nBalance sheet-liabilities: slide 45-46\n\nConsolidated balance sheet: slide 47\n\n<!-- image -->\n\n<!-- image -->\n\nExtensive franchise: slide 48\n\n<!-- image -->\n\n<!-- image -->",
+    "text": "## Outstanding deposits\n\n| (₹ billion)    | Dec 31, 2024   | Sep 30, 2025   | Dec 31, 2025   | Y-o-Y growth   | % share at Dec 31, 2025   |\n|----------------|----------------|----------------|----------------|----------------|---------------------------|\n| CASA           | 6,155.86       | 6,588.71       | 6,675.90       | 8.4%           | 40.2%                     |\n| - Current      | 1,904.38       | 2,067.47       | 2,179.87       | 14.5%          | 13.1%                     |\n| - Savings      | 4,251.48       | 4,521.24       | 4,496.03       | 5.8%           | 27.1%                     |\n| Term           | 9,047.23       | 9,539.54       | 9,920.21       | 9.6%           | 59.8%                     |\n| Total deposits | 15,203.09      | 16,128.25      | 16,596.11      | 9.2%           | 100.0%                    |\n\nBalance sheet-liabilities: slide 45-46\n\nConsolidated balance sheet: slide 47\n\n<!-- image -->\n\n<!-- image -->\n\nExtensive franchise: slide 48\n\n<!-- image -->\n\n<!-- image -->\n\n### Extracted Chart Data\n| (₹ billion) | Dec 31, 2024 | Sep 30, 2025 | Dec 31, 2025 | Y-o-Y growth | % share at Dec 31, 2025 |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| Term | 9,047.23 | 9,539.54 | 9,920.21 | 9.6% | 59.8% |\n| Total deposits | 15,203.09 | 16,128.25 | 16,596.11 | 9.2% | 100.0% |",
     "metadata": {
       "company": "ICICIBANK",
       "fiscal_year": "FY26",
@@ -1907,7 +1948,8 @@
       "source_file": "ICICIBANK_Q3FY26_Presentation.pdf",
       "page_num": 13,
       "section": null,
-      "is_table": true
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -1963,7 +2005,7 @@
     }
   },
   {
-    "text": "## NPA trends\n\n| (₹ billion)                 | Dec 31, 2024   | Sep 30, 2025   | Dec 31, 2025   |\n|-----------------------------|----------------|----------------|----------------|\n| Gross NPAs 1                | 277.45         | 238.50         | 237.58         |\n| Less: cumulative provisions | 218.47         | 180.23         | 180.26         |\n| Net NPAs 1                  | 58.98          | 58.27          | 57.32          |\n| Gross NPA ratio 1           | 1.96%          | 1.58%          | 1.53%          |\n| Net NPA ratio 1             | 0.42%          | 0.39%          | 0.37%          |\n| Provision coverage ratio    | 78.2%          | 75.0%          | 75.4%          |\n\n<!-- image -->\n\nRetail and rural NPAs: slide 52\n\n<!-- image -->",
+    "text": "## NPA trends\n\n| (₹ billion)                 | Dec 31, 2024   | Sep 30, 2025   | Dec 31, 2025   |\n|-----------------------------|----------------|----------------|----------------|\n| Gross NPAs 1                | 277.45         | 238.50         | 237.58         |\n| Less: cumulative provisions | 218.47         | 180.23         | 180.26         |\n| Net NPAs 1                  | 58.98          | 58.27          | 57.32          |\n| Gross NPA ratio 1           | 1.96%          | 1.58%          | 1.53%          |\n| Net NPA ratio 1             | 0.42%          | 0.39%          | 0.37%          |\n| Provision coverage ratio    | 78.2%          | 75.0%          | 75.4%          |\n\n<!-- image -->\n\nRetail and rural NPAs: slide 52\n\n<!-- image -->\n\n### Extracted Chart Data\n| (₹ billion) | Dec 31, 2024 | Sep 30, 2025 | Dec 31, 2025 |\n| :--- | :--- | :--- | :--- |\n| Provision coverage ratio | 78.2% | 75.0% | 75.4% |",
     "metadata": {
       "company": "ICICIBANK",
       "fiscal_year": "FY26",
@@ -1972,7 +2014,8 @@
       "source_file": "ICICIBANK_Q3FY26_Presentation.pdf",
       "page_num": 18,
       "section": null,
-      "is_table": true
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -2028,7 +2071,7 @@
     }
   },
   {
-    "text": "## Diversified and granular loan book\n\n## Breakup of loan portfolio 1 at Dec 31, 2025\n\n<!-- image -->\n\n<!-- image -->\n\n1. Proportions are gross of BRDS/IBPC\n2. This portfolio comprises borrowers with turnover of upto ₹ 7.50 bn\n3. Including non-fund based outstanding, the share of retail portfolio was 42.2% of the total portfolio at Dec 31, 2025",
+    "text": "## Diversified and granular loan book\n\n## Breakup of loan portfolio 1 at Dec 31, 2025\n\n<!-- image -->\n\n<!-- image -->\n\n1. Proportions are gross of BRDS/IBPC\n2. This portfolio comprises borrowers with turnover of upto ₹ 7.50 bn\n3. Including non-fund based outstanding, the share of retail portfolio was 42.2% of the total portfolio at Dec 31, 2025\n\n### Extracted Chart Data\n| Segment | Share of Loan Portfolio (%) |\n| :--- | :--- |\n| Mortgages | 32.3% |\n| Auto finance | 4.2% |\n| Commercial vehicle and equipment | 2.4% |\n| Personal loans | 3.7% |\n| Credit cards | 8.4% |\n| Loan against shares and others | 0.1% |\n| Rural loans | 5.7% |\n| Business banking | 20.7% |\n| Corporate and others | 20.1% |\n| Overseas book | 2.4% |\n| **Total Retail Loans** | **51.2%** |",
     "metadata": {
       "company": "ICICIBANK",
       "fiscal_year": "FY26",
@@ -2037,7 +2080,8 @@
       "source_file": "ICICIBANK_Q3FY26_Presentation.pdf",
       "page_num": 23,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -2054,7 +2098,7 @@
     }
   },
   {
-    "text": "## Business banking portfolio\n\n<!-- image -->\n\n<!-- image -->\n\n<!-- image -->\n\n<!-- image -->\n\n<!-- image -->\n\nGrowth driven by leveraging branch network and digital platforms such as, InstaBIZ, Merchant STACK and Trade Online, end to end digital onboarding platform DigiEase, and efforts towards process decongestion such as e-signing of disbursement documents through EazySign\n\nFocus on parameterised and programme based lending, granularity, collateral and robust monitoring; well diversified portfolio across sectors and geographies\n\nPrimary collateral in the business banking portfolio in the form of charge on current assets and backed by immovable property\n\n~70% of the portfolio by value having ticket size &lt; ₹ 10 crore",
+    "text": "## Business banking portfolio\n\n<!-- image -->\n\n<!-- image -->\n\n<!-- image -->\n\n<!-- image -->\n\n<!-- image -->\n\nGrowth driven by leveraging branch network and digital platforms such as, InstaBIZ, Merchant STACK and Trade Online, end to end digital onboarding platform DigiEase, and efforts towards process decongestion such as e-signing of disbursement documents through EazySign\n\nFocus on parameterised and programme based lending, granularity, collateral and robust monitoring; well diversified portfolio across sectors and geographies\n\nPrimary collateral in the business banking portfolio in the form of charge on current assets and backed by immovable property\n\n~70% of the portfolio by value having ticket size &lt; ₹ 10 crore\n\n### Extracted Chart Data\n| Metric | Value |\n| :--- | :--- |\n| Portfolio share by value (ticket size < ₹ 10 crore) | ~70% |",
     "metadata": {
       "company": "ICICIBANK",
       "fiscal_year": "FY26",
@@ -2063,7 +2107,8 @@
       "source_file": "ICICIBANK_Q3FY26_Presentation.pdf",
       "page_num": 25,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -2080,7 +2125,7 @@
     }
   },
   {
-    "text": "## Exposure to power sector\n\n| (₹ billion)                                                     |   Dec 31, 2024 |   Sep 30, 2025 |   Dec 31, 2025 | % share at Dec 31, 2025   |\n|-----------------------------------------------------------------|----------------|----------------|----------------|---------------------------|\n| Borrowers classified as NPA or part of BB and below portfolio 1 |           8.91 |           8.42 |           6.02 | 1.1%                      |\n| Other borrowers                                                 |         502.66 |         508.38 |         518.10 | 98.9%                     |\n| Total                                                           |         511.57 |         516.80 |         524.12 | 100.0%                    |\n\n- Of the other borrowers aggregating ₹ 518.10 billion, excluding exposure to State Electricity Boards, about 85% was rated A- and above\n\nSector-wise exposures: slide 53\n\n<!-- image -->\n\n<!-- image -->",
+    "text": "## Exposure to power sector\n\n| (₹ billion)                                                     |   Dec 31, 2024 |   Sep 30, 2025 |   Dec 31, 2025 | % share at Dec 31, 2025   |\n|-----------------------------------------------------------------|----------------|----------------|----------------|---------------------------|\n| Borrowers classified as NPA or part of BB and below portfolio 1 |           8.91 |           8.42 |           6.02 | 1.1%                      |\n| Other borrowers                                                 |         502.66 |         508.38 |         518.10 | 98.9%                     |\n| Total                                                           |         511.57 |         516.80 |         524.12 | 100.0%                    |\n\n- Of the other borrowers aggregating ₹ 518.10 billion, excluding exposure to State Electricity Boards, about 85% was rated A- and above\n\nSector-wise exposures: slide 53\n\n<!-- image -->\n\n<!-- image -->\n\n### Extracted Chart Data\n| (₹ billion) | Dec 31, 2024 | Sep 30, 2025 | Dec 31, 2025 | % share at Dec 31, 2025 |\n| :--- | :--- | :--- | :--- | :--- |\n| Total | 511.57 | 516.80 | 524.12 | 100.0% |",
     "metadata": {
       "company": "ICICIBANK",
       "fiscal_year": "FY26",
@@ -2089,7 +2134,8 @@
       "source_file": "ICICIBANK_Q3FY26_Presentation.pdf",
       "page_num": 27,
       "section": null,
-      "is_table": true
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -2106,7 +2152,7 @@
     }
   },
   {
-    "text": "## Portfolio of overseas branches\n\n## Total outstanding 1 at Dec 31, 2025: USD 3.22 billion\n\n<!-- image -->\n\n<!-- image -->\n\n1. Corporate fund and non-fund outstanding of overseas branches, net of cash/bank/insurance backed lending Note: Other non-India companies represents insignificant share",
+    "text": "## Portfolio of overseas branches\n\n## Total outstanding 1 at Dec 31, 2025: USD 3.22 billion\n\n<!-- image -->\n\n<!-- image -->\n\n1. Corporate fund and non-fund outstanding of overseas branches, net of cash/bank/insurance backed lending Note: Other non-India companies represents insignificant share\n\n### Extracted Chart Data\n| Segment | Share (%) |\n| :--- | :--- |\n| Indian corporates and their subsidiaries and joint ventures | 93% |\n| Non-India companies with Indian or India-linked operations | 6% |\n| Companies owned by NRI/ PIOs | 1% |\n| Other non-India companies | 0% |",
     "metadata": {
       "company": "ICICIBANK",
       "fiscal_year": "FY26",
@@ -2115,7 +2161,8 @@
       "source_file": "ICICIBANK_Q3FY26_Presentation.pdf",
       "page_num": 29,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -2232,7 +2279,8 @@
       "source_file": "ICICIBANK_Q3FY26_Presentation.pdf",
       "page_num": 38,
       "section": null,
-      "is_table": false
+      "is_table": false,
+      "chart_extracted": true
     }
   },
   {
@@ -2310,7 +2358,8 @@
       "source_file": "ICICIBANK_Q3FY26_Presentation.pdf",
       "page_num": 44,
       "section": null,
-      "is_table": true
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -2327,7 +2376,7 @@
     }
   },
   {
-    "text": "## Composition of borrowings\n\n| (₹ billion)                      | Dec 31, 2024   | Sep 30, 2025   | Dec 31, 2025   |\n|----------------------------------|----------------|----------------|----------------|\n| Domestic                         | 1,027.10       | 888.11         | 900.08         |\n| - Capital instruments            | 28.84          | 15.00          | 54.40 1        |\n| - Other borrowings               | 998.26         | 873.11         | 845.68         |\n| - Long term infrastructure bonds | 440.30         | 417.69         | 417.69         |\n| - Refinance                      | 415.66         | 350.05         | 343.42         |\n| Overseas borrowings              | 250.21         | 230.07         | 223.27         |\n| Total borrowings                 | 1,277.31       | 1,118.18       | 1,123.35       |\n\n<!-- image -->\n\n<!-- image -->",
+    "text": "## Composition of borrowings\n\n| (₹ billion)                      | Dec 31, 2024   | Sep 30, 2025   | Dec 31, 2025   |\n|----------------------------------|----------------|----------------|----------------|\n| Domestic                         | 1,027.10       | 888.11         | 900.08         |\n| - Capital instruments            | 28.84          | 15.00          | 54.40 1        |\n| - Other borrowings               | 998.26         | 873.11         | 845.68         |\n| - Long term infrastructure bonds | 440.30         | 417.69         | 417.69         |\n| - Refinance                      | 415.66         | 350.05         | 343.42         |\n| Overseas borrowings              | 250.21         | 230.07         | 223.27         |\n| Total borrowings                 | 1,277.31       | 1,118.18       | 1,123.35       |\n\n<!-- image -->\n\n<!-- image -->\n\n### Extracted Chart Data\nBased on the image provided, here is the complete data table including the rows that were missing or cut off in the existing text extraction (specifically \"Overseas borrowings\" and \"Total borrowings\").\n\n| (₹ billion) | Dec 31, 2024 | Sep 30, 2025 | Dec 31, 2025 |\n| :--- | :--- | :--- | :--- |\n| **Domestic** | **1,027.10** | **888.11** | **900.08** |\n| - Capital instruments | 28.84 | 15.00 | 54.40 ¹ |\n| - Other borrowings | 998.26 | 873.11 | 845.68 |\n| - Long term infrastructure bonds | 440.30 | 417.69 | 417.69 |\n| - Refinance | 415.66 | 350.05 | 343.42 |\n| **Overseas borrowings** | **250.21** | **230.07** | **223.27** |\n| **Total borrowings** | **1,277.31** | **1,118.18** | **1,123.35** |\n\n**Footnote:**\n1. The Bank has issued Basel III compliant Tier II bonds amounting to ₹ 39.45 billion during Q3-2026",
     "metadata": {
       "company": "ICICIBANK",
       "fiscal_year": "FY26",
@@ -2336,7 +2385,8 @@
       "source_file": "ICICIBANK_Q3FY26_Presentation.pdf",
       "page_num": 46,
       "section": null,
-      "is_table": true
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -2401,7 +2451,8 @@
       "source_file": "ICICIBANK_Q3FY26_Presentation.pdf",
       "page_num": 51,
       "section": null,
-      "is_table": true
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -2414,7 +2465,8 @@
       "source_file": "ICICIBANK_Q3FY26_Presentation.pdf",
       "page_num": 52,
       "section": null,
-      "is_table": true
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -2431,7 +2483,7 @@
     }
   },
   {
-    "text": "## Consolidated capital adequacy\n\n| Basel III (%)     | Sep 30, 2025 1   | Dec 31, 2025 2   |\n|-------------------|------------------|------------------|\n| Total capital     | 15.57%           | 15.40%           |\n| - Tier I          | 14.94%           | 14.56%           |\n| - of which: CET 1 | 14.94%           | 14.56%           |\n| - Tier II         | 0.63%            | 0.84%            |\n\n- Including profits for 9M-2026, CET 1 ratio was 16.27%, Tier I ratio was 16.27% and total capital adequacy ratio was 17.11% at Dec 31, 2025\n\n<!-- image -->\n\nslide 32\n\n1. Excluding profits for H1-2026\n2. Excluding profits for 9M-2026\n\n<!-- image -->",
+    "text": "## Consolidated capital adequacy\n\n| Basel III (%)     | Sep 30, 2025 1   | Dec 31, 2025 2   |\n|-------------------|------------------|------------------|\n| Total capital     | 15.57%           | 15.40%           |\n| - Tier I          | 14.94%           | 14.56%           |\n| - of which: CET 1 | 14.94%           | 14.56%           |\n| - Tier II         | 0.63%            | 0.84%            |\n\n- Including profits for 9M-2026, CET 1 ratio was 16.27%, Tier I ratio was 16.27% and total capital adequacy ratio was 17.11% at Dec 31, 2025\n\n<!-- image -->\n\nslide 32\n\n1. Excluding profits for H1-2026\n2. Excluding profits for 9M-2026\n\n<!-- image -->\n\n### Extracted Chart Data\nBased on the image provided, here is the extracted data from the table and footnotes. Note that the table in the image contains the same data as the text provided, but the footnotes are more complete in the image.\n\n**Consolidated Capital Adequacy (Basel III)**\n\n| Metric | Sep 30, 2025 (1) | Dec 31, 2025 (2) |\n| :--- | :--- | :--- |\n| **Total capital** | 15.57% | 15.40% |\n| **- Tier I** | 14.94% | 14.56% |\n| **- of which: CET 1** | 14.94% | 14.56% |\n| **- Tier II** | 0.63% | 0.84% |\n\n**Footnotes:**\n1. Excluding profits for H1-2026\n2. Excluding profits for 9M-2026\n\n**Additional Data Point (from text below table):**\n*   Including profits for 9M-2026:\n    *   CET 1 ratio: 16.27%\n    *   Tier I ratio: 16.27%\n    *   Total capital adequacy ratio: 17.11% (at Dec 31, 2025)",
     "metadata": {
       "company": "ICICIBANK",
       "fiscal_year": "FY26",
@@ -2440,7 +2492,8 @@
       "source_file": "ICICIBANK_Q3FY26_Presentation.pdf",
       "page_num": 54,
       "section": null,
-      "is_table": true
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -2470,7 +2523,7 @@
     }
   },
   {
-    "text": "## ICICI Bank UK 1\n\n<!-- image -->\n\n1. At Dec 31, 2025\n2. Includes cash &amp; cash equivalents and T Bills\n\n<!-- image -->",
+    "text": "## ICICI Bank UK 1\n\n<!-- image -->\n\n1. At Dec 31, 2025\n2. Includes cash &amp; cash equivalents and T Bills\n\n<!-- image -->\n\n### Extracted Chart Data\n| Profile | Category | Value (%) |\n| :--- | :--- | :--- |\n| **Asset profile** | Loans & advances | 51.5% |\n| | Cash & cash equivalents² | 20.2% |\n| | India linked investments | 19.9% |\n| | Interbank Placements | 4.5% |\n| | Other assets & investments | 3.9% |\n| **Total assets** | | **USD 2.59 bn** |\n| **Liability profile** | Term deposits | 47.4% |\n| | Demand deposits | 30.1% |\n| | Net worth | 13.6% |\n| | Syndicated loans & interbank borrowings | 3.8% |\n| | Other liabilities | 3.1% |\n| | Long term debt | 2.0% |\n| **Total liabilities** | | **USD 2.59 bn** |\n\n*Note: Data as at Dec 31, 2025. \"Cash & cash equivalents\" includes cash & cash equivalents and T Bills.*",
     "metadata": {
       "company": "ICICIBANK",
       "fiscal_year": "FY26",
@@ -2479,7 +2532,8 @@
       "source_file": "ICICIBANK_Q3FY26_Presentation.pdf",
       "page_num": 57,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -2496,7 +2550,7 @@
     }
   },
   {
-    "text": "## ICICI Bank Canada 1\n\n<!-- image -->\n\n1. At Dec 31, 2025\n2. Includes government securities and cash &amp; placements with banks\n3. Insured mortgages include CAD 1,224.7 million of securitised mortgages at Dec 31, 2025 (Sep 30, 2025 : CAD 1,318.1 million )\n4. As per IFRS, proceeds of CAD 1,218.1 million at Dec 31, 2025 (Sep 30, 2025: CAD 1,311.5 million) on securitisation of residential mortgages are considered a part of borrowings\n\n<!-- image -->\n\n<!-- image -->",
+    "text": "## ICICI Bank Canada 1\n\n<!-- image -->\n\n1. At Dec 31, 2025\n2. Includes government securities and cash &amp; placements with banks\n3. Insured mortgages include CAD 1,224.7 million of securitised mortgages at Dec 31, 2025 (Sep 30, 2025 : CAD 1,318.1 million )\n4. As per IFRS, proceeds of CAD 1,218.1 million at Dec 31, 2025 (Sep 30, 2025: CAD 1,311.5 million) on securitisation of residential mortgages are considered a part of borrowings\n\n<!-- image -->\n\n<!-- image -->\n\n### Extracted Chart Data\n| Profile | Category | Percentage (%) |\n| :--- | :--- | :--- |\n| **Asset profile** | Loans to customers | 36.1% |\n| | Insured & securitised mortgages | 28.1% |\n| | Conventional mortgages | 19.7% |\n| | Cash & liquid securities | 14.9% |\n| | Other assets & investments | 1.2% |\n| **Total assets** | | **CAD 4.58 bn** |\n| **Liability profile** | Term deposits | 45.8% |\n| | Borrowings | 30.9% |\n| | Net worth | 11.0% |\n| | Demand deposits | 11.1% |\n| | Other liabilities | 1.2% |\n| **Total liabilities** | | **CAD 4.58 bn** |",
     "metadata": {
       "company": "ICICIBANK",
       "fiscal_year": "FY26",
@@ -2505,7 +2559,8 @@
       "source_file": "ICICIBANK_Q3FY26_Presentation.pdf",
       "page_num": 59,
       "section": null,
-      "is_table": false
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -2518,7 +2573,8 @@
       "source_file": "ICICIBANK_Q3FY26_Presentation.pdf",
       "page_num": 60,
       "section": null,
-      "is_table": true
+      "is_table": true,
+      "chart_extracted": true
     }
   },
   {
@@ -3532,7 +3588,8 @@
       "source_file": "RELIANCE_Q3FY26_Presentation.pdf",
       "page_num": 1,
       "section": null,
-      "is_table": false
+      "is_table": false,
+      "chart_extracted": true
     }
   },
   {

@@ -1,4 +1,5 @@
 import os
+import threading
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -6,14 +7,15 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+from crag.telemetry import stage_timer
 from ingestion.metadata import ChildChunk, ParentChunk
 from retrieval.embedder import BGEEmbedder, BM25SparseVectorizer
-from retrieval.reranker import CrossEncoderReranker
+from retrieval.reranker import SmartReranker
 from retrieval.vector_store import QdrantHybridStore, load_parent_store, save_parent_store
 
 
 class FinRAGRetriever:
-    """End-to-end indexing and hybrid + cross-encoder retrieval pipeline."""
+    """End-to-end indexing and hybrid + reranking retrieval pipeline."""
 
     def __init__(
         self,
@@ -25,17 +27,23 @@ class FinRAGRetriever:
         use_dense: bool = True,
         use_reranker: bool = True,
     ):
-        qdrant_path = qdrant_path or os.getenv("QDRANT_PATH", "./qdrant_storage")
+        qdrant_path = qdrant_path or os.getenv("QDRANT_PATH", "./qdrant_indexes/bge_base_en_v1_5")
         collection_name = collection_name or os.getenv("QDRANT_COLLECTION", "finrag_filings")
+        self.qdrant_path = qdrant_path
+        self.embedding_model = embedding_model or os.getenv("EMBEDDING_MODEL", "BAAI/bge-base-en-v1.5")
         self.artifacts_dir = Path(artifacts_dir)
         self.sparse_path = self.artifacts_dir / "bm25_sparse.json"
         self.parent_store_path = self.artifacts_dir / "parent_store.json"
 
         self.embedder = BGEEmbedder(model_name=embedding_model) if use_dense else None
         dense_dim = (
-            self.embedder.model.get_sentence_embedding_dimension()
+            getattr(
+                self.embedder.model,
+                "get_embedding_dimension",
+                self.embedder.model.get_sentence_embedding_dimension,
+            )()
             if self.embedder is not None
-            else 1024
+            else 768
         )
         self.store = QdrantHybridStore(
             collection_name=collection_name,
@@ -52,7 +60,8 @@ class FinRAGRetriever:
             if self.parent_store_path.exists()
             else {}
         )
-        self.reranker = CrossEncoderReranker(model_name=reranker_model) if use_reranker else None
+        self.reranker = SmartReranker(local_model=reranker_model) if use_reranker else None
+        self._search_lock = threading.Lock()
 
     def index(self, parents: List[ParentChunk], children: List[ChildChunk], recreate: bool = False) -> None:
         """Fit BM25 sparse vectorizer, embed children with dense model, and upsert into Qdrant."""
@@ -90,31 +99,34 @@ class FinRAGRetriever:
         mode: str = "hybrid",
     ) -> List[dict]:
         """Execute metadata-filtered retrieval (dense/sparse/hybrid) with optional cross-encoder reranking."""
-        if self.embedder is None:
-            mode = "sparse"
-            q_dense = []
-        else:
-            q_dense = self.embedder.encode_query(query)
-        q_sparse = self.sparse.transform_query(query)
+        with stage_timer("retrieval"):
+            with self._search_lock:
+                if self.embedder is None:
+                    mode = "sparse"
+                    q_dense = []
+                else:
+                    q_dense = self.embedder.encode_query(query)
+                q_sparse = self.sparse.transform_query(query)
 
-        candidates = self.store.hybrid_search(
-            query_dense=q_dense,
-            query_sparse=q_sparse,
-            top_k=top_k_candidates,
-            company=company,
-            fiscal_year=fiscal_year,
-            quarter=quarter,
-            doc_type=doc_type,
-            mode=mode,
-        )
+                candidates = self.store.hybrid_search(
+                    query_dense=q_dense,
+                    query_sparse=q_sparse,
+                    top_k=top_k_candidates,
+                    company=company,
+                    fiscal_year=fiscal_year,
+                    quarter=quarter,
+                    doc_type=doc_type,
+                    mode=mode,
+                )
 
         if self.reranker is not None:
-            return self.reranker.rerank(
-                query=query,
-                candidates=candidates,
-                parent_store=self.parent_store or None,
-                top_n=top_n,
-            )
+            with stage_timer("reranking"):
+                return self.reranker.rerank(
+                    query=query,
+                    candidates=candidates,
+                    parent_store=self.parent_store or None,
+                    top_n=top_n,
+                )
 
         if not self.parent_store:
             return candidates[:top_n]

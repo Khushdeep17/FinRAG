@@ -1,6 +1,7 @@
 from typing import Any, Dict, List, Tuple
 
 from crag.llm import LLMClient
+from crag.telemetry import stage_timer
 from tools.calculator import run_calculations
 
 _MATH_PLAN_SYSTEM_PROMPT = """You are a financial data extraction assistant.
@@ -17,11 +18,12 @@ Return valid JSON:
 _GENERATOR_SYSTEM_PROMPT = """You are FinRAG, a strict, fact-grounded financial research assistant.
 Rules:
 1. Answer ONLY using the verified filing chunks and deterministic Python calculator outputs provided below.
-2. NEVER invent, estimate, or extrapolate numbers not present in the context.
-3. Attach inline citations for every claim or number using ASCII square brackets in the exact format [source_file | Pg X] (never use 【】).
-4. If the verified context lacks enough information to answer the question reliably, respond clearly with:
+2. NEVER invent, estimate, or extrapolate numbers or calendar dates (such as quarter-end months) not explicitly stated in the context.
+3. Clearly distinguish parent/standalone company metrics from subsidiary metrics if a retrieved chunk covers a subsidiary.
+4. Attach inline citations for every claim or number using ASCII square brackets in the exact format [source_file | Pg X] (never use 【】).
+5. If the verified context lacks enough information to answer the question reliably, respond clearly with:
    "Insufficient data in the indexed financial filings to answer this reliably."
-5. Keep the answer concise, structured, and executive-ready (use Markdown tables when comparing periods or companies)."""
+6. Keep the answer concise, structured, and executive-ready (use Markdown tables when comparing periods or companies)."""
 
 
 def format_context(chunks: List[dict], max_total_chars: int = 14000) -> Tuple[str, List[str]]:
@@ -77,13 +79,15 @@ def generate_grounded_answer(
 
     if requires_calculation:
         try:
-            plan = extractor_llm.generate_json(
-                _MATH_PLAN_SYSTEM_PROMPT,
-                f"Question: {query}\n\nVerified Context:\n{context_str}",
-            )
+            with stage_timer("math_extraction"):
+                plan = extractor_llm.generate_json(
+                    _MATH_PLAN_SYSTEM_PROMPT,
+                    f"Question: {query}\n\nVerified Context:\n{context_str}",
+                )
             calc_requests = plan.get("calculations", [])
             if isinstance(calc_requests, list) and calc_requests:
-                calculations = run_calculations(calc_requests)
+                with stage_timer("calculator"):
+                    calculations = run_calculations(calc_requests)
         except Exception:
             calculations = []
 
@@ -102,7 +106,8 @@ def generate_grounded_answer(
         "Provide a clear, grounded answer with inline [source_file | Pg X] citations."
     )
 
-    answer = llm.generate_text(_GENERATOR_SYSTEM_PROMPT, user_prompt).strip()
+    with stage_timer("generation"):
+        answer = llm.generate_text(_GENERATOR_SYSTEM_PROMPT, user_prompt).strip()
     refused = "insufficient data in the indexed financial filings" in answer.lower()
 
     return {

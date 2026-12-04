@@ -1,10 +1,13 @@
 import hashlib
 import re
-from typing import List, Tuple
+from collections import defaultdict
+from typing import Dict, List, Tuple
 
 from ingestion.metadata import ChildChunk, DocumentMetadata, ParentChunk
 
 _IMAGE_COMMENT_RE = re.compile(r"<!--\s*image\s*-->", re.IGNORECASE)
+_PAGE_MARKER_RE = re.compile(r"<!--\s*page:(\d+)\s*-->")
+_MULTI_SPACE_RE = re.compile(r"[ \t]{2,}")
 _MULTI_NEWLINE_RE = re.compile(r"\n{3,}")
 _HEADING_RE = re.compile(r"^(#{1,4})\s+(.+)$")
 
@@ -19,6 +22,7 @@ def _make_id(prefix: str, source_file: str, page_num: int, idx: int, text: str) 
 def _clean_markdown(text: str) -> str:
     """Remove Docling image placeholders and normalize whitespace."""
     cleaned = _IMAGE_COMMENT_RE.sub("", text)
+    cleaned = _MULTI_SPACE_RE.sub(" ", cleaned)
     cleaned = _MULTI_NEWLINE_RE.sub("\n\n", cleaned)
     return cleaned.strip()
 
@@ -95,6 +99,12 @@ def _segment_markdown_blocks(text: str, max_block_words: int) -> List[Tuple[str,
             i += 1
             continue
 
+        # Preserve synthetic page marker lines as zero-heading markers
+        if _PAGE_MARKER_RE.match(stripped):
+            blocks.append((stripped, current_section))
+            i += 1
+            continue
+
         heading_match = _HEADING_RE.match(stripped)
         if heading_match:
             current_section = heading_match.group(2).strip()
@@ -102,7 +112,6 @@ def _segment_markdown_blocks(text: str, max_block_words: int) -> List[Tuple[str,
             i += 1
             continue
 
-        # Contiguous Markdown table block
         if stripped.startswith("|"):
             table_lines: List[str] = []
             while i < len(lines) and lines[i].strip().startswith("|"):
@@ -116,11 +125,10 @@ def _segment_markdown_blocks(text: str, max_block_words: int) -> List[Tuple[str,
                 blocks.append((table_text, current_section))
             continue
 
-        # Prose paragraph block
         para_lines: List[str] = []
         while i < len(lines):
             cur = lines[i].strip()
-            if not cur or cur.startswith("|") or _HEADING_RE.match(cur):
+            if not cur or cur.startswith("|") or _HEADING_RE.match(cur) or _PAGE_MARKER_RE.match(cur):
                 break
             para_lines.append(lines[i].rstrip())
             i += 1
@@ -145,18 +153,18 @@ def _pack_blocks(
     buf_words = 0
 
     for block_text, section in blocks:
-        w = len(block_text.split())
+        w = 0 if _PAGE_MARKER_RE.match(block_text.strip()) else len(block_text.split())
         if buf and buf_words + w > max_words:
             chunk_text = "\n\n".join(b[0] for b in buf).strip()
             chunk_section = next((b[1] for b in reversed(buf) if b[1]), None)
             packed.append((chunk_text, chunk_section))
 
-            # Optional 1-block overlap when the last block is short prose (not a large table)
             last_text, last_sec = buf[-1]
             last_w = len(last_text.split())
             if (
                 carry_last_prose_block
                 and not last_text.lstrip().startswith("|")
+                and not _PAGE_MARKER_RE.match(last_text.strip())
                 and last_w <= max_words // 3
                 and last_w + w <= max_words
             ):
@@ -186,6 +194,52 @@ def _contextual_prefix(meta: DocumentMetadata, section: str | None) -> str:
     return "[" + " | ".join(filter(None, parts)) + "]"
 
 
+def _extract_page_and_strip(text: str, current_page: int) -> Tuple[str, int, int]:
+    """
+    Inspect synthetic <!-- page:N --> markers to find the starting page of this chunk
+    and the latest page reached at the end of the chunk, then strip markers from text.
+    """
+    matches = [int(m.group(1)) for m in _PAGE_MARKER_RE.finditer(text)]
+    start_page = matches[0] if matches else current_page
+    end_page = matches[-1] if matches else current_page
+    cleaned = _MULTI_NEWLINE_RE.sub("\n\n", _PAGE_MARKER_RE.sub("", text)).strip()
+    return cleaned, start_page, end_page
+
+
+def _prepare_stream_units(parsed_pages: List[dict], min_page_words: int) -> List[dict]:
+    """
+    Merge consecutive earnings_transcript pages per source_file with page markers
+    so Q&A turns are never severed across page breaks, while keeping slide decks
+    and financial statement pages isolated per page.
+    """
+    transcript_groups: Dict[str, List[dict]] = defaultdict(list)
+    units: List[dict] = []
+
+    for page in parsed_pages:
+        meta = DocumentMetadata(**page["metadata"])
+        cleaned = _clean_markdown(page["text"])
+        if len(cleaned.split()) < min_page_words:
+            continue
+
+        if meta.doc_type == "earnings_transcript":
+            transcript_groups[meta.source_file].append(
+                {"text": cleaned, "metadata": meta.model_dump()}
+            )
+        else:
+            units.append({"text": cleaned, "metadata": meta.model_dump()})
+
+    for _, group in transcript_groups.items():
+        group.sort(key=lambda p: p["metadata"]["page_num"])
+        first_meta = dict(group[0]["metadata"])
+        merged_parts = [
+            f"<!-- page:{p['metadata']['page_num']} -->\n{p['text']}"
+            for p in group
+        ]
+        units.append({"text": "\n\n".join(merged_parts), "metadata": first_meta})
+
+    return units
+
+
 def build_parent_child_chunks(
     parsed_pages: List[dict],
     parent_words: int = 900,
@@ -195,44 +249,58 @@ def build_parent_child_chunks(
     """
     Create structure- & table-aware hierarchical parent-child chunks:
     - Filters out empty/boilerplate slides (< min_page_words).
+    - Merges consecutive earnings_transcript pages to preserve Q&A continuity across page breaks.
     - Never splits Markdown tables mid-row; repeats headers on oversized tables.
     - Prepends generic contextual metadata headers to child chunks for sharper retrieval.
     """
     parents: List[ParentChunk] = []
     children: List[ChildChunk] = []
 
-    for page in parsed_pages:
-        meta = DocumentMetadata(**page["metadata"])
-        cleaned = _clean_markdown(page["text"])
-        if len(cleaned.split()) < min_page_words:
-            continue
+    units = _prepare_stream_units(parsed_pages, min_page_words=min_page_words)
 
-        parent_blocks = _segment_markdown_blocks(cleaned, max_block_words=parent_words)
+    for unit in units:
+        base_meta = DocumentMetadata(**unit["metadata"])
+        current_page = base_meta.page_num
+
+        parent_blocks = _segment_markdown_blocks(unit["text"], max_block_words=parent_words)
         packed_parents = _pack_blocks(parent_blocks, max_words=parent_words, carry_last_prose_block=True)
 
-        for p_idx, (p_text, p_section) in enumerate(packed_parents):
-            p_meta = meta.model_copy(
+        for p_idx, (raw_p_text, p_section) in enumerate(packed_parents):
+            p_text, p_start_page, p_end_page = _extract_page_and_strip(raw_p_text, current_page)
+            current_page = p_end_page
+            if not p_text:
+                continue
+
+            p_meta = base_meta.model_copy(
                 update={
+                    "page_num": p_start_page,
                     "section": p_section,
                     "is_table": ("|" in p_text and "---" in p_text),
                 }
             )
-            parent_id = _make_id("parent", meta.source_file, meta.page_num, p_idx, p_text)
+            parent_id = _make_id("parent", base_meta.source_file, p_start_page, p_idx, p_text)
             parents.append(ParentChunk(parent_id=parent_id, text=p_text, metadata=p_meta))
 
-            child_blocks = _segment_markdown_blocks(p_text, max_block_words=child_words)
+            child_blocks = _segment_markdown_blocks(raw_p_text, max_block_words=child_words)
             packed_children = _pack_blocks(child_blocks, max_words=child_words, carry_last_prose_block=True)
 
-            for c_idx, (c_text, c_section) in enumerate(packed_children):
+            child_page = p_start_page
+            for c_idx, (raw_c_text, c_section) in enumerate(packed_children):
+                c_text, c_start_page, c_end_page = _extract_page_and_strip(raw_c_text, child_page)
+                child_page = c_end_page
+                if not c_text:
+                    continue
+
                 c_meta = p_meta.model_copy(
                     update={
+                        "page_num": c_start_page,
                         "section": c_section or p_section,
                         "is_table": ("|" in c_text and "---" in c_text),
                     }
                 )
                 prefix = _contextual_prefix(c_meta, c_meta.section)
                 contextual_text = f"{prefix}\n{c_text}"
-                child_id = _make_id("child", meta.source_file, meta.page_num, c_idx, c_text)
+                child_id = _make_id("child", base_meta.source_file, c_start_page, c_idx, c_text)
                 children.append(
                     ChildChunk(
                         chunk_id=child_id,

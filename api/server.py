@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 
 from crag.pipeline import FinCRAGPipeline
 from retrieval.pipeline import FinRAGRetriever
-from retrieval.reranker import CrossEncoderReranker
+from retrieval.reranker import SmartReranker
 
 _STATE: Dict[str, Any] = {
     "retriever": None,
@@ -37,6 +37,7 @@ app = FastAPI(
 class QueryRequest(BaseModel):
     question: str = Field(..., min_length=3, description="Financial question to answer")
     use_reranker: bool = Field(False, description="Enable Cross-Encoder reranking (slower on CPU)")
+    use_cache: bool = Field(True, description="Reuse cached responses for identical config + query")
     top_k_candidates: int = Field(15, ge=5, le=50)
     top_n_per_subquery: int = Field(3, ge=1, le=8)
     max_rewrites: int = Field(1, ge=0, le=2)
@@ -50,7 +51,9 @@ class QueryResponse(BaseModel):
     calculations: List[Dict[str, Any]]
     retries_used: int
     refused: bool
+    cache_hit: bool = False
     verified_chunks: List[dict]
+    telemetry: Dict[str, Any] = Field(default_factory=dict)
     latency_sec: float
 
 
@@ -77,7 +80,7 @@ def run_query(req: QueryRequest) -> QueryResponse:
 
     if req.use_reranker:
         if _STATE["reranker"] is None:
-            _STATE["reranker"] = CrossEncoderReranker()
+            _STATE["reranker"] = SmartReranker()
         retriever.reranker = _STATE["reranker"]
     else:
         retriever.reranker = None
@@ -87,7 +90,7 @@ def run_query(req: QueryRequest) -> QueryResponse:
     pipeline.max_rewrites = req.max_rewrites
 
     t0 = time.time()
-    resp = pipeline.run(req.question)
+    resp = pipeline.run(req.question, use_cache=req.use_cache)
     latency = round(time.time() - t0, 2)
 
     return QueryResponse(
@@ -98,6 +101,16 @@ def run_query(req: QueryRequest) -> QueryResponse:
         calculations=resp.calculations,
         retries_used=resp.retries_used,
         refused=resp.refused,
+        cache_hit=resp.cache_hit,
         verified_chunks=resp.verified_chunks,
+        telemetry=resp.telemetry,
         latency_sec=latency,
     )
+
+
+@app.post("/cache/clear")
+def clear_cache() -> Dict[str, Any]:
+    pipeline: Optional[FinCRAGPipeline] = _STATE["pipeline"]
+    if pipeline is None or pipeline.cache is None:
+        return {"cleared": 0}
+    return {"cleared": pipeline.cache.clear()}

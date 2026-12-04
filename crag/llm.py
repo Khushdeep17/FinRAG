@@ -1,9 +1,12 @@
 import json
 import os
 import re
+import time
 from typing import Any, Dict, Optional
 
 from dotenv import load_dotenv
+
+from crag.telemetry import record_llm_usage
 
 load_dotenv()
 
@@ -65,6 +68,7 @@ class LLMClient:
             raise ValueError(f"Unsupported provider: {self.provider}")
 
     def generate_text(self, system_prompt: str, user_prompt: str) -> str:
+        t0 = time.perf_counter()
         if self.provider == "groq":
             kwargs: Dict[str, Any] = {
                 "model": self.model,
@@ -77,6 +81,14 @@ class LLMClient:
             if self.model.startswith("openai/gpt-oss"):
                 kwargs["reasoning_effort"] = "low"
             resp = self.client.chat.completions.create(**kwargs)
+            usage = getattr(resp, "usage", None)
+            record_llm_usage(
+                model=self.model,
+                prompt_tokens=int(getattr(usage, "prompt_tokens", 0) or 0),
+                completion_tokens=int(getattr(usage, "completion_tokens", 0) or 0),
+                total_tokens=int(getattr(usage, "total_tokens", 0) or 0),
+                latency_ms=(time.perf_counter() - t0) * 1000.0,
+            )
             return resp.choices[0].message.content or ""
 
         from google.genai import types
@@ -89,10 +101,19 @@ class LLMClient:
                 temperature=self.temperature,
             ),
         )
+        umeta = getattr(resp, "usage_metadata", None)
+        record_llm_usage(
+            model=self.model,
+            prompt_tokens=int(getattr(umeta, "prompt_token_count", 0) or 0),
+            completion_tokens=int(getattr(umeta, "candidates_token_count", 0) or 0),
+            total_tokens=int(getattr(umeta, "total_token_count", 0) or 0),
+            latency_ms=(time.perf_counter() - t0) * 1000.0,
+        )
         return resp.text or ""
 
     def generate_json(self, system_prompt: str, user_prompt: str) -> Dict[str, Any]:
         if self.provider == "groq":
+            t0 = time.perf_counter()
             try:
                 kwargs: Dict[str, Any] = {
                     "model": self.model,
@@ -106,6 +127,14 @@ class LLMClient:
                 if self.model.startswith("openai/gpt-oss"):
                     kwargs["reasoning_effort"] = "low"
                 resp = self.client.chat.completions.create(**kwargs)
+                usage = getattr(resp, "usage", None)
+                record_llm_usage(
+                    model=self.model,
+                    prompt_tokens=int(getattr(usage, "prompt_tokens", 0) or 0),
+                    completion_tokens=int(getattr(usage, "completion_tokens", 0) or 0),
+                    total_tokens=int(getattr(usage, "total_tokens", 0) or 0),
+                    latency_ms=(time.perf_counter() - t0) * 1000.0,
+                )
                 raw = resp.choices[0].message.content or "{}"
                 return _extract_json_block(raw)
             except Exception:
@@ -117,6 +146,7 @@ class LLMClient:
 
         from google.genai import types
 
+        t0 = time.perf_counter()
         resp = self.client.models.generate_content(
             model=self.model,
             contents=user_prompt,
@@ -125,5 +155,13 @@ class LLMClient:
                 temperature=self.temperature,
                 response_mime_type="application/json",
             ),
+        )
+        umeta = getattr(resp, "usage_metadata", None)
+        record_llm_usage(
+            model=self.model,
+            prompt_tokens=int(getattr(umeta, "prompt_token_count", 0) or 0),
+            completion_tokens=int(getattr(umeta, "candidates_token_count", 0) or 0),
+            total_tokens=int(getattr(umeta, "total_token_count", 0) or 0),
+            latency_ms=(time.perf_counter() - t0) * 1000.0,
         )
         return _extract_json_block(resp.text or "{}")

@@ -1,0 +1,602 @@
+[
+  {
+    "id": "q_01",
+    "tier": "direct",
+    "company": "HDFCBANK",
+    "fiscal_year": "FY25",
+    "quarter": "Q3",
+    "question": "What is the gender diversity percentage at HDFCBANK FY25 Q3?",
+    "ground_truth": "26%",
+    "relevant_sources": [
+      {
+        "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
+        "page_num": 28
+      }
+    ]
+  },
+  {
+    "id": "q_02",
+    "tier": "direct",
+    "company": "HDFCBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "What is the heading of the statement presented on page 37 of HDFC Bank FY26 Q3 filing?",
+    "ground_truth": "Safe harbour statement",
+    "relevant_sources": [
+      {
+        "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
+        "page_num": 37
+      }
+    ]
+  },
+  {
+    "id": "q_03",
+    "tier": "direct",
+    "company": "HDFCBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "How many subsidiaries are listed for HDFC Bank Limited in the FY26 Q3 filing?",
+    "ground_truth": "15",
+    "relevant_sources": [
+      {
+        "source_file": "HDFCBANK_Q3FY26_Financial_Results.pdf",
+        "page_num": 15
+      }
+    ]
+  },
+  {
+    "id": "q_04",
+    "tier": "direct",
+    "company": "HDFCBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "What is the total gross value of outstanding SRs for HDFCBANK FY26 Q3 as reported on page 4?",
+    "ground_truth": "1070.16 crore",
+    "relevant_sources": [
+      {
+        "source_file": "HDFCBANK_Q3FY26_Financial_Results.pdf",
+        "page_num": 4
+      }
+    ]
+  },
+  {
+    "id": "q_05",
+    "tier": "direct",
+    "company": "ICICIBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "What was the total assets of ICICIBANK as of December 31, 2025 (FY26 Q3) as reported on page 47?",
+    "ground_truth": "27,534.71",
+    "relevant_sources": [
+      {
+        "source_file": "ICICIBANK_Q3FY26_Presentation.pdf",
+        "page_num": 47
+      }
+    ]
+  },
+  {
+    "id": "q_06",
+    "tier": "direct",
+    "company": "ICICIBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "What is the total liabilities of ICICIBANK as of December 31, 2025 (FY26 Q3)?",
+    "ground_truth": "21,905.91",
+    "relevant_sources": [
+      {
+        "source_file": "ICICIBANK_Q3FY26_Presentation.pdf",
+        "page_num": 45
+      }
+    ]
+  },
+  {
+    "id": "q_07",
+    "tier": "direct",
+    "company": "ICICIBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "What was the percentage growth of domestic loans year‑over‑year in Q3-2026 for ICICIBANK?",
+    "ground_truth": "11.5%",
+    "relevant_sources": [
+      {
+        "source_file": "ICICIBANK_Q3FY26_Presentation.pdf",
+        "page_num": 5
+      }
+    ]
+  },
+  {
+    "id": "q_08",
+    "tier": "direct",
+    "company": "ICICIBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "What was the assets under management for ICICI Life in Q3 FY26?",
+    "ground_truth": "3,307.29",
+    "relevant_sources": [
+      {
+        "source_file": "ICICIBANK_Q3FY26_Presentation.pdf",
+        "page_num": 55
+      }
+    ]
+  },
+  {
+    "id": "q_09",
+    "tier": "direct",
+    "company": "RELIANCE",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "What was the EBITDA for RELIANCE in FY26 Q3 as reported on page 18 of the RELIANCE_Q3FY26_Media_Release.pdf?",
+    "ground_truth": "1,303",
+    "relevant_sources": [
+      {
+        "source_file": "RELIANCE_Q3FY26_Media_Release.pdf",
+        "page_num": 18
+      }
+    ]
+  },
+  {
+    "id": "q_10",
+    "tier": "direct",
+    "company": "RELIANCE",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "What was the Q3 FY26 average price of Naphtha for RELIANCE?",
+    "ground_truth": "$545/MT",
+    "relevant_sources": [
+      {
+        "source_file": "RELIANCE_Q3FY26_Presentation.pdf",
+        "page_num": 63
+      }
+    ]
+  },
+  {
+    "id": "q_11",
+    "tier": "direct",
+    "company": "RELIANCE",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "What was the average basket value increase year‑over‑year for Ajio during RELIANCE FY26 Q3?",
+    "ground_truth": "21%",
+    "relevant_sources": [
+      {
+        "source_file": "RELIANCE_Q3FY26_Media_Release.pdf",
+        "page_num": 10
+      }
+    ]
+  },
+  {
+    "id": "q_12",
+    "tier": "direct",
+    "company": "RELIANCE",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "What was the YoY change in Gasoil cracks for RELIANCE FY26 Q3?",
+    "ground_truth": "62%",
+    "relevant_sources": [
+      {
+        "source_file": "RELIANCE_Q3FY26_Presentation.pdf",
+        "page_num": 59
+      }
+    ]
+  },
+  {
+    "id": "q_13",
+    "tier": "indirect",
+    "company": "ICICIBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "How does ICICI Bank's management explain the rationale behind the Board's decision to extend the CEO's term for two years instead of a full three-year extension, and what implications does this have for stakeholders?",
+    "ground_truth": "The Board, in consultation with the CEO, chose a two-year extension because the current term ends in October 2026, so the renewed term effectively spans almost three years; management stated there is nothing further to add beyond this explanation.",
+    "relevant_sources": [
+      {
+        "source_file": "ICICIBANK_Q3FY26_Transcript.pdf",
+        "page_num": 21
+      }
+    ]
+  },
+  {
+    "id": "q_14",
+    "tier": "indirect",
+    "company": "ICICIBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "How does ICICI Bank’s CEO explain the bank’s strategic focus for driving profit before tax in FY26 Q3, and what key risk‑calibrated growth drivers does he highlight?",
+    "ground_truth": "The CEO says the bank’s strategic focus is on growing profit before tax (excluding treasury) through a 360‑degree customer‑centric approach, serving opportunities across ecosystems and micro‑markets, while maintaining high governance standards, deepening coverage, and enhancing delivery capabilities with a focus on simplicity and operational resilience as key drivers for risk‑calibrated profitable growth.",
+    "relevant_sources": [
+      {
+        "source_file": "ICICIBANK_Q3FY26_Transcript.pdf",
+        "page_num": 2
+      }
+    ]
+  },
+  {
+    "id": "q_15",
+    "tier": "indirect",
+    "company": "ICICIBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "How did ICICI Bank’s management explain the impact of its provisioning strategy on the bank’s loan portfolio quality in FY26 Q3?",
+    "ground_truth": "Management highlighted that the total provisions, excluding specific provisions on non‑performing fund‑based outstanding, amounted to 226.57 billion rupees (1.5% of loans), covering contingency provisions, general provisions on standard assets, and provisions for non‑fund based non‑performing borrowers, thereby supporting the overall loan portfolio quality.",
+    "relevant_sources": [
+      {
+        "source_file": "ICICIBANK_Q3FY26_Transcript.pdf",
+        "page_num": 7
+      }
+    ]
+  },
+  {
+    "id": "q_16",
+    "tier": "indirect",
+    "company": "HDFCBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "In the FY26 Q3 earnings call, how did HDFC Bank’s management explain the 50‑55 figure mentioned by Abhishek Murarka?",
+    "ground_truth": "Abhishek Murarka clarified that the 50‑55 range represents a business‑as‑usual scenario for the period.",
+    "relevant_sources": [
+      {
+        "source_file": "HDFCBANK_Q3FY26_Transcript.pdf",
+        "page_num": 15
+      }
+    ]
+  },
+  {
+    "id": "q_17",
+    "tier": "indirect",
+    "company": "ICICIBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "How did ICICI General’s gross direct premium income and combined ratio change in FY26 Q3 compared to the same quarter last year, and what was the impact on its profit after tax?",
+    "ground_truth": "ICICI General’s gross direct premium income rose from 62.14 billion rupees to 70.41 billion rupees, while the combined ratio increased from 102.7% to 104.5%, leading to a decline in profit after tax from 7.24 billion rupees to 6.59 billion rupees.",
+    "relevant_sources": [
+      {
+        "source_file": "ICICIBANK_Q3FY26_Transcript.pdf",
+        "page_num": 10
+      }
+    ]
+  },
+  {
+    "id": "q_18",
+    "tier": "indirect",
+    "company": "HDFCBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "How does HDFC Bank’s FY26 Q3 management explain the breakeven timeline and scaling potential for new branches across metro, semi‑urban, and rural markets?",
+    "ground_truth": "Management notes that metro and urban branches typically break even in about 22 months, semi‑urban and rural branches in roughly 27 months, with an average breakeven of two years. They also highlight that branches in the 5‑10 year cohort have already tripled in performance, and those in the 10‑15 year cohort have grown tenfold, indicating strong long‑term scaling potential.",
+    "relevant_sources": [
+      {
+        "source_file": "HDFCBANK_Q3FY26_Transcript.pdf",
+        "page_num": 10
+      }
+    ]
+  },
+  {
+    "id": "q_19",
+    "tier": "indirect",
+    "company": "ICICIBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "How does ICICI Bank’s management explain the recent decline in credit card book growth in FY26 Q3, and what does it anticipate for the trend moving forward?",
+    "ground_truth": "Management attributes the decline in credit card book growth to a one‑off effect and expects the trend to gradually improve in subsequent periods.",
+    "relevant_sources": [
+      {
+        "source_file": "ICICIBANK_Q3FY26_Transcript.pdf",
+        "page_num": 16
+      }
+    ]
+  },
+  {
+    "id": "q_20",
+    "tier": "indirect",
+    "company": "ICICIBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "How has ICICI Bank explained the recent flat growth in overall savings deposits during FY26 Q3, and what does management say about the impact of institutional savings accounts on this trend?",
+    "ground_truth": "ICICI Bank noted that while retail savings and term deposits have grown strongly, the institutional savings accounts—primarily government entities—have seen a reduction in balances, which has dampened overall savings growth. Management indicated that institutional savings now represent about 10‑12% of the average savings account base, a smaller proportion than before, and expects this impact to moderate in future quarters.",
+    "relevant_sources": [
+      {
+        "source_file": "ICICIBANK_Q3FY26_Transcript.pdf",
+        "page_num": 20
+      }
+    ]
+  },
+  {
+    "id": "q_21",
+    "tier": "indirect",
+    "company": "ICICIBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q4",
+    "question": "How did ICICI Bank's loan growth in the mortgage and auto segments change year‑on‑year and sequentially in FY26 Q4, and what does this indicate about the bank’s retail portfolio performance?",
+    "ground_truth": "In FY26 Q4, the mortgage portfolio grew 13.2% year‑on‑year and 4.7% sequentially, while auto loans grew 1.7% year‑on‑year and 1.4% sequentially, indicating a modest but positive momentum in the bank’s retail loan book.",
+    "relevant_sources": [
+      {
+        "source_file": "ICICIBANK_Q4FY26_Transcript.pdf",
+        "page_num": 5
+      }
+    ]
+  },
+  {
+    "id": "q_22",
+    "tier": "indirect",
+    "company": "HDFCBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "How does HDFCBank view the contribution of the discussed channel to incremental deposits and its implications for future expansion in FY26 Q3?",
+    "ground_truth": "Management believes that once the channel starts contributing roughly 40‑50% of incremental deposits, it signals the point at which future expansion should be considered.",
+    "relevant_sources": [
+      {
+        "source_file": "HDFCBANK_Q3FY26_Transcript.pdf",
+        "page_num": 14
+      }
+    ]
+  },
+  {
+    "id": "q_23",
+    "tier": "multi_hop",
+    "company": null,
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "What is the credit cost ex‑agri percentage for HDFC Bank in Q3 Dec'25 and how does it compare to the credit cost ex‑agri percentage for HDFC Bank in Q3 Dec'24?",
+    "ground_truth": "Both periods show a credit cost ex‑agri percentage of 71%.",
+    "relevant_sources": [
+      {
+        "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
+        "page_num": 19
+      },
+      {
+        "source_file": "ICICIBANK_Q3FY26_Transcript.pdf",
+        "page_num": 14
+      }
+    ]
+  },
+  {
+    "id": "q_24",
+    "tier": "multi_hop",
+    "company": null,
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "What was the difference in the total capital adequacy ratio at December 31, 2025 between HDFC Bank and ICICI Bank, expressed in percentage points?",
+    "ground_truth": "HDFC Bank’s total capital adequacy ratio was 15.40% and ICICI Bank’s was 15.40%; the difference is 0 percentage points.",
+    "relevant_sources": [
+      {
+        "source_file": "HDFCBANK_Q3FY26_Financial_Results.pdf",
+        "page_num": 11
+      },
+      {
+        "source_file": "ICICIBANK_Q3FY26_Presentation.pdf",
+        "page_num": 54
+      }
+    ]
+  },
+  {
+    "id": "q_25",
+    "tier": "multi_hop",
+    "company": null,
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "What credit‑to‑deposit ratio does ICICI Bank report for 31 December 2025, and how does this figure compare with the range (in percent) that HDFC Bank’s management mentioned for the contribution of incremental deposits to future expansion?",
+    "ground_truth": "ICICI Bank’s credit‑to‑deposit ratio is 87.4% on 31 December 2025. HDFC Bank’s management said the contribution of incremental deposits could be about 40%‑50%, which is substantially lower than ICICI’s 87.4% ratio.",
+    "relevant_sources": [
+      {
+        "source_file": "HDFCBANK_Q3FY26_Transcript.pdf",
+        "page_num": 14
+      },
+      {
+        "source_file": "ICICIBANK_Q3FY26_Presentation.pdf",
+        "page_num": 45
+      }
+    ]
+  },
+  {
+    "id": "q_26",
+    "tier": "multi_hop",
+    "company": null,
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "Based on the information provided, which bank reported a higher Net Interest Margin (NIM) in Q3 FY2026, HDFC Bank or ICICI Bank?",
+    "ground_truth": "ICICI Bank reported a higher Net Interest Margin of 4.30% in Q3 FY2026, while HDFC Bank's NIM is not disclosed in the provided excerpt.",
+    "relevant_sources": [
+      {
+        "source_file": "HDFCBANK_Q3FY26_Transcript.pdf",
+        "page_num": 2
+      },
+      {
+        "source_file": "ICICIBANK_Q3FY26_Presentation.pdf",
+        "page_num": 10
+      }
+    ]
+  },
+  {
+    "id": "q_27",
+    "tier": "multi_hop",
+    "company": null,
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "What are the values of HDFC Bank’s quarter‑to‑quarter cost of funds and ICICI Bank’s provision amount for the non‑compliant portfolio as disclosed in their FY26 Q3 earnings call transcripts?",
+    "ground_truth": "HDFC Bank’s quarter‑to‑quarter cost of funds is about 13%, and ICICI Bank’s provision amount is Rs 12.83 billion.",
+    "relevant_sources": [
+      {
+        "source_file": "HDFCBANK_Q3FY26_Transcript.pdf",
+        "page_num": 12
+      },
+      {
+        "source_file": "ICICIBANK_Q3FY26_Transcript.pdf",
+        "page_num": 11
+      }
+    ]
+  },
+  {
+    "id": "q_28",
+    "tier": "multi_hop",
+    "company": null,
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "N/A",
+    "ground_truth": "N/A",
+    "relevant_sources": [
+      {
+        "source_file": "HDFCBANK_Q3FY26_Financial_Results.pdf",
+        "page_num": 12
+      },
+      {
+        "source_file": "ICICIBANK_Q3FY26_Financial_Results.pdf",
+        "page_num": 6
+      }
+    ]
+  },
+  {
+    "id": "q_29",
+    "tier": "multi_hop",
+    "company": "HDFCBANK",
+    "fiscal_year": null,
+    "quarter": "Q3",
+    "question": "What is the change in HDFC Bank’s credit cost percentage from Q3 Dec'24 to Q3 Dec'25, and what is the change in provisions (₹bn) from Q3 FY24 to Q3 FY25?",
+    "ground_truth": "Credit cost fell by 1 percentage point (from 71% to 70%), while provisions fell by ₹10.7 bn (from ₹42.2 bn to ₹31.5 bn).",
+    "relevant_sources": [
+      {
+        "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
+        "page_num": 19
+      },
+      {
+        "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
+        "page_num": 5
+      }
+    ]
+  },
+  {
+    "id": "q_30",
+    "tier": "multi_hop",
+    "company": "HDFCBANK",
+    "fiscal_year": null,
+    "quarter": "Q3",
+    "question": "What was the profit after tax (PAT) reported for HDFC Bank in Q3 FY25, and does the FY26 Q3 unaudited results (page 1) provide a PAT figure for the same quarter?",
+    "ground_truth": "PAT for Q3 FY25 was ₹167 bn. The FY26 Q3 unaudited results on page 1 do not disclose a PAT figure.",
+    "relevant_sources": [
+      {
+        "source_file": "HDFCBANK_Q3FY26_Financial_Results.pdf",
+        "page_num": 11
+      },
+      {
+        "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
+        "page_num": 2
+      }
+    ]
+  },
+  {
+    "id": "q_31",
+    "tier": "multi_hop",
+    "company": "HDFCBANK",
+    "fiscal_year": null,
+    "quarter": "Q3",
+    "question": "N/A",
+    "ground_truth": "N/A",
+    "relevant_sources": [
+      {
+        "source_file": "HDFCBANK_Q3FY26_Transcript.pdf",
+        "page_num": 14
+      },
+      {
+        "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
+        "page_num": 39
+      }
+    ]
+  },
+  {
+    "id": "q_32",
+    "tier": "multi_hop",
+    "company": "HDFCBANK",
+    "fiscal_year": null,
+    "quarter": "Q3",
+    "question": "Based on the information provided, how did the net profit after tax of HDFC ERGO General Insurance in Q3 FY25 compare to the net profit after tax reported for HDFC Bank in its Q3 FY26 earnings call?",
+    "ground_truth": "The net profit after tax of HDFC ERGO General Insurance in Q3 FY25 was ₹1.0 bn, while the net profit after tax for HDFC Bank in Q3 FY26 is not disclosed in the provided excerpt, so a direct numerical comparison cannot be made from the given pages.",
+    "relevant_sources": [
+      {
+        "source_file": "HDFCBANK_Q3FY26_Transcript.pdf",
+        "page_num": 2
+      },
+      {
+        "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
+        "page_num": 26
+      }
+    ]
+  },
+  {
+    "id": "q_33",
+    "tier": "unanswerable",
+    "company": "HDFCBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "What is HDFC Bank's projected Net Interest Margin guidance for FY30?",
+    "ground_truth": "Insufficient data in the indexed financial filings.",
+    "relevant_sources": []
+  },
+  {
+    "id": "q_34",
+    "tier": "unanswerable",
+    "company": "ICICIBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "What was ICICI Bank's exact consolidated revenue in Q1 FY19?",
+    "ground_truth": "Insufficient data in the indexed financial filings.",
+    "relevant_sources": []
+  },
+  {
+    "id": "q_35",
+    "tier": "unanswerable",
+    "company": "RELIANCE",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "What exact valuation did Reliance Industries project for a Jio IPO in FY28?",
+    "ground_truth": "Insufficient data in the indexed financial filings.",
+    "relevant_sources": []
+  },
+  {
+    "id": "q_36",
+    "tier": "unanswerable",
+    "company": "TCS",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "What was TCS's operating margin and attrition rate in Q3 FY26?",
+    "ground_truth": "Insufficient data in the indexed financial filings.",
+    "relevant_sources": []
+  },
+  {
+    "id": "q_37",
+    "tier": "unanswerable",
+    "company": "INFY",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "How much constant-currency revenue growth did Infosys report in Q3 FY26?",
+    "ground_truth": "Insufficient data in the indexed financial filings.",
+    "relevant_sources": []
+  },
+  {
+    "id": "q_38",
+    "tier": "unanswerable",
+    "company": "HDFCBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "What was the exact base salary paid to HDFC Bank's Chief Risk Officer in Q3 FY26?",
+    "ground_truth": "Insufficient data in the indexed financial filings.",
+    "relevant_sources": []
+  },
+  {
+    "id": "q_39",
+    "tier": "unanswerable",
+    "company": "ICICIBANK",
+    "fiscal_year": "FY26",
+    "quarter": "Q4",
+    "question": "How many physical ATMs did ICICI Bank close specifically in Kerala during Q4 FY26?",
+    "ground_truth": "Insufficient data in the indexed financial filings.",
+    "relevant_sources": []
+  },
+  {
+    "id": "q_40",
+    "tier": "unanswerable",
+    "company": "RELIANCE",
+    "fiscal_year": "FY26",
+    "quarter": "Q3",
+    "question": "What was Reliance Retail's store-level electricity expense in Mumbai during Q3 FY26?",
+    "ground_truth": "Insufficient data in the indexed financial filings.",
+    "relevant_sources": []
+  }
+]
