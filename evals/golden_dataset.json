@@ -20,12 +20,12 @@
     "company": "HDFCBANK",
     "fiscal_year": "FY26",
     "quarter": "Q3",
-    "question": "What is the heading of the statement presented on page 37 of HDFC Bank FY26 Q3 filing?",
-    "ground_truth": "Safe harbour statement",
+    "question": "What was HDFC Bank's net revenue (in ₹ bn) in Q3 FY26 as reported on the Consolidated income statement?",
+    "ground_truth": "811.1",
     "relevant_sources": [
       {
         "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
-        "page_num": 37
+        "page_num": 27
       }
     ]
   },
@@ -335,16 +335,16 @@
     "company": null,
     "fiscal_year": "FY26",
     "quarter": "Q3",
-    "question": "What is the credit cost ex‑agri percentage for HDFC Bank in Q3 Dec'25 and how does it compare to the credit cost ex‑agri percentage for HDFC Bank in Q3 Dec'24?",
-    "ground_truth": "Both periods show a credit cost ex‑agri percentage of 71%.",
+    "question": "What is the difference in Net Interest Income for Q3 FY26 between HDFC Bank and ICICI Bank (in ₹ billion)?",
+    "ground_truth": "106.88",
     "relevant_sources": [
       {
         "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
-        "page_num": 19
+        "page_num": 4
       },
       {
-        "source_file": "ICICIBANK_Q3FY26_Transcript.pdf",
-        "page_num": 14
+        "source_file": "ICICIBANK_Q3FY26_Presentation.pdf",
+        "page_num": 8
       }
     ]
   },
@@ -430,16 +430,16 @@
     "company": null,
     "fiscal_year": "FY26",
     "quarter": "Q3",
-    "question": "N/A",
-    "ground_truth": "N/A",
+    "question": "Which bank reported a higher Total Capital ratio in December 2025, HDFC Bank or ICICI Bank, and by how many percentage points did it exceed the other?",
+    "ground_truth": "HDFC Bank reported a higher Total Capital ratio of 19.9% in December 2025, exceeding ICICI Bank's 15.59% (excluding 9M-2026 profits; 17.34% including profits) by 4.31 percentage points (or 2.56 percentage points including profits).",
     "relevant_sources": [
       {
-        "source_file": "HDFCBANK_Q3FY26_Financial_Results.pdf",
-        "page_num": 12
+        "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
+        "page_num": 6
       },
       {
-        "source_file": "ICICIBANK_Q3FY26_Financial_Results.pdf",
-        "page_num": 6
+        "source_file": "ICICIBANK_Q3FY26_Presentation.pdf",
+        "page_num": 32
       }
     ]
   },
@@ -487,16 +487,16 @@
     "company": "HDFCBANK",
     "fiscal_year": null,
     "quarter": "Q3",
-    "question": "N/A",
-    "ground_truth": "N/A",
+    "question": "What is the increase in HDFC Bank's net revenue (in ₹ bn) from Q3 Dec 2024 (as reported in the FY25 Q3 filing) to Q3 Dec 2025 (as reported in the FY26 Q3 filing)?",
+    "ground_truth": "38",
     "relevant_sources": [
       {
-        "source_file": "HDFCBANK_Q3FY26_Transcript.pdf",
-        "page_num": 14
+        "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
+        "page_num": 12
       },
       {
         "source_file": "HDFCBANK_Q3FY25_Presentation.pdf",
-        "page_num": 39
+        "page_num": 13
       }
     ]
   },

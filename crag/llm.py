@@ -2,13 +2,23 @@ import json
 import os
 import re
 import time
-from typing import Any, Dict, Optional
+from typing import Any, Callable, Dict, Optional, TypeVar
 
 from dotenv import load_dotenv
 
 from crag.telemetry import record_llm_usage
 
 load_dotenv()
+
+_T = TypeVar("_T")
+
+
+def _is_rate_limit_error(exc: Exception) -> bool:
+    status_code = getattr(exc, "status_code", None)
+    if status_code == 429:
+        return True
+    msg = str(exc).lower()
+    return "429" in msg or "rate_limit" in msg or "rate limit" in msg or "too many requests" in msg or "resource_exhausted" in msg
 
 
 def _extract_json_block(text: str) -> Dict[str, Any]:
@@ -35,8 +45,12 @@ class LLMClient:
         model: Optional[str] = None,
         fast: bool = False,
         temperature: float = 0.0,
+        max_retries: int = 3,
+        retry_backoff: float = 1.0,
     ):
         self.temperature = temperature
+        self.max_retries = max_retries
+        self.retry_backoff = retry_backoff
 
         if provider is None:
             if os.getenv("GROQ_API_KEY"):
@@ -67,8 +81,19 @@ class LLMClient:
         else:
             raise ValueError(f"Unsupported provider: {self.provider}")
 
+    def _call_with_retry(self, fn: Callable[[], _T]) -> _T:
+        for attempt in range(self.max_retries + 1):
+            try:
+                return fn()
+            except Exception as exc:
+                if attempt >= self.max_retries or not _is_rate_limit_error(exc):
+                    raise
+                delay = self.retry_backoff * (2 ** attempt)
+                if delay > 0:
+                    time.sleep(delay)
+        raise RuntimeError("Unreachable retry loop exit")
+
     def generate_text(self, system_prompt: str, user_prompt: str) -> str:
-        t0 = time.perf_counter()
         if self.provider == "groq":
             kwargs: Dict[str, Any] = {
                 "model": self.model,
@@ -80,40 +105,50 @@ class LLMClient:
             }
             if self.model.startswith("openai/gpt-oss"):
                 kwargs["reasoning_effort"] = "low"
-            resp = self.client.chat.completions.create(**kwargs)
+
+            def _call_groq():
+                t0 = time.perf_counter()
+                resp = self.client.chat.completions.create(**kwargs)
+                return resp, (time.perf_counter() - t0) * 1000.0
+
+            resp, latency_ms = self._call_with_retry(_call_groq)
             usage = getattr(resp, "usage", None)
             record_llm_usage(
                 model=self.model,
                 prompt_tokens=int(getattr(usage, "prompt_tokens", 0) or 0),
                 completion_tokens=int(getattr(usage, "completion_tokens", 0) or 0),
                 total_tokens=int(getattr(usage, "total_tokens", 0) or 0),
-                latency_ms=(time.perf_counter() - t0) * 1000.0,
+                latency_ms=latency_ms,
             )
             return resp.choices[0].message.content or ""
 
         from google.genai import types
 
-        resp = self.client.models.generate_content(
-            model=self.model,
-            contents=user_prompt,
-            config=types.GenerateContentConfig(
-                system_instruction=system_prompt,
-                temperature=self.temperature,
-            ),
-        )
+        def _call_gemini():
+            t0 = time.perf_counter()
+            resp = self.client.models.generate_content(
+                model=self.model,
+                contents=user_prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction=system_prompt,
+                    temperature=self.temperature,
+                ),
+            )
+            return resp, (time.perf_counter() - t0) * 1000.0
+
+        resp, latency_ms = self._call_with_retry(_call_gemini)
         umeta = getattr(resp, "usage_metadata", None)
         record_llm_usage(
             model=self.model,
             prompt_tokens=int(getattr(umeta, "prompt_token_count", 0) or 0),
             completion_tokens=int(getattr(umeta, "candidates_token_count", 0) or 0),
             total_tokens=int(getattr(umeta, "total_token_count", 0) or 0),
-            latency_ms=(time.perf_counter() - t0) * 1000.0,
+            latency_ms=latency_ms,
         )
         return resp.text or ""
 
     def generate_json(self, system_prompt: str, user_prompt: str) -> Dict[str, Any]:
         if self.provider == "groq":
-            t0 = time.perf_counter()
             try:
                 kwargs: Dict[str, Any] = {
                     "model": self.model,
@@ -126,18 +161,26 @@ class LLMClient:
                 }
                 if self.model.startswith("openai/gpt-oss"):
                     kwargs["reasoning_effort"] = "low"
-                resp = self.client.chat.completions.create(**kwargs)
+
+                def _call_groq_json():
+                    t0 = time.perf_counter()
+                    resp = self.client.chat.completions.create(**kwargs)
+                    return resp, (time.perf_counter() - t0) * 1000.0
+
+                resp, latency_ms = self._call_with_retry(_call_groq_json)
                 usage = getattr(resp, "usage", None)
                 record_llm_usage(
                     model=self.model,
                     prompt_tokens=int(getattr(usage, "prompt_tokens", 0) or 0),
                     completion_tokens=int(getattr(usage, "completion_tokens", 0) or 0),
                     total_tokens=int(getattr(usage, "total_tokens", 0) or 0),
-                    latency_ms=(time.perf_counter() - t0) * 1000.0,
+                    latency_ms=latency_ms,
                 )
                 raw = resp.choices[0].message.content or "{}"
                 return _extract_json_block(raw)
-            except Exception:
+            except Exception as exc:
+                if _is_rate_limit_error(exc):
+                    raise
                 raw = self.generate_text(
                     system_prompt + "\nRespond with ONLY valid JSON, no extra prose.",
                     user_prompt,
@@ -146,22 +189,26 @@ class LLMClient:
 
         from google.genai import types
 
-        t0 = time.perf_counter()
-        resp = self.client.models.generate_content(
-            model=self.model,
-            contents=user_prompt,
-            config=types.GenerateContentConfig(
-                system_instruction=system_prompt,
-                temperature=self.temperature,
-                response_mime_type="application/json",
-            ),
-        )
+        def _call_gemini_json():
+            t0 = time.perf_counter()
+            resp = self.client.models.generate_content(
+                model=self.model,
+                contents=user_prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction=system_prompt,
+                    temperature=self.temperature,
+                    response_mime_type="application/json",
+                ),
+            )
+            return resp, (time.perf_counter() - t0) * 1000.0
+
+        resp, latency_ms = self._call_with_retry(_call_gemini_json)
         umeta = getattr(resp, "usage_metadata", None)
         record_llm_usage(
             model=self.model,
             prompt_tokens=int(getattr(umeta, "prompt_token_count", 0) or 0),
             completion_tokens=int(getattr(umeta, "candidates_token_count", 0) or 0),
             total_tokens=int(getattr(umeta, "total_token_count", 0) or 0),
-            latency_ms=(time.perf_counter() - t0) * 1000.0,
+            latency_ms=latency_ms,
         )
         return _extract_json_block(resp.text or "{}")

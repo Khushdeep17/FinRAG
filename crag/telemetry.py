@@ -8,11 +8,22 @@ from typing import Any, Dict, Iterator, List, Optional
 
 @dataclass
 class TelemetryTrace:
-    """Thread-safe collector for per-stage latencies (ms) and per-call LLM token usage."""
+    """Thread-safe collector for per-stage latencies (ms), LLM token usage, and failure flags."""
 
     stages_ms: Dict[str, float] = field(default_factory=dict)
     llm_calls: List[Dict[str, Any]] = field(default_factory=list)
+    flags: Dict[str, bool] = field(
+        default_factory=lambda: {
+            "grader_failed": False,
+            "router_failed": False,
+            "rewriter_failed": False,
+        }
+    )
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
+
+    def set_flag(self, name: str, value: bool = True) -> None:
+        with self._lock:
+            self.flags[name] = value
 
     def add_stage_ms(self, stage: str, elapsed_ms: float) -> None:
         with self._lock:
@@ -43,6 +54,7 @@ class TelemetryTrace:
         with self._lock:
             calls_snapshot = list(self.llm_calls)
             stages_snapshot = dict(self.stages_ms)
+            flags_snapshot = dict(self.flags)
 
         by_model: Dict[str, Dict[str, int]] = {}
         total_prompt = 0
@@ -74,6 +86,7 @@ class TelemetryTrace:
                 "by_model": by_model,
             },
             "llm_calls": calls_snapshot,
+            **flags_snapshot,
         }
 
 
@@ -122,3 +135,9 @@ def record_llm_usage(
             total_tokens=total_tokens,
             latency_ms=latency_ms,
         )
+
+
+def record_failure(flag_name: str) -> None:
+    trace = _ACTIVE_TRACE.get()
+    if trace is not None:
+        trace.set_flag(flag_name, True)

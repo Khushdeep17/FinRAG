@@ -86,7 +86,20 @@ _UNANSWERABLE_QUESTIONS = [
 
 def _is_disclaimer_page(text: str) -> bool:
     lower = text.lower()
-    return ("forward-looking statements" in lower or "safe harbor" in lower) and len(text.split()) < 250
+    if any(
+        marker in lower
+        for marker in (
+            "safe harbour",
+            "safe harbor",
+            "forward-looking statements",
+            "forwardlooking statements",
+            "nothing has come to our attention",
+            "independent auditor's review report",
+            "independent auditors' review report",
+        )
+    ):
+        return True
+    return False
 
 
 def _pick_rich_pages(pages: List[dict], predicate, k: int, seed: int = 42) -> List[dict]:

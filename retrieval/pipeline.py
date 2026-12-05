@@ -29,6 +29,7 @@ class FinRAGRetriever:
         use_dense: bool = True,
         use_reranker: bool = True,
         verify_manifest: bool = True,
+        reranker_allow_fallback: bool = True,
     ):
         qdrant_path = qdrant_path or os.getenv("QDRANT_PATH", "./qdrant_indexes/bge_base_en_v1_5")
         collection_name = collection_name or os.getenv("QDRANT_COLLECTION", "finrag_filings")
@@ -71,7 +72,11 @@ class FinRAGRetriever:
             except Exception:
                 self.store.client.close()
                 raise
-        self.reranker = SmartReranker(local_model=reranker_model) if use_reranker else None
+        self.reranker = (
+            SmartReranker(local_model=reranker_model, allow_fallback=reranker_allow_fallback)
+            if use_reranker
+            else None
+        )
         self._search_lock = threading.Lock()
 
     def _load_manifest(self) -> Optional[Dict[str, Any]]:

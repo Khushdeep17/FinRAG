@@ -125,12 +125,15 @@ def cmd_eval(args: argparse.Namespace) -> None:
     print(json.dumps(ablation, indent=2))
 
     if args.include_crag:
-        retriever = FinRAGRetriever(use_reranker=True)
-        pipeline = FinCRAGPipeline(retriever=retriever)
-        crag_eval = evaluate_crag_guardrails(pipeline, dataset_path)
-        print("\n=== CRAG Guardrail Metrics ===")
-        summary = {k: v for k, v in crag_eval.items() if k != "records"}
-        print(json.dumps(summary, indent=2))
+        retriever = FinRAGRetriever(use_reranker=True, reranker_allow_fallback=False)
+        try:
+            pipeline = FinCRAGPipeline(retriever=retriever)
+            crag_eval = evaluate_crag_guardrails(pipeline, dataset_path)
+            print("\n=== CRAG Guardrail Metrics ===")
+            summary = {k: v for k, v in crag_eval.items() if k != "records"}
+            print(json.dumps(summary, indent=2))
+        finally:
+            retriever.store.client.close()
 
 
 def main() -> None:
@@ -176,7 +179,7 @@ def main() -> None:
     p_q.set_defaults(func=cmd_query)
 
     p_ev = sub.add_parser("eval", help="Run retrieval ablation & CRAG evaluation")
-    p_ev.add_argument("--dataset", default="evals/golden_dataset_template.json")
+    p_ev.add_argument("--dataset", default="evals/golden_dataset.json")
     p_ev.add_argument("--include-crag", action="store_true")
     p_ev.set_defaults(func=cmd_eval)
 

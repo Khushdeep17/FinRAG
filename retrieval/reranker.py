@@ -72,6 +72,10 @@ class CohereReranker:
         self.model_name = model_name or os.getenv("COHERE_RERANK_MODEL", "rerank-v3.5")
         self.timeout = timeout
 
+    @property
+    def backend_label(self) -> str:
+        return f"cohere:{self.model_name}"
+
     def rerank(
         self,
         query: str,
@@ -123,6 +127,10 @@ class CrossEncoderReranker:
         self.model = CrossEncoder(self.model_name, device=device)
         self._lock = threading.Lock()
 
+    @property
+    def backend_label(self) -> str:
+        return f"local:{self.model_name}"
+
     def rerank(
         self,
         query: str,
@@ -159,22 +167,36 @@ class SmartReranker:
         cohere_model: str | None = None,
         local_model: str | None = None,
         prefer_cohere: bool = True,
+        allow_fallback: bool = True,
     ):
         self.cohere_model = cohere_model
         self.local_model = local_model
         self.prefer_cohere = prefer_cohere
+        self.allow_fallback = allow_fallback
         self._cohere: Optional[CohereReranker] = None
         self._local: Optional[CrossEncoderReranker] = None
+        self._local_lock = threading.Lock()
 
         if prefer_cohere and os.getenv("COHERE_API_KEY"):
             try:
                 self._cohere = CohereReranker(model_name=cohere_model)
             except Exception:
+                if not allow_fallback:
+                    raise
                 self._cohere = None
+
+    @property
+    def backend_label(self) -> str:
+        if self._cohere is not None:
+            return self._cohere.backend_label
+        resolved_local = self.local_model or os.getenv("RERANKER_MODEL", "BAAI/bge-reranker-v2-m3")
+        return f"local:{resolved_local}"
 
     def _get_local(self) -> CrossEncoderReranker:
         if self._local is None:
-            self._local = CrossEncoderReranker(model_name=self.local_model)
+            with self._local_lock:
+                if self._local is None:
+                    self._local = CrossEncoderReranker(model_name=self.local_model)
         return self._local
 
     def rerank(
@@ -196,6 +218,8 @@ class SmartReranker:
                     top_n=top_n,
                 )
             except Exception as exc:
+                if not self.allow_fallback:
+                    raise
                 print(f"[SmartReranker] Cohere failed ({exc}); falling back to local CrossEncoder.")
 
         return self._get_local().rerank(

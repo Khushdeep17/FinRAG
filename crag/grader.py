@@ -1,6 +1,7 @@
 from typing import List, Tuple
 
 from crag.llm import LLMClient
+from crag.telemetry import record_failure
 from ingestion.metadata import format_page_span
 
 _GRADER_SYSTEM_PROMPT = """You are a strict retrieval relevance grader (Corrective RAG).
@@ -34,26 +35,33 @@ def grade_chunks(
             f"{meta.get('quarter') or ''} | {meta.get('source_file', '')} "
             f"{format_page_span(meta.get('page_num', ''), meta.get('page_end'))}"
         )
-        blocks.append(f"[{idx}] ({source_info})\n{chunk.get('text', '')[:700]}")
+        text_to_grade = chunk.get("child_text") or chunk.get("text", "")
+        blocks.append(f"[{idx}] ({source_info})\n{text_to_grade[:2500]}")
 
     user_prompt = f"Query: {query}\n\nChunks:\n" + "\n\n".join(blocks)
 
+    failed = False
     try:
         data = llm.generate_json(_GRADER_SYSTEM_PROMPT, user_prompt)
         raw_indices = data.get("relevant_indices")
         if isinstance(raw_indices, list):
             rel_set = {int(i) for i in raw_indices}
         else:
+            failed = True
             rel_set = set(range(len(chunks)))
     except Exception:
+        failed = True
         rel_set = set(range(len(chunks)))
+
+    if failed:
+        record_failure("grader_failed")
 
     relevant: List[dict] = []
     irrelevant: List[dict] = []
     for idx, chunk in enumerate(chunks):
         annotated = dict(chunk)
         if idx in rel_set:
-            annotated["grade_reason"] = "Relevant"
+            annotated["grade_reason"] = "Grader fallback (error)" if failed else "Relevant"
             relevant.append(annotated)
         else:
             annotated["grade_reason"] = "Filtered by CRAG grader"
@@ -70,6 +78,9 @@ def rewrite_query(original_query: str, llm: LLMClient) -> str:
             f"Original query: {original_query}",
         )
         rewritten = str(data.get("rewritten_query", "")).strip()
-        return rewritten or original_query
+        if rewritten:
+            return rewritten
     except Exception:
-        return original_query
+        pass
+    record_failure("rewriter_failed")
+    return original_query

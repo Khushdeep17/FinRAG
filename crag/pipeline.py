@@ -1,16 +1,38 @@
 import contextvars
+import hashlib
 import time
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Dict, List
 from pydantic import BaseModel, Field
 
 from crag.cache import QueryCache
-from crag.generator import generate_grounded_answer
-from crag.grader import grade_chunks, rewrite_query
+from crag.generator import (
+    _GENERATOR_SYSTEM_PROMPT,
+    _MATH_PLAN_SYSTEM_PROMPT,
+    generate_grounded_answer,
+)
+from crag.grader import (
+    _GRADER_SYSTEM_PROMPT,
+    _REWRITE_SYSTEM_PROMPT,
+    grade_chunks,
+    rewrite_query,
+)
 from crag.llm import LLMClient
-from crag.router import SubQuery, route_and_decompose
+from crag.router import _ROUTER_SYSTEM_PROMPT, SubQuery, route_and_decompose
 from crag.telemetry import stage_timer, trace_scope
 from retrieval.pipeline import FinRAGRetriever
+
+PROMPT_VERSION = "v3:" + hashlib.sha256(
+    "\n---\n".join(
+        [
+            _ROUTER_SYSTEM_PROMPT,
+            _GRADER_SYSTEM_PROMPT,
+            _REWRITE_SYSTEM_PROMPT,
+            _GENERATOR_SYSTEM_PROMPT,
+            _MATH_PLAN_SYSTEM_PROMPT,
+        ]
+    ).encode("utf-8")
+).hexdigest()[:8]
 
 
 class CRAGResponse(BaseModel):
@@ -23,6 +45,9 @@ class CRAGResponse(BaseModel):
     refused: bool
     verified_chunks: List[dict]
     cache_hit: bool = False
+    grader_failed: bool = False
+    router_failed: bool = False
+    rewriter_failed: bool = False
     telemetry: Dict[str, Any] = Field(default_factory=dict)
 
 
@@ -54,16 +79,23 @@ class FinCRAGPipeline:
         reranker = self.retriever.reranker
         reranker_mode = "off"
         if reranker is not None:
-            reranker_mode = (
-                "smart_cohere"
-                if getattr(reranker, "prefer_cohere", False)
-                else f"local:{getattr(reranker, 'local_model', getattr(reranker, 'model_name', 'default'))}"
+            reranker_mode = getattr(
+                reranker,
+                "backend_label",
+                f"local:{getattr(reranker, 'local_model', getattr(reranker, 'model_name', 'default'))}",
             )
+        manifest = getattr(self.retriever, "index_manifest", None) or {}
         return {
             "qdrant_path": getattr(self.retriever, "qdrant_path", ""),
             "embedding_model": getattr(self.retriever, "embedding_model", ""),
+            "index_fingerprint": manifest.get("chunk_ids_hash", ""),
             "use_dense": self.retriever.embedder is not None,
             "reranker": reranker_mode,
+            "llm_provider": getattr(self.llm, "provider", ""),
+            "llm_model": getattr(self.llm, "model", ""),
+            "fast_llm_provider": getattr(self.fast_llm, "provider", ""),
+            "fast_llm_model": getattr(self.fast_llm, "model", ""),
+            "prompt_version": PROMPT_VERSION,
             "top_k": self.top_k_candidates,
             "top_n": self.top_n_per_subquery,
             "max_rewrites": self.max_rewrites,
@@ -177,6 +209,18 @@ class FinCRAGPipeline:
             )
 
         total_ms = (time.perf_counter() - t0) * 1000.0
+        telemetry = trace.to_dict(total_ms)
+        grader_failed = bool(telemetry.get("grader_failed", False))
+        router_failed = bool(telemetry.get("router_failed", False))
+        rewriter_failed = bool(telemetry.get("rewriter_failed", False))
+
+        expected_reranker = self._cache_config()["reranker"]
+        reranker_fell_back = any(
+            c.get("reranker_used") and c.get("reranker_used") != expected_reranker
+            for c in verified_chunks
+        )
+        degraded = grader_failed or router_failed or rewriter_failed or reranker_fell_back
+
         response = CRAGResponse(
             query=query,
             answer=gen_out["answer"],
@@ -187,8 +231,11 @@ class FinCRAGPipeline:
             refused=gen_out["refused"],
             verified_chunks=verified_chunks,
             cache_hit=False,
-            telemetry=trace.to_dict(total_ms),
+            grader_failed=grader_failed,
+            router_failed=router_failed,
+            rewriter_failed=rewriter_failed,
+            telemetry=telemetry,
         )
-        if use_cache and self.cache is not None:
+        if use_cache and self.cache is not None and not response.refused and not degraded:
             self.cache.set(cache_key, response.model_dump())
         return response

@@ -2,6 +2,7 @@ from typing import List, Optional
 from pydantic import BaseModel, Field
 
 from crag.llm import LLMClient
+from crag.telemetry import record_failure
 
 
 class SubQuery(BaseModel):
@@ -59,4 +60,5 @@ def route_and_decompose(query: str, llm: LLMClient) -> RoutedQuery:
     except Exception:
         pass
 
+    record_failure("router_failed")
     return RoutedQuery(sub_queries=[SubQuery(search_query=query)], requires_calculation=False)

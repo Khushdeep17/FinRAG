@@ -32,12 +32,21 @@ def evaluate_crag_guardrails(
     unanswerable_total = 0
     refused_correctly = 0
     total_retries = 0
+    grader_failures = 0
+    router_failures = 0
+    rewriter_failures = 0
 
     for idx, item in enumerate(dataset, start=1):
-        resp = pipeline.run(item["question"])
+        resp = pipeline.run(item["question"], use_cache=False)
         tier = item.get("tier", "direct")
         has_citation = bool(_CITATION_RE.search(resp.answer))
         total_retries += resp.retries_used
+        if resp.grader_failed:
+            grader_failures += 1
+        if resp.router_failed:
+            router_failures += 1
+        if resp.rewriter_failed:
+            rewriter_failures += 1
         print(
             f"[{idx}/{len(dataset)}] {tier} | refused={resp.refused} | cited={has_citation} | retries={resp.retries_used}",
             flush=True,
@@ -63,6 +72,9 @@ def evaluate_crag_guardrails(
                 "refused": resp.refused,
                 "has_citation": has_citation,
                 "retries_used": resp.retries_used,
+                "grader_failed": resp.grader_failed,
+                "router_failed": resp.router_failed,
+                "rewriter_failed": resp.rewriter_failed,
                 "calculations": resp.calculations,
             }
         )
@@ -74,6 +86,9 @@ def evaluate_crag_guardrails(
         if unanswerable_total
         else None,
         "avg_retries": round(total_retries / max(1, len(dataset)), 4),
+        "grader_failures": grader_failures,
+        "router_failures": router_failures,
+        "rewriter_failures": rewriter_failures,
         "records": records,
     }
     return metrics
