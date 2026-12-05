@@ -432,6 +432,7 @@
     "quarter": "Q3",
     "question": "Which bank reported a higher Total Capital ratio in December 2025, HDFC Bank or ICICI Bank, and by how many percentage points did it exceed the other?",
     "ground_truth": "HDFC Bank reported a higher Total Capital ratio of 19.9% in December 2025, exceeding ICICI Bank's 15.59% (excluding 9M-2026 profits; 17.34% including profits) by 4.31 percentage points (or 2.56 percentage points including profits).",
+    "note": "Gold values come from VLM-extracted chart text (HDFCBANK_Q3FY26_Presentation.pdf Pg 6) and require manual check against the PDF; visually verified Dec'25 Total Capital = 19.9%. Ambiguous ICICI variant: 15.59% excl. 9M profits vs 17.34% incl. 9M profits.",
     "relevant_sources": [
       {
         "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",
@@ -487,8 +488,9 @@
     "company": "HDFCBANK",
     "fiscal_year": null,
     "quarter": "Q3",
-    "question": "What is the increase in HDFC Bank's net revenue (in ₹ bn) from Q3 Dec 2024 (as reported in the FY25 Q3 filing) to Q3 Dec 2025 (as reported in the FY26 Q3 filing)?",
+    "question": "What is the increase in HDFC Bank's standalone net revenue (in ₹ bn) from Q3 Dec 2024 (as reported in the FY25 Q3 filing) to Q3 Dec 2025 (as reported in the FY26 Q3 filing)?",
     "ground_truth": "38",
+    "note": "Gold values come from VLM-extracted chart text (HDFCBANK_Q3FY26_Presentation.pdf Pg 12: 459; HDFCBANK_Q3FY25_Presentation.pdf Pg 13: 421) and require manual check against the PDF; visually verified against standalone slides.",
     "relevant_sources": [
       {
         "source_file": "HDFCBANK_Q3FY26_Presentation.pdf",

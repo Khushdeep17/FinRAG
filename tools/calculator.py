@@ -69,9 +69,19 @@ def _eval_node(node: ast.AST) -> float:
 
 def safe_calculate(expression: str) -> float:
     """Safely evaluate a financial arithmetic expression using Python AST (no eval)."""
-    cleaned = re.sub(r"(?<=\d),(?=(?:\d{2},)*\d{3}(?!\d))", "", expression.strip())
-    tree = ast.parse(cleaned, mode="eval")
-    return round(_eval_node(tree), 4)
+    raw = expression.strip()
+    try:
+        tree = ast.parse(raw, mode="eval")
+        return round(_eval_node(tree), 4)
+    except Exception as first_exc:
+        cleaned = re.sub(r"(?<=\d),(?=(?:\d{2},)*\d{3}(?!\d))", "", raw)
+        if cleaned == raw:
+            raise first_exc
+        try:
+            tree = ast.parse(cleaned, mode="eval")
+            return round(_eval_node(tree), 4)
+        except Exception:
+            raise first_exc
 
 
 def run_calculations(requests: List[Dict[str, str]]) -> List[Dict[str, Any]]:

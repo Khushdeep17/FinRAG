@@ -1,3 +1,4 @@
+import html
 import os
 import time
 import streamlit as st
@@ -163,6 +164,37 @@ def get_reranker(mode: str):
     return st.session_state[cache_key]
 
 
+def _format_calc_card_html(calc: dict) -> str:
+    label = html.escape(str(calc.get("label", "")))
+    expr = html.escape(str(calc.get("expression", "")))
+    val = html.escape(str(calc.get("value", "")))
+    return f'<div class="calc-card">🧮 <b>{label}:</b> <code>{expr}</code> = <b>{val}</b></div>'
+
+
+def _format_citation_pills_html(citations: list[str]) -> str:
+    pills = "".join(
+        f'<span class="pill">📄 {html.escape(str(c).strip("[]"))}</span>'
+        for c in citations
+    )
+    return f'<div class="pill-row">{pills}</div>'
+
+
+def _format_source_header_html(idx: int, meta: dict, page_span: str, score_txt: str) -> str:
+    company = html.escape(str(meta.get("company", "")))
+    source_file = html.escape(str(meta.get("source_file", "")))
+    safe_span = html.escape(str(page_span))
+    fy = html.escape(str(meta.get("fiscal_year", "")))
+    quarter = html.escape(str(meta.get("quarter") or ""))
+    doc_type = html.escape(str(meta.get("doc_type", "")))
+    safe_score = html.escape(str(score_txt))
+    return (
+        f'<div class="source-header">'
+        f"<span><b>[{idx}] {company}</b> · {source_file} ({safe_span})</span>"
+        f"<span>{fy} {quarter} · {doc_type} · <b>{safe_score}</b></span>"
+        f"</div>"
+    )
+
+
 def main() -> None:
     st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
@@ -208,7 +240,7 @@ def main() -> None:
             <p>Hybrid Dense + BM25 Search · Table-Aware Parent Expansion · CRAG Self-Correction · Deterministic Python Math</p>
             <div class="pill-row">
                 <span class="pill pill-green">{chunk_count} Child Chunks · {parent_count} Parents</span>
-                <span class="pill">Embed: {model_short}</span>
+                <span class="pill">Embed: {html.escape(str(model_short))}</span>
                 <span class="pill">LLMs: GPT OSS 20B + 120B</span>
                 <span class="pill">Filings: HDFCBANK · ICICIBANK · RELIANCE</span>
             </div>
@@ -291,17 +323,12 @@ def main() -> None:
         if resp.calculations:
             for calc in resp.calculations:
                 if "value" in calc:
-                    st.markdown(
-                        f'<div class="calc-card">🧮 <b>{calc["label"]}:</b> '
-                        f'<code>{calc["expression"]}</code> = <b>{calc["value"]}</b></div>',
-                        unsafe_allow_html=True,
-                    )
+                    st.markdown(_format_calc_card_html(calc), unsafe_allow_html=True)
                 else:
                     st.error(f"{calc['label']}: `{calc['expression']}` → {calc.get('error')}")
 
         if resp.citations:
-            pills = "".join(f'<span class="pill">📄 {c.strip("[]")}</span>' for c in resp.citations)
-            st.markdown(f'<div class="pill-row">{pills}</div>', unsafe_allow_html=True)
+            st.markdown(_format_citation_pills_html(resp.citations), unsafe_allow_html=True)
 
     with tab_src:
         if not resp.verified_chunks:
@@ -315,12 +342,7 @@ def main() -> None:
             )
             page_span = format_page_span(meta.get("page_num", "?"), meta.get("page_end"))
             st.markdown(
-                f"""
-                <div class="source-header">
-                    <span><b>[{idx}] {meta.get('company', '')}</b> · {meta.get('source_file', '')} ({page_span})</span>
-                    <span>{meta.get('fiscal_year', '')} {meta.get('quarter') or ''} · {meta.get('doc_type', '')} · <b>{score_txt}</b></span>
-                </div>
-                """,
+                _format_source_header_html(idx, meta, page_span, score_txt),
                 unsafe_allow_html=True,
             )
             with st.expander("View retrieved table / parent context", expanded=(idx == 1)):
@@ -369,4 +391,5 @@ def main() -> None:
                     st.dataframe(llm_calls, use_container_width=True, hide_index=True)
 
 
-main()
+if __name__ == "__main__":
+    main()

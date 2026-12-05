@@ -29,6 +29,7 @@ class FinRAGRetriever:
         use_dense: bool = True,
         use_reranker: bool = True,
         verify_manifest: bool = True,
+        reranker_prefer_cohere: bool = True,
         reranker_allow_fallback: bool = True,
     ):
         qdrant_path = qdrant_path or os.getenv("QDRANT_PATH", "./qdrant_indexes/bge_base_en_v1_5")
@@ -73,7 +74,11 @@ class FinRAGRetriever:
                 self.store.client.close()
                 raise
         self.reranker = (
-            SmartReranker(local_model=reranker_model, allow_fallback=reranker_allow_fallback)
+            SmartReranker(
+                local_model=reranker_model,
+                prefer_cohere=reranker_prefer_cohere,
+                allow_fallback=reranker_allow_fallback,
+            )
             if use_reranker
             else None
         )

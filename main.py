@@ -120,15 +120,34 @@ def cmd_query(args: argparse.Namespace) -> None:
 
 def cmd_eval(args: argparse.Namespace) -> None:
     dataset_path = Path(args.dataset)
-    ablation = run_retrieval_ablation(dataset_path)
+    out_dir = Path(args.output_dir)
+    prefix = args.output_prefix
+    ablation_out = out_dir / f"{prefix}retrieval_ablation_results.json"
+    ablation = run_retrieval_ablation(
+        dataset_path,
+        prefer_cohere=False,
+        allow_reranker_fallback=False,
+        limit_per_tier=args.limit_per_tier,
+        output_path=ablation_out,
+    )
     print("\n=== Retrieval Ablation ===")
     print(json.dumps(ablation, indent=2))
 
     if args.include_crag:
-        retriever = FinRAGRetriever(use_reranker=True, reranker_allow_fallback=False)
+        crag_out = out_dir / f"{prefix}crag_results.json"
+        retriever = FinRAGRetriever(
+            use_reranker=True,
+            reranker_prefer_cohere=False,
+            reranker_allow_fallback=False,
+        )
         try:
             pipeline = FinCRAGPipeline(retriever=retriever)
-            crag_eval = evaluate_crag_guardrails(pipeline, dataset_path)
+            crag_eval = evaluate_crag_guardrails(
+                pipeline,
+                dataset_path,
+                limit_per_tier=args.limit_per_tier,
+                output_path=crag_out,
+            )
             print("\n=== CRAG Guardrail Metrics ===")
             summary = {k: v for k, v in crag_eval.items() if k != "records"}
             print(json.dumps(summary, indent=2))
@@ -181,6 +200,9 @@ def main() -> None:
     p_ev = sub.add_parser("eval", help="Run retrieval ablation & CRAG evaluation")
     p_ev.add_argument("--dataset", default="evals/golden_dataset.json")
     p_ev.add_argument("--include-crag", action="store_true")
+    p_ev.add_argument("--limit-per-tier", type=int, default=None)
+    p_ev.add_argument("--output-dir", default="evals")
+    p_ev.add_argument("--output-prefix", default="")
     p_ev.set_defaults(func=cmd_eval)
 
     args = parser.parse_args()

@@ -293,7 +293,7 @@ def test_eval_bypasses_cache_and_uses_isolated_retrievers(tmp_path, monkeypatch)
     assert len(created) == 4
     assert all(c["reranker_allow_fallback"] is False for c in created)
     assert [c["use_reranker"] for c in created] == [False, False, False, True]
-    assert set(res.keys()) == {"dense", "sparse", "hybrid_rrf", "hybrid_rerank"}
+    assert set(res.keys()) == {"dense", "sparse", "hybrid_rrf", "hybrid_rerank", "provenance"}
 
 
 def test_golden_dataset_has_no_na_or_disclaimer_questions():

@@ -27,6 +27,7 @@ def normalize_citations(text: str) -> str:
 _MATH_PLAN_SYSTEM_PROMPT = """You are a financial data extraction assistant.
 Given the user question and verified context chunks, extract the exact numeric inputs needed and express any required calculations as math expressions.
 Allowed functions: abs, round, min, max, pct_change(old_val, new_val), margin(part, total).
+Formatting rules: use no thousands separators in numbers, and separate function arguments with ', '.
 If the context does NOT contain the needed numbers, return an empty list.
 Return valid JSON:
 {

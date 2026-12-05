@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 from crag.pipeline import FinCRAGPipeline
+from evals.ir_metrics import build_eval_provenance, select_dataset_subset
 
 _CITATION_RE = re.compile(
     r"[\[【\(][^\]\[【】\(\)\|]+\|\s*Pg\.?\s*\d+(?:\s*[-–]\s*\d+)?[\]】\)]",
@@ -15,6 +16,8 @@ _CITATION_RE = re.compile(
 def evaluate_crag_guardrails(
     pipeline: FinCRAGPipeline,
     dataset_path: Path,
+    limit_per_tier: int | None = None,
+    output_path: Path | None = None,
 ) -> Dict[str, Any]:
     """
     Run FinCRAGPipeline over a golden dataset and measure:
@@ -24,7 +27,9 @@ def evaluate_crag_guardrails(
     Also saves predictions for RAGAS evaluation.
     """
     with open(dataset_path, "r", encoding="utf-8") as f:
-        dataset = json.load(f)
+        dataset = select_dataset_subset(json.load(f), limit_per_tier)
+
+    t0 = time.time()
 
     records: List[Dict[str, Any]] = []
     answerable_total = 0
@@ -79,6 +84,17 @@ def evaluate_crag_guardrails(
             }
         )
 
+    retriever = getattr(pipeline, "retriever", None)
+    reranker = getattr(retriever, "reranker", None) if retriever is not None else None
+    reranker_backend = getattr(reranker, "backend_label", "off") if reranker is not None else "off"
+    provenance = build_eval_provenance(
+        artifacts_dir=getattr(retriever, "artifacts_dir", "./data/processed") if retriever is not None else "./data/processed",
+        embedding_model=getattr(retriever, "embedding_model", None) if retriever is not None else None,
+        reranker_backend=reranker_backend,
+        llm_model=getattr(getattr(pipeline, "llm", None), "model", None),
+        fast_llm_model=getattr(getattr(pipeline, "fast_llm", None), "model", None),
+    )
+
     metrics = {
         "total_queries": len(dataset),
         "citation_coverage": round(cited_count / max(1, answerable_total), 4),
@@ -89,8 +105,13 @@ def evaluate_crag_guardrails(
         "grader_failures": grader_failures,
         "router_failures": router_failures,
         "rewriter_failures": rewriter_failures,
+        "elapsed_sec": round(time.time() - t0, 2),
+        "provenance": provenance,
         "records": records,
     }
+    if output_path is not None:
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_text(json.dumps(metrics, indent=2, ensure_ascii=False), encoding="utf-8")
     return metrics
 
 

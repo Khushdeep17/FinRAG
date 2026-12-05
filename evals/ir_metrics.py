@@ -1,8 +1,69 @@
 import json
 import math
+import os
+import subprocess
+from collections import defaultdict
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Dict, Iterable, List, Sequence, Set, Tuple, Union
+from typing import Any, Dict, Iterable, List, Sequence, Set, Tuple, Union
+
+
+def select_dataset_subset(dataset: List[dict], limit_per_tier: int | None) -> List[dict]:
+    """Select up to limit_per_tier records per tier while preserving order."""
+    if limit_per_tier is None:
+        return dataset
+    counts: Dict[str, int] = defaultdict(int)
+    selected: List[dict] = []
+    for item in dataset:
+        tier = str(item.get("tier", "direct"))
+        if counts[tier] < limit_per_tier:
+            selected.append(item)
+            counts[tier] += 1
+    return selected
+
+
+def build_eval_provenance(
+    artifacts_dir: str | Path = "./data/processed",
+    embedding_model: str | None = None,
+    reranker_backend: str | None = None,
+    llm_model: str | None = None,
+    fast_llm_model: str | None = None,
+) -> Dict[str, Any]:
+    """Capture git commit, index manifest hash, active models, reranker backend, and UTC timestamp."""
+    try:
+        git_commit = (
+            subprocess.check_output(["git", "rev-parse", "HEAD"], stderr=subprocess.DEVNULL)
+            .decode("utf-8")
+            .strip()
+        )
+        dirty = bool(
+            subprocess.check_output(["git", "status", "--porcelain"], stderr=subprocess.DEVNULL)
+            .decode("utf-8")
+            .strip()
+        )
+    except Exception:
+        git_commit = "unknown"
+        dirty = False
+
+    manifest_path = Path(artifacts_dir) / "index_manifest.json"
+    chunk_ids_hash = ""
+    if manifest_path.exists():
+        try:
+            chunk_ids_hash = json.loads(manifest_path.read_text(encoding="utf-8")).get("chunk_ids_hash", "")
+        except Exception:
+            chunk_ids_hash = ""
+
+    return {
+        "git_commit": git_commit,
+        "git_dirty": dirty,
+        "chunk_ids_hash": chunk_ids_hash,
+        "embedding_model": embedding_model or os.getenv("EMBEDDING_MODEL", "BAAI/bge-base-en-v1.5"),
+        "llm_model": llm_model,
+        "fast_llm_model": fast_llm_model,
+        "reranker_backend": reranker_backend,
+        "date": datetime.now(timezone.utc).isoformat(),
+    }
 
 
 @dataclass(frozen=True)
@@ -133,7 +194,10 @@ def run_retrieval_ablation(
     top_k_candidates: int = 25,
     include_reranker: bool = True,
     reranker_model: str | None = None,
+    prefer_cohere: bool = False,
     allow_reranker_fallback: bool = False,
+    limit_per_tier: int | None = None,
+    output_path: Path | None = None,
 ) -> Dict[str, dict]:
     """
     Benchmark Dense vs Sparse vs Hybrid vs Hybrid + Cross-Encoder Reranker
@@ -143,7 +207,7 @@ def run_retrieval_ablation(
     from retrieval.pipeline import FinRAGRetriever
 
     with open(dataset_path, "r", encoding="utf-8") as f:
-        dataset = json.load(f)
+        dataset = select_dataset_subset(json.load(f), limit_per_tier)
 
     configs = [
         ("dense", "dense", False),
@@ -153,7 +217,10 @@ def run_retrieval_ablation(
     if include_reranker:
         configs.append(("hybrid_rerank", "hybrid", True))
 
-    ablation_results: Dict[str, dict] = {}
+    ablation_results: Dict[str, Any] = {}
+    used_embedding_model: str | None = None
+    used_reranker_backend: str = "off"
+
     for label, mode, use_rerank in configs:
         t0 = time.time()
         retriever = FinRAGRetriever(
@@ -161,8 +228,12 @@ def run_retrieval_ablation(
             artifacts_dir=artifacts_dir,
             reranker_model=reranker_model,
             use_reranker=use_rerank,
+            reranker_prefer_cohere=prefer_cohere,
             reranker_allow_fallback=allow_reranker_fallback,
         )
+        used_embedding_model = getattr(retriever, "embedding_model", used_embedding_model)
+        if use_rerank and getattr(retriever, "reranker", None) is not None:
+            used_reranker_backend = getattr(retriever.reranker, "backend_label", used_reranker_backend)
         records: List[Tuple[List[SourceRef], Set[SourceRef], str]] = []
         try:
             for item in dataset:
@@ -188,5 +259,14 @@ def run_retrieval_ablation(
         summary["elapsed_sec"] = round(time.time() - t0, 2)
         ablation_results[label] = summary
         print(f"[{label}] done in {summary['elapsed_sec']}s -> Recall@5={summary.get('overall', {}).get('recall@5')}", flush=True)
+
+    ablation_results["provenance"] = build_eval_provenance(
+        artifacts_dir=artifacts_dir,
+        embedding_model=used_embedding_model,
+        reranker_backend=used_reranker_backend,
+    )
+    if output_path is not None:
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_text(json.dumps(ablation_results, indent=2, ensure_ascii=False), encoding="utf-8")
 
     return ablation_results
