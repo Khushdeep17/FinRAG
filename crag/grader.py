@@ -1,6 +1,7 @@
 from typing import List, Tuple
 
 from crag.llm import LLMClient
+from ingestion.metadata import format_page_span
 
 _GRADER_SYSTEM_PROMPT = """You are a strict retrieval relevance grader (Corrective RAG).
 Given a search query and numbered chunks, return ONLY the indices of chunks that contain facts, figures, tables, or commentary directly useful to answer the query.
@@ -30,7 +31,8 @@ def grade_chunks(
         meta = chunk.get("metadata", chunk)
         source_info = (
             f"{meta.get('company', '')} | {meta.get('fiscal_year', '')} "
-            f"{meta.get('quarter') or ''} | {meta.get('source_file', '')} Pg {meta.get('page_num', '')}"
+            f"{meta.get('quarter') or ''} | {meta.get('source_file', '')} "
+            f"{format_page_span(meta.get('page_num', ''), meta.get('page_end'))}"
         )
         blocks.append(f"[{idx}] ({source_info})\n{chunk.get('text', '')[:700]}")
 

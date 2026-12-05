@@ -6,7 +6,10 @@ from typing import Any, Dict, List
 
 from crag.pipeline import FinCRAGPipeline
 
-_CITATION_RE = re.compile(r"[\[【][^\]\[【】]+\|\s*Pg\s*\d+[\]】]", re.IGNORECASE)
+_CITATION_RE = re.compile(
+    r"[\[【\(][^\]\[【】\(\)\|]+\|\s*Pg\.?\s*\d+(?:\s*[-–]\s*\d+)?[\]】\)]",
+    re.IGNORECASE,
+)
 
 
 def evaluate_crag_guardrails(

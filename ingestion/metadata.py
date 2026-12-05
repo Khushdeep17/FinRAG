@@ -1,4 +1,4 @@
-from typing import Literal, Optional
+from typing import Any, Literal, Optional
 from pydantic import BaseModel, Field
 
 
@@ -17,9 +17,23 @@ class DocumentMetadata(BaseModel):
         ..., description="Type of financial filing"
     )
     source_file: str = Field(..., description="Original PDF filename")
-    page_num: int = Field(..., ge=1, description="1-indexed page number")
+    page_num: int = Field(..., ge=1, description="1-indexed start page number")
+    page_end: Optional[int] = Field(None, ge=1, description="1-indexed end page number for multi-page chunks")
     section: Optional[str] = Field(None, description="Section heading if detected")
     is_table: bool = Field(False, description="Whether this chunk contains a Markdown table")
+
+
+def format_page_span(page_num: Any, page_end: Optional[int] = None) -> str:
+    """Format a single page or inclusive page span as 'Pg X' or 'Pg X-Y'."""
+    if page_end is not None and page_num not in (None, "?"):
+        try:
+            start_i = int(page_num)
+            end_i = int(page_end)
+            if end_i > start_i:
+                return f"Pg {start_i}-{end_i}"
+        except (TypeError, ValueError):
+            pass
+    return f"Pg {page_num}"
 
 
 class ParentChunk(BaseModel):

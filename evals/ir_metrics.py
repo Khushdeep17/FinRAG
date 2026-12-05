@@ -1,8 +1,43 @@
 import json
 import math
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, Iterable, List, Set, Tuple
+from typing import Dict, Iterable, List, Sequence, Set, Tuple, Union
 
+
+@dataclass(frozen=True)
+class SourceSpan:
+    source_file: str
+    page_start: int
+    page_end: int
+
+
+SourceRef = Union[str, SourceSpan]
+
+
+def _to_span(item: Union[dict, SourceSpan, str]) -> SourceRef:
+    """Normalize a retrieved chunk or ground-truth source to a SourceSpan or legacy key."""
+    if isinstance(item, (str, SourceSpan)):
+        return item
+    meta = item.get("metadata", item)
+    source_file = str(meta.get("source_file", ""))
+    raw_start = meta.get("page_num")
+    raw_end = meta.get("page_end")
+    try:
+        start = int(raw_start)
+        end = int(raw_end) if raw_end is not None else start
+        return SourceSpan(source_file=source_file, page_start=start, page_end=max(start, end))
+    except (TypeError, ValueError):
+        return f"{source_file}::{raw_start or ''}"
+
+
+def _is_hit(retrieved_item: SourceRef, gold_item: SourceRef) -> bool:
+    if isinstance(retrieved_item, SourceSpan) and isinstance(gold_item, SourceSpan):
+        return (
+            retrieved_item.source_file == gold_item.source_file
+            and retrieved_item.page_start <= gold_item.page_start <= retrieved_item.page_end
+        )
+    return retrieved_item == gold_item
 
 
 def _source_key(item: dict) -> str:
@@ -11,55 +46,66 @@ def _source_key(item: dict) -> str:
     return f"{meta.get('source_file', '')}::{meta.get('page_num', '')}"
 
 
-def recall_at_k(retrieved: List[str], relevant: Set[str], k: int) -> float:
-    if not relevant:
+def recall_at_k(retrieved: Sequence[SourceRef], relevant: Iterable[SourceRef], k: int) -> float:
+    rel_list = list(relevant)
+    if not rel_list:
         return 0.0
-    hits = len(set(retrieved[:k]) & relevant)
-    return hits / len(relevant)
+    top_k = retrieved[:k]
+    hits = sum(1 for g in rel_list if any(_is_hit(r, g) for r in top_k))
+    return hits / len(rel_list)
 
 
-def precision_at_k(retrieved: List[str], relevant: Set[str], k: int) -> float:
-    if k <= 0:
+def precision_at_k(retrieved: Sequence[SourceRef], relevant: Iterable[SourceRef], k: int) -> float:
+    rel_list = list(relevant)
+    if k <= 0 or not rel_list:
         return 0.0
-    hits = len(set(retrieved[:k]) & relevant)
+    top_k = retrieved[:k]
+    hits = sum(1 for r in top_k if any(_is_hit(r, g) for g in rel_list))
     return hits / k
 
 
-def mrr(retrieved: List[str], relevant: Set[str]) -> float:
+def mrr(retrieved: Sequence[SourceRef], relevant: Iterable[SourceRef]) -> float:
+    rel_list = list(relevant)
     for rank, doc_id in enumerate(retrieved, start=1):
-        if doc_id in relevant:
+        if any(_is_hit(doc_id, g) for g in rel_list):
             return 1.0 / rank
     return 0.0
 
 
-def ndcg_at_k(retrieved: List[str], relevant: Set[str], k: int) -> float:
-    if not relevant:
+def ndcg_at_k(retrieved: Sequence[SourceRef], relevant: Iterable[SourceRef], k: int) -> float:
+    rel_list = list(relevant)
+    if not rel_list:
         return 0.0
     dcg = 0.0
-    seen: Set[str] = set()
+    covered_indices: Set[int] = set()
     for rank, doc_id in enumerate(retrieved[:k], start=1):
-        if doc_id in relevant and doc_id not in seen:
+        newly_covered = [
+            idx for idx, g in enumerate(rel_list)
+            if idx not in covered_indices and _is_hit(doc_id, g)
+        ]
+        if newly_covered:
             dcg += 1.0 / math.log2(rank + 1)
-            seen.add(doc_id)
+            covered_indices.update(newly_covered)
 
-    ideal_hits = min(len(relevant), k)
+    ideal_hits = min(len(rel_list), k)
     idcg = sum(1.0 / math.log2(rank + 1) for rank in range(1, ideal_hits + 1))
     return dcg / idcg if idcg > 0 else 0.0
 
 
 def compute_ir_summary(
-    records: List[Tuple[List[str], Set[str], str]],
+    records: List[Tuple[Sequence[SourceRef], Iterable[SourceRef], str]],
     ks: Iterable[int] = (5, 10),
 ) -> Dict[str, dict]:
     """
     Compute overall and tier-wise IR metrics.
-    Each record is (retrieved_source_keys, relevant_source_keys, tier).
+    Each record is (retrieved_sources, relevant_sources, tier).
     """
-    answerable = [r for r in records if r[1]]
+    normalized = [(list(ret), list(rel), tier) for ret, rel, tier in records]
+    answerable = [r for r in normalized if r[1]]
     if not answerable:
         return {}
 
-    def _agg(subset: List[Tuple[List[str], Set[str], str]]) -> dict:
+    def _agg(subset: List[Tuple[List[SourceRef], List[SourceRef], str]]) -> dict:
         n = len(subset)
         out = {
             "count": n,
@@ -118,10 +164,10 @@ def run_retrieval_ablation(
     for label, mode, use_rerank in configs:
         t0 = time.time()
         retriever.reranker = reranker_backup if use_rerank else None
-        records: List[Tuple[List[str], Set[str], str]] = []
+        records: List[Tuple[List[SourceRef], Set[SourceRef], str]] = []
 
         for item in dataset:
-            rel_keys = {_source_key(s) for s in item.get("relevant_sources", [])}
+            rel_keys = {_to_span(s) for s in item.get("relevant_sources", [])}
             if not rel_keys:
                 continue
 
@@ -134,7 +180,7 @@ def run_retrieval_ablation(
                 quarter=item.get("quarter"),
                 mode=mode,
             )
-            ret_keys = [_source_key(h) for h in hits]
+            ret_keys = [_to_span(h) for h in hits]
             records.append((ret_keys, rel_keys, item.get("tier", "direct")))
 
         summary = compute_ir_summary(records)

@@ -3,6 +3,8 @@ import time
 import streamlit as st
 from dotenv import load_dotenv
 
+from ingestion.metadata import format_page_span
+
 load_dotenv()
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 
@@ -311,10 +313,11 @@ def main() -> None:
                 if "rerank_score" in chunk
                 else f"RRF: {chunk.get('rrf_score', 0.0):.4f}"
             )
+            page_span = format_page_span(meta.get("page_num", "?"), meta.get("page_end"))
             st.markdown(
                 f"""
                 <div class="source-header">
-                    <span><b>[{idx}] {meta.get('company', '')}</b> · {meta.get('source_file', '')} (Pg {meta.get('page_num', '?')})</span>
+                    <span><b>[{idx}] {meta.get('company', '')}</b> · {meta.get('source_file', '')} ({page_span})</span>
                     <span>{meta.get('fiscal_year', '')} {meta.get('quarter') or ''} · {meta.get('doc_type', '')} · <b>{score_txt}</b></span>
                 </div>
                 """,
