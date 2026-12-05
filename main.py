@@ -24,8 +24,11 @@ def cmd_ingest(args: argparse.Namespace) -> None:
     save_parsed_pages(pages, out_json)
     parents, children = build_parent_child_chunks(pages)
 
-    retriever = FinRAGRetriever(use_reranker=False)
-    retriever.index(parents, children, recreate=args.recreate)
+    retriever = FinRAGRetriever(use_reranker=False, verify_manifest=not args.recreate)
+    try:
+        retriever.index(parents, children, recreate=args.recreate)
+    finally:
+        retriever.store.client.close()
     print(f"Ingested {len(pages)} pages -> {len(parents)} parents, {len(children)} children.")
 
 
@@ -50,9 +53,34 @@ def cmd_ingest_manifest(args: argparse.Namespace) -> None:
 
     save_parsed_pages(all_pages, Path("data/processed/parsed_pages.json"))
     parents, children = build_parent_child_chunks(all_pages)
-    retriever = FinRAGRetriever(use_reranker=False)
-    retriever.index(parents, children, recreate=args.recreate)
+    retriever = FinRAGRetriever(use_reranker=False, verify_manifest=not args.recreate)
+    try:
+        retriever.index(parents, children, recreate=args.recreate)
+    finally:
+        retriever.store.client.close()
     print(f"Manifest ingested: {len(all_pages)} pages -> {len(parents)} parents, {len(children)} children.")
+
+
+def cmd_index_from_json(args: argparse.Namespace) -> None:
+    parsed_path = Path(args.parsed_path)
+    pages = json.loads(parsed_path.read_text(encoding="utf-8"))
+    parents, children = build_parent_child_chunks(pages)
+    retriever = FinRAGRetriever(
+        qdrant_path=args.qdrant_path,
+        artifacts_dir=args.artifacts_dir,
+        embedding_model=args.embedding_model,
+        use_reranker=False,
+        verify_manifest=False,
+    )
+    try:
+        retriever.index(parents, children, recreate=True)
+        fingerprint = (retriever.index_manifest or {}).get("chunk_ids_hash", "")[:12]
+    finally:
+        retriever.store.client.close()
+    print(
+        f"Indexed {len(pages)} pages from {parsed_path} -> "
+        f"{len(parents)} parents, {len(children)} children (hash={fingerprint})."
+    )
 
 
 def cmd_enrich_charts(args: argparse.Namespace) -> None:
@@ -126,6 +154,13 @@ def main() -> None:
     p_man.add_argument("--manifest", default="ingestion/manifest.json")
     p_man.add_argument("--recreate", action="store_true")
     p_man.set_defaults(func=cmd_ingest_manifest)
+
+    p_idx = sub.add_parser("index-from-json", help="Chunk and re-index from parsed_pages.json with recreate=True")
+    p_idx.add_argument("--parsed-path", default="data/processed/parsed_pages.json")
+    p_idx.add_argument("--qdrant-path", default=None)
+    p_idx.add_argument("--embedding-model", default=None)
+    p_idx.add_argument("--artifacts-dir", default="./data/processed")
+    p_idx.set_defaults(func=cmd_index_from_json)
 
     p_ch = sub.add_parser("enrich-charts", help="Extract numbers from chart/image slides via Vision LLM")
     p_ch.add_argument("--parsed-path", default="data/processed/parsed_pages.json")

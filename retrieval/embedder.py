@@ -110,14 +110,13 @@ class BM25SparseVectorizer:
         tf_counts = Counter(tokens)
         indices: List[int] = []
         values: List[float] = []
-        for token, tf in tf_counts.items():
+        for token in tf_counts:
             idx = self.vocab.get(token)
             if idx is None:
                 continue
-            idf = self.idf.get(idx, 0.0)
-            if idf > 0:
+            if self.idf.get(idx, 0.0) > 0:
                 indices.append(idx)
-                values.append(float(idf * tf))
+                values.append(1.0)
         return indices, values
 
     def save(self, path: Path) -> None:

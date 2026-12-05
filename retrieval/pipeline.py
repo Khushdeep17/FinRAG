@@ -1,7 +1,9 @@
+import hashlib
+import json
 import os
 import threading
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 from dotenv import load_dotenv
 
@@ -26,6 +28,7 @@ class FinRAGRetriever:
         reranker_model: str | None = None,
         use_dense: bool = True,
         use_reranker: bool = True,
+        verify_manifest: bool = True,
     ):
         qdrant_path = qdrant_path or os.getenv("QDRANT_PATH", "./qdrant_indexes/bge_base_en_v1_5")
         collection_name = collection_name or os.getenv("QDRANT_COLLECTION", "finrag_filings")
@@ -34,6 +37,7 @@ class FinRAGRetriever:
         self.artifacts_dir = Path(artifacts_dir)
         self.sparse_path = self.artifacts_dir / "bm25_sparse.json"
         self.parent_store_path = self.artifacts_dir / "parent_store.json"
+        self.manifest_path = self.artifacts_dir / "index_manifest.json"
 
         self.embedder = BGEEmbedder(model_name=embedding_model) if use_dense else None
         dense_dim = (
@@ -60,13 +64,46 @@ class FinRAGRetriever:
             if self.parent_store_path.exists()
             else {}
         )
+        self.index_manifest: Optional[Dict[str, Any]] = self._load_manifest()
+        if verify_manifest and self.index_manifest is not None:
+            try:
+                self._verify_manifest(self.index_manifest)
+            except Exception:
+                self.store.client.close()
+                raise
         self.reranker = SmartReranker(local_model=reranker_model) if use_reranker else None
         self._search_lock = threading.Lock()
+
+    def _load_manifest(self) -> Optional[Dict[str, Any]]:
+        if not self.manifest_path.exists():
+            return None
+        return json.loads(self.manifest_path.read_text(encoding="utf-8"))
+
+    def _verify_manifest(self, manifest: Dict[str, Any]) -> None:
+        expected_chunks = int(manifest.get("chunk_count", 0))
+        if not self.store.client.collection_exists(self.store.collection_name):
+            if expected_chunks > 0:
+                raise RuntimeError(
+                    f"Qdrant collection '{self.store.collection_name}' at '{self.qdrant_path}' does not exist, "
+                    f"but {self.manifest_path} expects {expected_chunks} chunks. Re-index with recreate=True."
+                )
+            return
+        actual_chunks = self.store.client.count(self.store.collection_name).count
+        if actual_chunks != expected_chunks:
+            raise RuntimeError(
+                f"Index count mismatch at '{self.qdrant_path}': Qdrant has {actual_chunks} points, "
+                f"but {self.manifest_path} expects {expected_chunks}. Rebuild all indexes with recreate=True."
+            )
 
     def index(self, parents: List[ParentChunk], children: List[ChildChunk], recreate: bool = False) -> None:
         """Fit BM25 sparse vectorizer, embed children with dense model, and upsert into Qdrant."""
         if self.embedder is None:
             raise ValueError("Cannot index without dense embedder (set use_dense=True).")
+        if not recreate and self.sparse.vocab:
+            raise ValueError(
+                "Incremental indexing (recreate=False) is not allowed when a BM25 vocabulary already exists; "
+                "re-index the full corpus with recreate=True."
+            )
         texts = [c.text for c in children]
         if recreate or not self.sparse.vocab:
             self.sparse.fit(texts)
@@ -86,6 +123,18 @@ class FinRAGRetriever:
 
         merged_parents = [ParentChunk(**v) for v in self.parent_store.values()]
         save_parent_store(merged_parents, self.parent_store_path)
+
+        chunk_ids_hash = hashlib.sha256(
+            "\n".join(sorted(c.chunk_id for c in children)).encode("utf-8")
+        ).hexdigest()
+        manifest = {
+            "chunk_count": len(children),
+            "parent_count": len(merged_parents),
+            "chunk_ids_hash": chunk_ids_hash,
+        }
+        self.manifest_path.parent.mkdir(parents=True, exist_ok=True)
+        self.manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+        self.index_manifest = manifest
 
     def retrieve(
         self,
