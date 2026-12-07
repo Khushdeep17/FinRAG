@@ -11,7 +11,7 @@ from evals.ir_metrics import (
     precision_at_k,
     recall_at_k,
 )
-from evals.ragas_eval import _CITATION_RE
+from evals.generation_eval import _CITATION_RE
 from ingestion.chunker import (
     _PAGE_MARKER_RE,
     _clean_markdown,

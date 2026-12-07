@@ -12,7 +12,7 @@ from app import (
     _format_source_header_html,
 )
 from crag.generator import _MATH_PLAN_SYSTEM_PROMPT
-from evals.ragas_eval import evaluate_crag_guardrails
+from evals.generation_eval import evaluate_crag_guardrails
 from tools.calculator import safe_calculate
 
 
@@ -164,3 +164,88 @@ def test_golden_dataset_q28_and_q31_notes():
     assert by_id["q_31"]["ground_truth"] == "38"
     assert "VLM" in by_id["q_31"].get("note", "")
     assert "VLM" in by_id["q_28"].get("note", "")
+
+
+def test_api_server_health_empty_and_query_flow(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    import api.server as srv
+
+    state_flags = {"exists": False}
+
+    class _FakeClient:
+        def collection_exists(self, name):
+            return state_flags["exists"]
+
+        def count(self, name):
+            return SimpleNamespace(count=634)
+
+        def close(self):
+            pass
+
+    class _FakeRet:
+        reranker = None
+        parent_store = {"p1": {}}
+        store = SimpleNamespace(collection_name="finrag_filings", client=_FakeClient())
+
+    class _FakePipe:
+        def __init__(self, retriever):
+            self.retriever = retriever
+            self.top_k_candidates = 15
+            self.top_n_per_subquery = 3
+            self.max_rewrites = 1
+            self.cache = SimpleNamespace(clear=lambda: 2)
+
+        def run(self, q, use_cache=True):
+            return SimpleNamespace(
+                query=q,
+                answer="HDFC Bank CET-1 was 17.4% [HDFC.pdf | Pg 3].",
+                citations=["[HDFC.pdf | Pg 3]"],
+                sub_queries=[],
+                calculations=[],
+                retries_used=0,
+                refused=False,
+                cache_hit=False,
+                verified_chunks=[],
+                telemetry={"total_ms": 120.0},
+            )
+
+    monkeypatch.setattr(srv, "FinRAGRetriever", lambda use_reranker=False: _FakeRet())
+    monkeypatch.setattr(srv, "FinCRAGPipeline", _FakePipe)
+
+    with TestClient(srv.app) as client:
+        r_empty = client.get("/health")
+        assert r_empty.status_code == 200
+        assert r_empty.json()["status"] == "empty"
+
+        state_flags["exists"] = True
+        r_ok = client.get("/health")
+        assert r_ok.status_code == 200
+        assert r_ok.json()["indexed_chunks"] == 634
+
+        r_q = client.post("/query", json={"question": "What was CET-1?", "use_reranker": False})
+        assert r_q.status_code == 200
+        assert "17.4%" in r_q.json()["answer"]
+
+        r_clr = client.post("/cache/clear")
+        assert r_clr.status_code == 200
+        assert r_clr.json() == {"cleared": 2}
+
+
+def test_streamlit_app_renders_cleanly_without_collection(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    class _EmptyRet:
+        qdrant_path = "./qdrant_indexes/bge_base_en_v1_5"
+        reranker = None
+        parent_store = {}
+        store = SimpleNamespace(
+            collection_name="finrag_filings",
+            client=SimpleNamespace(collection_exists=lambda name: False),
+        )
+
+    monkeypatch.setattr(retrieval_pipeline, "FinRAGRetriever", lambda **kwargs: _EmptyRet())
+    at = AppTest.from_file("app.py", default_timeout=15)
+    at.run()
+    assert not at.exception
+    assert any("0 indexed chunks" in e.value for e in at.error)

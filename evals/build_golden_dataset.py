@@ -2,7 +2,7 @@ import json
 import random
 import time
 from pathlib import Path
-from typing import Dict, List
+from typing import List
 
 from crag.llm import LLMClient
 

@@ -24,7 +24,7 @@ def tokenize(text: str) -> List[str]:
 
 
 class BGEEmbedder:
-    """Dense embedder using BGE models (default: BAAI/bge-base-en-v1.5, 768-dim)."""
+    """Dense embedder using BAAI/bge-base-en-v1.5 (768-dim)."""
 
     def __init__(self, model_name: str | None = None, device: str | None = None):
         model_name = model_name or os.getenv("EMBEDDING_MODEL", "BAAI/bge-base-en-v1.5")

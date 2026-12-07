@@ -6,6 +6,7 @@ from ingestion.metadata import format_page_span
 
 _GRADER_SYSTEM_PROMPT = """You are a strict retrieval relevance grader (Corrective RAG).
 Given a search query and numbered chunks, return ONLY the indices of chunks that contain facts, figures, tables, or commentary directly useful to answer the query.
+If the query specifies a target company or fiscal year/period (e.g. Target: HDFCBANK FY30) and a chunk only reports a different company or non-overlapping historical period with no facts/guidance for the target period, exclude it.
 Return valid JSON:
 {"relevant_indices": [0, 2]}"""
 

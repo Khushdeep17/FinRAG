@@ -1,3 +1,4 @@
+import threading
 import time
 from contextlib import asynccontextmanager
 from typing import Any, Dict, List, Optional
@@ -13,6 +14,7 @@ _STATE: Dict[str, Any] = {
     "retriever": None,
     "reranker": None,
     "pipeline": None,
+    "lock": threading.Lock(),
 }
 
 
@@ -62,6 +64,13 @@ def health() -> Dict[str, Any]:
     retriever: Optional[FinRAGRetriever] = _STATE["retriever"]
     if retriever is None:
         return {"status": "initializing"}
+    if not retriever.store.client.collection_exists(retriever.store.collection_name):
+        return {
+            "status": "empty",
+            "collection": retriever.store.collection_name,
+            "indexed_chunks": 0,
+            "parent_chunks": len(retriever.parent_store),
+        }
     count = retriever.store.client.count(retriever.store.collection_name).count
     return {
         "status": "ok",
@@ -78,20 +87,21 @@ def run_query(req: QueryRequest) -> QueryResponse:
     if retriever is None or pipeline is None:
         raise HTTPException(status_code=503, detail="Pipeline is still initializing.")
 
-    if req.use_reranker:
-        if _STATE["reranker"] is None:
-            _STATE["reranker"] = SmartReranker()
-        retriever.reranker = _STATE["reranker"]
-    else:
-        retriever.reranker = None
+    with _STATE["lock"]:
+        if req.use_reranker:
+            if _STATE["reranker"] is None:
+                _STATE["reranker"] = SmartReranker()
+            retriever.reranker = _STATE["reranker"]
+        else:
+            retriever.reranker = None
 
-    pipeline.top_k_candidates = req.top_k_candidates
-    pipeline.top_n_per_subquery = req.top_n_per_subquery
-    pipeline.max_rewrites = req.max_rewrites
+        pipeline.top_k_candidates = req.top_k_candidates
+        pipeline.top_n_per_subquery = req.top_n_per_subquery
+        pipeline.max_rewrites = req.max_rewrites
 
-    t0 = time.time()
-    resp = pipeline.run(req.question, use_cache=req.use_cache)
-    latency = round(time.time() - t0, 2)
+        t0 = time.time()
+        resp = pipeline.run(req.question, use_cache=req.use_cache)
+        latency = round(time.time() - t0, 2)
 
     return QueryResponse(
         query=resp.query,

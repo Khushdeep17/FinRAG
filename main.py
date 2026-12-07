@@ -3,8 +3,14 @@ import json
 from pathlib import Path
 
 from crag.pipeline import FinCRAGPipeline
-from evals.ir_metrics import run_retrieval_ablation
-from evals.ragas_eval import evaluate_crag_guardrails
+from evals.auto_metrics import compute_auto_metrics
+from evals.ir_metrics import format_ir_table, run_retrieval_ablation
+from evals.manual_grades import format_manual_summary, run_interactive_manual_grading
+from evals.generation_eval import (
+    evaluate_crag_guardrails,
+    format_generation_tables,
+    run_llm_judge,
+)
 from ingestion.chart_extractor import enrich_pages_with_charts
 from ingestion.chunker import build_parent_child_chunks
 from ingestion.parser import parse_pdf_to_markdown_pages, save_parsed_pages
@@ -99,8 +105,11 @@ def cmd_enrich_charts(args: argparse.Namespace) -> None:
 
 def cmd_query(args: argparse.Namespace) -> None:
     retriever = FinRAGRetriever(use_reranker=True)
-    pipeline = FinCRAGPipeline(retriever=retriever)
-    resp = pipeline.run(args.question, use_cache=not args.no_cache)
+    try:
+        pipeline = FinCRAGPipeline(retriever=retriever)
+        resp = pipeline.run(args.question, use_cache=not args.no_cache)
+    finally:
+        retriever.store.client.close()
     print("\n=== Answer ===")
     print(resp.answer)
     if resp.calculations:
@@ -118,41 +127,109 @@ def cmd_query(args: argparse.Namespace) -> None:
         print(f"[Stages: {stages_str}]")
 
 
+def _load_capture_records(capture_path: Path) -> list[dict]:
+    if not capture_path.exists():
+        raise FileNotFoundError(
+            f"Captured outputs not found at '{capture_path}'. "
+            "Run `python main.py eval --stage capture` first."
+        )
+    data = json.loads(capture_path.read_text(encoding="utf-8"))
+    return data.get("records", [])
+
+
 def cmd_eval(args: argparse.Namespace) -> None:
     dataset_path = Path(args.dataset)
     out_dir = Path(args.output_dir)
     prefix = args.output_prefix
-    ablation_out = out_dir / f"{prefix}retrieval_ablation_results.json"
-    ablation = run_retrieval_ablation(
-        dataset_path,
-        prefer_cohere=False,
-        allow_reranker_fallback=False,
-        limit_per_tier=args.limit_per_tier,
-        output_path=ablation_out,
-    )
-    print("\n=== Retrieval Ablation ===")
-    print(json.dumps(ablation, indent=2))
+    resume = not args.fresh
 
-    if args.include_crag:
-        crag_out = out_dir / f"{prefix}crag_results.json"
+    ablation_out = out_dir / f"{prefix}retrieval_ablation_results.json"
+    crag_out = Path(args.capture_file) if args.capture_file else (out_dir / f"{prefix}crag_results.json")
+    auto_out = out_dir / f"{prefix}auto_metrics_results.json"
+    judge_out = out_dir / f"{prefix}llm_judge_results.json"
+    grades_out = out_dir / f"{prefix}manual_grades.json"
+    report_out = out_dir / f"{prefix}generation_eval_report.json"
+
+    stage = args.stage
+    if stage is None:
+        stages = ["retrieval", "capture"] if args.include_crag else ["retrieval"]
+    elif stage == "score":
+        stages = ["auto", "judge"]
+    elif stage == "all":
+        stages = ["retrieval", "capture", "auto", "judge"]
+    else:
+        stages = [stage]
+
+    use_rerank = args.reranker != "off"
+    prefer_cohere = args.reranker == "cohere"
+    cohere_delay = args.cohere_delay if prefer_cohere else None
+    modes = [m.strip() for m in args.modes.split(",") if m.strip()] if args.modes else None
+
+    if "retrieval" in stages:
+        ablation = run_retrieval_ablation(
+            dataset_path,
+            include_reranker=use_rerank,
+            prefer_cohere=prefer_cohere,
+            allow_reranker_fallback=args.allow_fallback,
+            cohere_min_interval_sec=cohere_delay,
+            modes=modes,
+            resume=resume,
+            limit_per_tier=args.limit_per_tier,
+            output_path=ablation_out,
+        )
+        print(format_ir_table(ablation))
+
+    capture_res = None
+    if "capture" in stages:
         retriever = FinRAGRetriever(
-            use_reranker=True,
-            reranker_prefer_cohere=False,
-            reranker_allow_fallback=False,
+            use_reranker=use_rerank,
+            reranker_prefer_cohere=prefer_cohere,
+            reranker_allow_fallback=args.allow_fallback,
+            cohere_min_interval_sec=cohere_delay,
         )
         try:
             pipeline = FinCRAGPipeline(retriever=retriever)
-            crag_eval = evaluate_crag_guardrails(
+            capture_res = evaluate_crag_guardrails(
                 pipeline,
                 dataset_path,
                 limit_per_tier=args.limit_per_tier,
                 output_path=crag_out,
+                resume=resume,
+                delay_sec=args.delay,
             )
-            print("\n=== CRAG Guardrail Metrics ===")
-            summary = {k: v for k, v in crag_eval.items() if k != "records"}
-            print(json.dumps(summary, indent=2))
         finally:
             retriever.store.client.close()
+
+    auto_res = None
+    if "auto" in stages:
+        records = _load_capture_records(crag_out)
+        auto_res = compute_auto_metrics(records, dataset_path=dataset_path, output_path=auto_out)
+
+    judge_res = None
+    if "judge" in stages:
+        records = _load_capture_records(crag_out)
+        judge_res = run_llm_judge(
+            records,
+            output_path=judge_out,
+            judge_model=args.judge_model,
+            delay_sec=args.delay,
+            resume=resume,
+        )
+
+    if any(x is not None for x in (capture_res, auto_res, judge_res)):
+        print(format_generation_tables(capture=capture_res, auto=auto_res, judge=judge_res))
+
+    if "manual" in stages:
+        report = run_interactive_manual_grading(
+            capture_path=crag_out,
+            grades_path=grades_out,
+            auto_path=auto_out,
+            judge_path=judge_out,
+            retrieval_path=ablation_out,
+            report_path=report_out,
+            resume=resume,
+        )
+        print(format_manual_summary(report))
 
 
 def main() -> None:
@@ -197,10 +274,24 @@ def main() -> None:
     p_q.add_argument("--no-cache", action="store_true", help="Bypass disk query cache")
     p_q.set_defaults(func=cmd_query)
 
-    p_ev = sub.add_parser("eval", help="Run retrieval ablation & CRAG evaluation")
+    p_ev = sub.add_parser("eval", help="Run modular, resumable retrieval & generation evaluations")
+    p_ev.add_argument(
+        "--stage",
+        choices=["retrieval", "capture", "auto", "judge", "manual", "score", "all"],
+        default=None,
+        help="Evaluation stage to run (score=auto+judge on saved capture)",
+    )
     p_ev.add_argument("--dataset", default="evals/golden_dataset.json")
-    p_ev.add_argument("--include-crag", action="store_true")
+    p_ev.add_argument("--include-crag", action="store_true", help="Legacy shortcut: run retrieval + capture")
     p_ev.add_argument("--limit-per-tier", type=int, default=None)
+    p_ev.add_argument("--reranker", choices=["cohere", "local", "off"], default="cohere")
+    p_ev.add_argument("--allow-fallback", action="store_true", help="Allow Cohere -> local BGE fallback on error")
+    p_ev.add_argument("--cohere-delay", type=float, default=6.5, help="Min seconds between Cohere API calls (trial safety)")
+    p_ev.add_argument("--delay", type=float, default=4.0, help="Delay seconds between Groq queries in capture/judge")
+    p_ev.add_argument("--modes", default=None, help="Comma-separated retrieval modes (e.g. hybrid_rerank)")
+    p_ev.add_argument("--judge-model", default=None, help="Groq judge model (default: qwen/qwen3.8-27b)")
+    p_ev.add_argument("--capture-file", default=None, help="Override path to crag_results.json for offline scoring")
+    p_ev.add_argument("--fresh", action="store_true", help="Ignore existing checkpoints and re-run from scratch")
     p_ev.add_argument("--output-dir", default="evals")
     p_ev.add_argument("--output-prefix", default="")
     p_ev.set_defaults(func=cmd_eval)

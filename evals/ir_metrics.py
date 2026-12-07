@@ -101,12 +101,6 @@ def _is_hit(retrieved_item: SourceRef, gold_item: SourceRef) -> bool:
     return retrieved_item == gold_item
 
 
-def _source_key(item: dict) -> str:
-    """Normalize a retrieved chunk or ground-truth source to 'source_file::page_num'."""
-    meta = item.get("metadata", item)
-    return f"{meta.get('source_file', '')}::{meta.get('page_num', '')}"
-
-
 def recall_at_k(retrieved: Sequence[SourceRef], relevant: Iterable[SourceRef], k: int) -> float:
     rel_list = list(relevant)
     if not rel_list:
@@ -187,6 +181,41 @@ def compute_ir_summary(
     return summary
 
 
+def format_ir_table(ablation_results: Dict[str, Any]) -> str:
+    """Format retrieval ablation summary as a readable terminal comparison table."""
+    mode_order = ("dense", "sparse", "hybrid_rrf", "hybrid_rerank")
+    lines = [
+        "\n=== Retrieval Evaluation Summary (Answerable Queries) ===",
+        f"{'Mode':<16} {'N':>4} {'R@5':>8} {'R@10':>8} {'P@5':>8} {'MRR':>8} {'NDCG@10':>9} {'Time':>8}",
+        "-" * 75,
+    ]
+    for mode_key in mode_order:
+        entry = ablation_results.get(mode_key)
+        if not isinstance(entry, dict) or "overall" not in entry:
+            continue
+        ov = entry["overall"]
+        lines.append(
+            f"{mode_key:<16} {ov.get('count', 0):>4} "
+            f"{ov.get('recall@5', 0.0):>8.4f} {ov.get('recall@10', 0.0):>8.4f} "
+            f"{ov.get('precision@5', 0.0):>8.4f} {ov.get('mrr', 0.0):>8.4f} "
+            f"{ov.get('ndcg@10', 0.0):>9.4f} {entry.get('elapsed_sec', 0.0):>7.2f}s"
+        )
+
+    best_key = "hybrid_rerank" if "hybrid_rerank" in ablation_results else (
+        "hybrid_rrf" if "hybrid_rrf" in ablation_results else None
+    )
+    if best_key and isinstance(ablation_results.get(best_key), dict):
+        lines.append(f"\n--- {best_key} Tier Breakdown ---")
+        for tier_key in sorted(k for k in ablation_results[best_key] if k.startswith("tier:")):
+            tv = ablation_results[best_key][tier_key]
+            lines.append(
+                f"  {tier_key:<16} n={tv.get('count', 0):<3} "
+                f"R@5={tv.get('recall@5', 0.0):.4f}  R@10={tv.get('recall@10', 0.0):.4f}  "
+                f"MRR={tv.get('mrr', 0.0):.4f}  NDCG@10={tv.get('ndcg@10', 0.0):.4f}"
+            )
+    return "\n".join(lines)
+
+
 def run_retrieval_ablation(
     dataset_path: Path,
     qdrant_path: str | None = None,
@@ -196,12 +225,16 @@ def run_retrieval_ablation(
     reranker_model: str | None = None,
     prefer_cohere: bool = False,
     allow_reranker_fallback: bool = False,
+    cohere_min_interval_sec: float | None = None,
+    modes: Sequence[str] | None = None,
+    resume: bool = True,
     limit_per_tier: int | None = None,
     output_path: Path | None = None,
 ) -> Dict[str, dict]:
     """
     Benchmark Dense vs Sparse vs Hybrid vs Hybrid + Cross-Encoder Reranker
-    on the golden dataset (oracle metadata filters from the dataset).
+    on the golden dataset (oracle metadata filters from the dataset), saving
+    results incrementally after each mode so interrupted runs resume cleanly.
     """
     import time
     from retrieval.pipeline import FinRAGRetriever
@@ -209,38 +242,88 @@ def run_retrieval_ablation(
     with open(dataset_path, "r", encoding="utf-8") as f:
         dataset = select_dataset_subset(json.load(f), limit_per_tier)
 
-    configs = [
+    all_configs = [
         ("dense", "dense", False),
         ("sparse", "sparse", False),
         ("hybrid_rrf", "hybrid", False),
     ]
     if include_reranker:
-        configs.append(("hybrid_rerank", "hybrid", True))
+        all_configs.append(("hybrid_rerank", "hybrid", True))
+
+    if modes is not None:
+        selected = set(modes)
+        configs = [cfg for cfg in all_configs if cfg[0] in selected]
+    else:
+        configs = all_configs
 
     ablation_results: Dict[str, Any] = {}
-    used_embedding_model: str | None = None
-    used_reranker_backend: str = "off"
+    if resume and output_path is not None and output_path.exists():
+        try:
+            prior = json.loads(output_path.read_text(encoding="utf-8"))
+            if isinstance(prior, dict):
+                ablation_results = prior
+        except Exception:
+            ablation_results = {}
+
+    prior_prov = ablation_results.get("provenance") or {}
+    used_embedding_model: str | None = prior_prov.get("embedding_model")
+    used_reranker_backend: str = prior_prov.get("reranker_backend") or "off"
+
+    answerable_items = [d for d in dataset if d.get("relevant_sources")]
+    print(
+        f"[Retrieval Eval] {len(answerable_items)} answerable queries "
+        f"(out of {len(dataset)} total) | reranker_prefer_cohere={prefer_cohere}",
+        flush=True,
+    )
+
+    def _save_progress() -> None:
+        ablation_results["provenance"] = build_eval_provenance(
+            artifacts_dir=artifacts_dir,
+            embedding_model=used_embedding_model,
+            reranker_backend=used_reranker_backend,
+        )
+        if output_path is None:
+            return
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_text(
+            json.dumps(ablation_results, indent=2, ensure_ascii=False),
+            encoding="utf-8",
+        )
 
     for label, mode, use_rerank in configs:
+        prior_entry = ablation_results.get(label)
+        if (
+            resume
+            and isinstance(prior_entry, dict)
+            and (prior_entry.get("overall") or {}).get("count") == len(answerable_items)
+        ):
+            print(
+                f"[{label}] loaded from checkpoint -> "
+                f"Recall@5={prior_entry.get('overall', {}).get('recall@5')}",
+                flush=True,
+            )
+            continue
+
         t0 = time.time()
-        retriever = FinRAGRetriever(
-            qdrant_path=qdrant_path,
-            artifacts_dir=artifacts_dir,
-            reranker_model=reranker_model,
-            use_reranker=use_rerank,
-            reranker_prefer_cohere=prefer_cohere,
-            reranker_allow_fallback=allow_reranker_fallback,
-        )
+        retriever_kwargs: Dict[str, Any] = {
+            "qdrant_path": qdrant_path,
+            "artifacts_dir": artifacts_dir,
+            "reranker_model": reranker_model,
+            "use_reranker": use_rerank,
+            "reranker_prefer_cohere": prefer_cohere,
+            "reranker_allow_fallback": allow_reranker_fallback,
+        }
+        if use_rerank and cohere_min_interval_sec is not None:
+            retriever_kwargs["cohere_min_interval_sec"] = cohere_min_interval_sec
+
+        retriever = FinRAGRetriever(**retriever_kwargs)
         used_embedding_model = getattr(retriever, "embedding_model", used_embedding_model)
         if use_rerank and getattr(retriever, "reranker", None) is not None:
             used_reranker_backend = getattr(retriever.reranker, "backend_label", used_reranker_backend)
         records: List[Tuple[List[SourceRef], Set[SourceRef], str]] = []
         try:
-            for item in dataset:
+            for idx, item in enumerate(answerable_items, start=1):
                 rel_keys = {_to_span(s) for s in item.get("relevant_sources", [])}
-                if not rel_keys:
-                    continue
-
                 hits = retriever.retrieve(
                     query=item["question"],
                     top_k_candidates=top_k_candidates,
@@ -252,21 +335,28 @@ def run_retrieval_ablation(
                 )
                 ret_keys = [_to_span(h) for h in hits]
                 records.append((ret_keys, rel_keys, item.get("tier", "direct")))
+                if idx == len(answerable_items) or idx % 8 == 0 or use_rerank:
+                    r5 = recall_at_k(ret_keys, rel_keys, 5)
+                    q_id = item.get("id", f"q_{idx:02d}")
+                    print(
+                        f"  [{label} {idx}/{len(answerable_items)}] {q_id} ({item.get('tier', 'direct')}) "
+                        f"R@5={r5:.2f}",
+                        flush=True,
+                    )
         finally:
             retriever.store.client.close()
 
         summary = compute_ir_summary(records)
         summary["elapsed_sec"] = round(time.time() - t0, 2)
         ablation_results[label] = summary
-        print(f"[{label}] done in {summary['elapsed_sec']}s -> Recall@5={summary.get('overall', {}).get('recall@5')}", flush=True)
+        _save_progress()
+        print(
+            f"[{label}] done in {summary['elapsed_sec']}s -> "
+            f"R@5={summary.get('overall', {}).get('recall@5')} | "
+            f"R@10={summary.get('overall', {}).get('recall@10')} | "
+            f"MRR={summary.get('overall', {}).get('mrr')}",
+            flush=True,
+        )
 
-    ablation_results["provenance"] = build_eval_provenance(
-        artifacts_dir=artifacts_dir,
-        embedding_model=used_embedding_model,
-        reranker_backend=used_reranker_backend,
-    )
-    if output_path is not None:
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-        output_path.write_text(json.dumps(ablation_results, indent=2, ensure_ascii=False), encoding="utf-8")
-
+    _save_progress()
     return ablation_results

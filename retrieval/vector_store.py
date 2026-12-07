@@ -10,7 +10,7 @@ from ingestion.metadata import ChildChunk, ParentChunk
 
 class QdrantHybridStore:
     """
-    Qdrant hybrid vector store combining dense semantic vectors (bge-m3)
+    Qdrant hybrid vector store combining dense semantic vectors (BAAI/bge-base-en-v1.5)
     and sparse lexical vectors (BM25) with metadata filtering and RRF fusion.
     """
 
@@ -19,7 +19,7 @@ class QdrantHybridStore:
         collection_name: str = "finrag_filings",
         path: Optional[str] = "./qdrant_storage",
         url: Optional[str] = None,
-        dense_dim: int = 1024,
+        dense_dim: int = 768,
     ):
         self.collection_name = collection_name
         self.dense_dim = dense_dim

@@ -101,12 +101,8 @@ CUSTOM_CSS = """
 </style>
 """
 
-INDEX_PROFILES = {
-    "bge-base-en-v1.5 (Recommended · 420 MB)": ("BAAI/bge-base-en-v1.5", "./qdrant_indexes/bge_base_en_v1_5"),
-    "bge-large-en-v1.5 (1.34 GB)": ("BAAI/bge-large-en-v1.5", "./qdrant_indexes/bge_large_en_v1_5"),
-    "bge-small-en-v1.5 (Ultra-Fast · 130 MB)": ("BAAI/bge-small-en-v1.5", "./qdrant_indexes/bge_small_en_v1_5"),
-    "bge-m3 (Multilingual Heavy · 2.27 GB)": ("BAAI/bge-m3", "./qdrant_indexes/bge_m3"),
-}
+EMBEDDING_MODEL = "BAAI/bge-base-en-v1.5"
+QDRANT_PATH = "./qdrant_indexes/bge_base_en_v1_5"
 
 RERANKER_MODES = [
     "Auto (Cohere v3.5 → BGE v2-m3 fallback)",
@@ -124,32 +120,15 @@ SAMPLE_QUERIES = [
 
 
 @st.cache_resource
-def _retriever_holder() -> dict:
-    return {"key": None, "retriever": None}
-
-
-def get_retriever(profile_label: str):
+def get_retriever():
     from retrieval.pipeline import FinRAGRetriever
 
-    model_id, qdrant_path = INDEX_PROFILES[profile_label]
-    holder = _retriever_holder()
-
-    if holder["key"] != profile_label or holder["retriever"] is None:
-        old = holder["retriever"]
-        if old is not None:
-            try:
-                old.store.client.close()
-            except Exception:
-                pass
-        with st.spinner(f"Loading {model_id} & Qdrant index..."):
-            holder["retriever"] = FinRAGRetriever(
-                qdrant_path=qdrant_path,
-                embedding_model=model_id,
-                use_reranker=False,
-            )
-            holder["key"] = profile_label
-
-    return holder["retriever"]
+    with st.spinner(f"Loading {EMBEDDING_MODEL} & Qdrant index..."):
+        return FinRAGRetriever(
+            qdrant_path=QDRANT_PATH,
+            embedding_model=EMBEDDING_MODEL,
+            use_reranker=False,
+        )
 
 
 def get_reranker(mode: str):
@@ -199,8 +178,8 @@ def main() -> None:
     st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
     with st.sidebar:
-        st.markdown("### ⚙️ Engine Profile")
-        profile_label = st.selectbox("Embedding & Index", list(INDEX_PROFILES.keys()), index=0)
+        st.markdown("### ⚙️ Engine Configuration")
+        st.caption(f"📐 Embeddings: `{EMBEDDING_MODEL}` (768d · Hybrid RRF)")
         rerank_mode = st.selectbox("Reranker", RERANKER_MODES, index=0)
 
         cohere_ready = bool(os.getenv("COHERE_API_KEY"))
@@ -226,12 +205,17 @@ def main() -> None:
             if st.button(sample, key=f"sample_{idx}", use_container_width=True):
                 st.session_state["query_input"] = sample
 
-    retriever = get_retriever(profile_label)
+    retriever = get_retriever()
     retriever.reranker = get_reranker(rerank_mode)
 
-    chunk_count = retriever.store.client.count(retriever.store.collection_name).count
+    has_collection = retriever.store.client.collection_exists(retriever.store.collection_name)
+    chunk_count = (
+        retriever.store.client.count(retriever.store.collection_name).count
+        if has_collection
+        else 0
+    )
     parent_count = len(retriever.parent_store)
-    model_short = INDEX_PROFILES[profile_label][0].split("/")[-1]
+    model_short = EMBEDDING_MODEL.split("/")[-1]
 
     st.markdown(
         f"""
@@ -248,6 +232,13 @@ def main() -> None:
         """,
         unsafe_allow_html=True,
     )
+
+    if chunk_count == 0:
+        st.error(
+            f"Qdrant collection `{retriever.store.collection_name}` at `{retriever.qdrant_path}` has 0 indexed chunks. "
+            "Run `python main.py ingest-manifest --recreate` or extract the pre-built index into `./qdrant_indexes`."
+        )
+        return
 
     col_in, col_btn = st.columns([5, 1.1], vertical_alignment="bottom")
     with col_in:
@@ -266,17 +257,21 @@ def main() -> None:
         else:
             from crag.pipeline import FinCRAGPipeline
 
-            pipeline = FinCRAGPipeline(
-                retriever=retriever,
-                max_rewrites=max_rewrites,
-                top_k_candidates=top_k,
-                top_n_per_subquery=top_n,
-            )
-            with st.spinner("Running Router → Hybrid Search → Rerank → CRAG Grader → Generator..."):
-                t0 = time.time()
-                resp = pipeline.run(query.strip(), use_cache=use_cache)
-                elapsed = round(time.time() - t0, 2)
-            st.session_state["last_run"] = {"resp": resp, "elapsed": elapsed}
+            try:
+                pipeline = FinCRAGPipeline(
+                    retriever=retriever,
+                    max_rewrites=max_rewrites,
+                    top_k_candidates=top_k,
+                    top_n_per_subquery=top_n,
+                )
+                with st.spinner("Running Router → Hybrid Search → Rerank → CRAG Grader → Generator..."):
+                    t0 = time.time()
+                    resp = pipeline.run(query.strip(), use_cache=use_cache)
+                    elapsed = round(time.time() - t0, 2)
+                st.session_state["last_run"] = {"resp": resp, "elapsed": elapsed}
+            except EnvironmentError as exc:
+                st.error(f"Missing API configuration: {exc}")
+                return
 
     last_run = st.session_state.get("last_run")
     if not last_run:

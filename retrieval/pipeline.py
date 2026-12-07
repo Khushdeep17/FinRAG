@@ -31,6 +31,7 @@ class FinRAGRetriever:
         verify_manifest: bool = True,
         reranker_prefer_cohere: bool = True,
         reranker_allow_fallback: bool = True,
+        cohere_min_interval_sec: float | None = None,
     ):
         qdrant_path = qdrant_path or os.getenv("QDRANT_PATH", "./qdrant_indexes/bge_base_en_v1_5")
         collection_name = collection_name or os.getenv("QDRANT_COLLECTION", "finrag_filings")
@@ -73,15 +74,17 @@ class FinRAGRetriever:
             except Exception:
                 self.store.client.close()
                 raise
-        self.reranker = (
-            SmartReranker(
-                local_model=reranker_model,
-                prefer_cohere=reranker_prefer_cohere,
-                allow_fallback=reranker_allow_fallback,
-            )
-            if use_reranker
-            else None
-        )
+        if use_reranker:
+            reranker_kwargs = {
+                "local_model": reranker_model,
+                "prefer_cohere": reranker_prefer_cohere,
+                "allow_fallback": reranker_allow_fallback,
+            }
+            if cohere_min_interval_sec is not None:
+                reranker_kwargs["cohere_min_interval_sec"] = cohere_min_interval_sec
+            self.reranker = SmartReranker(**reranker_kwargs)
+        else:
+            self.reranker = None
         self._search_lock = threading.Lock()
 
     def _load_manifest(self) -> Optional[Dict[str, Any]]:

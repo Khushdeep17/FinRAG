@@ -1,0 +1,247 @@
+{
+  "provenance": {
+    "git_commit": "f5e71ca74ab61c2760e87dae162fa008298b6641",
+    "git_dirty": true,
+    "chunk_ids_hash": "fa427c93d27148ac25a910ab0116c60901af73b830b420465c79929307c8c8a3",
+    "embedding_model": "BAAI/bge-base-en-v1.5",
+    "llm_model": "openai/gpt-oss-120b",
+    "fast_llm_model": "openai/gpt-oss-20b",
+    "reranker_backend": "cohere:rerank-v3.5",
+    "date": "2026-12-06T17:35:56.369549+00:00"
+  },
+  "capture_summary": {
+    "total_queries": 40,
+    "expected_queries": 40,
+    "answerable_count": 32,
+    "unanswerable_count": 8,
+    "citation_coverage": 0.75,
+    "refusal_accuracy": 1.0,
+    "avg_retries": 0.15,
+    "grader_failures": 0,
+    "router_failures": 0,
+    "rewriter_failures": 0,
+    "total_tokens": 187294,
+    "avg_latency_ms": 18104.9,
+    "elapsed_sec": 880.74
+  },
+  "human": {
+    "graded_count": 40,
+    "total_records": 40,
+    "overall": {
+      "count": 40,
+      "counts_0_1_2": [
+        9,
+        7,
+        24
+      ],
+      "avg_score_out_of_2": 1.375,
+      "pct_score": 68.75,
+      "full_correct_rate": 0.6
+    },
+    "by_tier": {
+      "direct": {
+        "count": 12,
+        "counts_0_1_2": [
+          2,
+          0,
+          10
+        ],
+        "avg_score_out_of_2": 1.6667,
+        "pct_score": 83.33,
+        "full_correct_rate": 0.8333
+      },
+      "indirect": {
+        "count": 10,
+        "counts_0_1_2": [
+          3,
+          3,
+          4
+        ],
+        "avg_score_out_of_2": 1.1,
+        "pct_score": 55.0,
+        "full_correct_rate": 0.4
+      },
+      "multi_hop": {
+        "count": 10,
+        "counts_0_1_2": [
+          4,
+          4,
+          2
+        ],
+        "avg_score_out_of_2": 0.8,
+        "pct_score": 40.0,
+        "full_correct_rate": 0.2
+      },
+      "unanswerable": {
+        "count": 8,
+        "counts_0_1_2": [
+          0,
+          0,
+          8
+        ],
+        "avg_score_out_of_2": 2.0,
+        "pct_score": 100.0,
+        "full_correct_rate": 1.0
+      }
+    },
+    "judge_human_pearson_r": 0.93
+  },
+  "retrieval": {
+    "reranker_backend": "cohere:rerank-v3.5",
+    "modes": {
+      "dense": {
+        "count": 32,
+        "mrr": 0.5453,
+        "ndcg@10": 0.574,
+        "recall@5": 0.7344,
+        "precision@5": 0.1813,
+        "recall@10": 0.75,
+        "precision@10": 0.1,
+        "elapsed_sec": 10.03
+      },
+      "sparse": {
+        "count": 32,
+        "mrr": 0.6846,
+        "ndcg@10": 0.7146,
+        "recall@5": 0.7969,
+        "precision@5": 0.2125,
+        "recall@10": 0.8594,
+        "precision@10": 0.1188,
+        "elapsed_sec": 9.45
+      },
+      "hybrid_rrf": {
+        "count": 32,
+        "mrr": 0.6537,
+        "ndcg@10": 0.6938,
+        "recall@5": 0.7812,
+        "precision@5": 0.2063,
+        "recall@10": 0.8906,
+        "precision@10": 0.125,
+        "elapsed_sec": 10.37
+      },
+      "hybrid_rerank": {
+        "count": 32,
+        "mrr": 0.7823,
+        "ndcg@10": 0.769,
+        "recall@5": 0.8125,
+        "precision@5": 0.2188,
+        "recall@10": 0.8594,
+        "precision@10": 0.1188,
+        "elapsed_sec": 213.66
+      }
+    },
+    "hybrid_rerank_by_tier": {
+      "tier:direct": {
+        "count": 12,
+        "mrr": 0.9028,
+        "ndcg@10": 0.9276,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "recall@10": 1.0,
+        "precision@10": 0.1
+      },
+      "tier:indirect": {
+        "count": 10,
+        "mrr": 0.8667,
+        "ndcg@10": 0.8987,
+        "recall@5": 0.9,
+        "precision@5": 0.26,
+        "recall@10": 1.0,
+        "precision@10": 0.14
+      },
+      "tier:multi_hop": {
+        "count": 10,
+        "mrr": 0.5533,
+        "ndcg@10": 0.449,
+        "recall@5": 0.5,
+        "precision@5": 0.2,
+        "recall@10": 0.55,
+        "precision@10": 0.12
+      }
+    }
+  },
+  "auto_metrics": {
+    "overall": {
+      "total_count": 40,
+      "answerable_count": 32,
+      "unanswerable_count": 8,
+      "citation_presence": 0.75,
+      "citation_source_hit": 0.6562,
+      "citation_consistency": 0.7188,
+      "refusal_accuracy": 1.0,
+      "false_refusal_rate": 0.1875,
+      "calc_usage_rate": 0.2188,
+      "calc_error_count": 1,
+      "retry_trigger_rate": 0.15,
+      "avg_retries": 0.15,
+      "p50_latency_ms": 13337.2,
+      "p95_latency_ms": 44421.8,
+      "total_tokens": 187294,
+      "avg_tokens": 4682.4
+    },
+    "by_tier": {
+      "direct": {
+        "count": 12,
+        "refusal_rate": 0.0833,
+        "citation_presence": 0.9167,
+        "citation_source_hit": 0.8333,
+        "citation_consistency": 0.9167,
+        "avg_retries": 0.0
+      },
+      "indirect": {
+        "count": 10,
+        "refusal_rate": 0.2,
+        "citation_presence": 0.6,
+        "citation_source_hit": 0.6,
+        "citation_consistency": 0.6,
+        "avg_retries": 0.0
+      },
+      "multi_hop": {
+        "count": 10,
+        "refusal_rate": 0.3,
+        "citation_presence": 0.7,
+        "citation_source_hit": 0.5,
+        "citation_consistency": 0.6,
+        "avg_retries": 0.0
+      },
+      "unanswerable": {
+        "count": 8,
+        "refusal_rate": 1.0,
+        "citation_presence": 0.0,
+        "citation_source_hit": null,
+        "citation_consistency": null,
+        "avg_retries": 0.75
+      }
+    }
+  },
+  "llm_judge": {
+    "judge_model": "qwen/qwen3.8-27b",
+    "judged_count": 32,
+    "expected_count": 32,
+    "avg_faithfulness": 4.5,
+    "avg_completeness": 3.5312,
+    "avg_accuracy": 3.25,
+    "hallucination_count": 4,
+    "hallucination_rate": 0.125,
+    "by_tier": {
+      "tier:direct": {
+        "count": 12,
+        "avg_faithfulness": 5.0,
+        "avg_completeness": 4.3333,
+        "avg_accuracy": 4.3333
+      },
+      "tier:indirect": {
+        "count": 10,
+        "avg_faithfulness": 3.9,
+        "avg_completeness": 2.9,
+        "avg_accuracy": 2.8
+      },
+      "tier:multi_hop": {
+        "count": 10,
+        "avg_faithfulness": 4.5,
+        "avg_completeness": 3.2,
+        "avg_accuracy": 2.4
+      }
+    }
+  }
+}

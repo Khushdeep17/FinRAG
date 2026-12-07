@@ -14,6 +14,7 @@ env/
 # Data, Artifacts & Vector Store (keep raw PDFs, processed data, zips & Qdrant out of git)
 data/raw/*
 data/processed/*
+!data/processed/parsed_pages.json
 data/cache/
 qdrant_storage/
 qdrant_indexes/

@@ -1,5 +1,6 @@
 import os
 import threading
+import time
 from typing import Dict, List, Optional
 
 import httpx
@@ -65,12 +66,43 @@ class CohereReranker:
         model_name: str | None = None,
         api_key: str | None = None,
         timeout: float = 15.0,
+        min_interval_sec: float | None = None,
+        max_retries: int = 4,
+        retry_backoff: float = 3.0,
     ):
         self.api_key = api_key or os.getenv("COHERE_API_KEY", "")
         if not self.api_key:
             raise ValueError("COHERE_API_KEY is not set.")
         self.model_name = model_name or os.getenv("COHERE_RERANK_MODEL", "rerank-v3.5")
         self.timeout = timeout
+        if min_interval_sec is None:
+            min_interval_sec = float(os.getenv("COHERE_MIN_INTERVAL_SEC", "0.0") or 0.0)
+        self.min_interval_sec = max(0.0, float(min_interval_sec))
+        self.max_retries = max_retries
+        self.retry_backoff = retry_backoff
+        self._rate_lock = threading.Lock()
+        self._next_allowed_ts = 0.0
+
+    def _pace(self) -> None:
+        if self.min_interval_sec <= 0:
+            return
+        with self._rate_lock:
+            now = time.monotonic()
+            wait_sec = max(0.0, self._next_allowed_ts - now)
+            self._next_allowed_ts = max(now, self._next_allowed_ts) + self.min_interval_sec
+        if wait_sec > 0:
+            time.sleep(wait_sec)
+
+    @staticmethod
+    def _retry_delay(resp: httpx.Response | None, fallback_delay: float) -> float:
+        if resp is not None:
+            raw = resp.headers.get("Retry-After")
+            if raw:
+                try:
+                    return max(fallback_delay, float(raw))
+                except ValueError:
+                    pass
+        return fallback_delay
 
     @property
     def backend_label(self) -> str:
@@ -87,22 +119,45 @@ class CohereReranker:
             return []
 
         docs = [c["text"] for c in candidates]
-        resp = httpx.post(
-            "https://api.cohere.com/v2/rerank",
-            headers={
-                "Authorization": f"Bearer {self.api_key}",
-                "Content-Type": "application/json",
-            },
-            json={
-                "model": self.model_name,
-                "query": query,
-                "documents": docs,
-                "top_n": len(docs),
-            },
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        results = resp.json().get("results", [])
+        results = None
+        for attempt in range(self.max_retries + 1):
+            self._pace()
+            try:
+                resp = httpx.post(
+                    "https://api.cohere.com/v2/rerank",
+                    headers={
+                        "Authorization": f"Bearer {self.api_key}",
+                        "Content-Type": "application/json",
+                    },
+                    json={
+                        "model": self.model_name,
+                        "query": query,
+                        "documents": docs,
+                        "top_n": len(docs),
+                    },
+                    timeout=self.timeout,
+                )
+                resp.raise_for_status()
+                results = resp.json().get("results", [])
+                break
+            except httpx.HTTPStatusError as exc:
+                status = exc.response.status_code
+                retryable = status == 429 or status >= 500
+                if attempt >= self.max_retries or not retryable:
+                    raise
+                delay = self._retry_delay(exc.response, self.retry_backoff * (2 ** attempt))
+                with self._rate_lock:
+                    self._next_allowed_ts = max(
+                        self._next_allowed_ts, time.monotonic() + delay
+                    )
+                time.sleep(delay)
+            except httpx.TransportError:
+                if attempt >= self.max_retries:
+                    raise
+                delay = self.retry_backoff * (2 ** attempt)
+                time.sleep(delay)
+
+        results = results or []
 
         scored: List[dict] = []
         for r in results:
@@ -168,18 +223,23 @@ class SmartReranker:
         local_model: str | None = None,
         prefer_cohere: bool = True,
         allow_fallback: bool = True,
+        cohere_min_interval_sec: float | None = None,
     ):
         self.cohere_model = cohere_model
         self.local_model = local_model
         self.prefer_cohere = prefer_cohere
         self.allow_fallback = allow_fallback
+        self.cohere_min_interval_sec = cohere_min_interval_sec
         self._cohere: Optional[CohereReranker] = None
         self._local: Optional[CrossEncoderReranker] = None
         self._local_lock = threading.Lock()
 
         if prefer_cohere and os.getenv("COHERE_API_KEY"):
             try:
-                self._cohere = CohereReranker(model_name=cohere_model)
+                cohere_kwargs = {"model_name": cohere_model}
+                if cohere_min_interval_sec is not None:
+                    cohere_kwargs["min_interval_sec"] = cohere_min_interval_sec
+                self._cohere = CohereReranker(**cohere_kwargs)
             except Exception:
                 if not allow_fallback:
                     raise

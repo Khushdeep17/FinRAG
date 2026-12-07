@@ -21,9 +21,12 @@ def _is_rate_limit_error(exc: Exception) -> bool:
     return "429" in msg or "rate_limit" in msg or "rate limit" in msg or "too many requests" in msg or "resource_exhausted" in msg
 
 
+_THINK_TAG_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
+
+
 def _extract_json_block(text: str) -> Dict[str, Any]:
     """Extract and parse JSON from raw LLM text or fenced markdown."""
-    cleaned = text.strip()
+    cleaned = _THINK_TAG_RE.sub("", text).strip()
     fence_match = re.search(r"```(?:json)?\s*([\s\S]*?)```", cleaned)
     if fence_match:
         cleaned = fence_match.group(1).strip()

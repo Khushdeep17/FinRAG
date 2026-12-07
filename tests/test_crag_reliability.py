@@ -13,7 +13,7 @@ from crag.grader import grade_chunks, rewrite_query
 from crag.pipeline import FinCRAGPipeline
 from crag.router import route_and_decompose
 from crag.telemetry import trace_scope
-from evals.ragas_eval import evaluate_crag_guardrails
+from evals.generation_eval import evaluate_crag_guardrails
 
 
 class _StubLLM:
